@@ -26,6 +26,8 @@
     const clearBtn = $('clearDataBtn');
     const exportBtn = $('exportImageBtn');
     const shareBtn = $('shareImageBtn');
+    const recordBtn = $('recordBtn');
+    const recTimer = $('recTimer');
     const statusDot = $('statusDot');
     const statusText = $('statusText');
     const canvas = $('liveChart');
@@ -43,6 +45,7 @@
     let lastBlob = null;
     let apiErrors = 0;
     let lastApiNotice = 0;
+    let recorder = null;
 
     // ---------- small helpers ----------
     function fmt(v) {
@@ -261,6 +264,73 @@
         return 'live-' + typeSelect.value + '-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.png';
     }
 
+    // ---------- video recording ----------
+    function clock(sec) {
+        return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    }
+
+    function endRecording() {
+        controller.setScale(0);
+        recorder = null;
+        recordBtn.textContent = 'Record video';
+        recordBtn.classList.remove('recording');
+        recTimer.hidden = true;
+    }
+
+    function saveVideo(blob, ext) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName().replace(/\.png$/, '.' + ext);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        notify(ext === 'mp4' ? 'Video saved as MP4 (this browser cannot make WebM).' : 'Video saved (WebM). Plays in Chrome, Edge, Firefox and VLC.', 'success');
+    }
+
+    function toggleRecord() {
+        if (recorder) {
+            recorder.stop();
+            return;
+        }
+        if (!controller.hasData()) {
+            notify('Start a stream first, there is nothing to record yet', 'info');
+            return;
+        }
+        const cssW = canvas.clientWidth || 800;
+        const cssH = canvas.clientHeight || 400;
+        // draw the chart at 2x or more so the video is sharp; the size stays fixed until Stop
+        const scale = Math.max(1, Math.min(4, Math.max(2, 1920 / cssW), 2560 / cssW));
+        controller.setScale(scale);
+        recorder = LiveRecorder.start({
+            canvas: canvas,
+            width: cssW * scale,
+            height: cssH * scale,
+            whiteBg: () => !window.FluxionExtras || window.FluxionExtras.getExportBg(),
+            onTime: sec => { recTimer.textContent = clock(sec); },
+            onWarn: message => notify(message, 'info'),
+            onError: message => { endRecording(); notify(message, 'error'); },
+            onDone: (blob, ext) => { endRecording(); saveVideo(blob, ext); }
+        });
+        if (!recorder) {
+            controller.setScale(0);
+            return;
+        }
+        recordBtn.textContent = 'Stop recording';
+        recordBtn.classList.add('recording');
+        recTimer.textContent = '00:00';
+        recTimer.hidden = false;
+        notify('Recording. Max ' + LiveRecorder.MAX_SECONDS + ' s. Press Stop recording to save.', 'info');
+    }
+
+    function initRecordButton() {
+        if (!window.LiveRecorder || !LiveRecorder.supported()) {
+            recordBtn.disabled = true;
+            recordBtn.title = 'Video recording is not supported in this browser';
+        }
+    }
+
         function pngBlob() {
         const cv = $('liveChart');
         let src = window.FluxionExtras ? window.FluxionExtras.hiRes(cv, 3) : cv;
@@ -417,6 +487,7 @@
         showGuide();
         setButtons();
         shareBtn.disabled = true;
+        initRecordButton();
         connectSocket();
 
         dataSource.addEventListener('change', onSourceChange);
@@ -431,6 +502,7 @@
         clearBtn.addEventListener('click', clearData);
         exportBtn.addEventListener('click', saveImage);
         shareBtn.addEventListener('click', shareImage);
+        recordBtn.addEventListener('click', toggleRecord);
         $('testApiBtn').addEventListener('click', testApi);
         // ready-made public APIs (no key): the reply has the price in data.amount, there is no label so the time is used
         const examples = {

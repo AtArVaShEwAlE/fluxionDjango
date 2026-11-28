@@ -7,9 +7,10 @@ window.LiveCharts = (function () {
         ['Compare', ['bar', 'hbar', 'radar']],
         ['Trend', ['line', 'area', 'sparkline']],
         ['Parts of a whole', ['pie', 'doughnut', 'funnel', 'waterfall', 'pareto']],
-        ['Spread', ['histogram', 'density']],
+        ['Spread', ['histogram', 'density', 'boxplot']],
         ['Relationship', ['scatter']],
-        ['Plan and progress', ['gauge']]
+        ['Plan and progress', ['gauge']],
+        ['Tables', ['table']]
     ];
     const SUPPORTED = [].concat.apply([], GROUPS.map(g => g[1]));
     // charts whose old numbers do not live in a plugin: they can be updated in place
@@ -87,6 +88,46 @@ window.LiveCharts = (function () {
         return { labels: labels, series: [series(ys, 'density')], meta: { mode: 'density', x: 'Live Data' } };
     }
 
+    // linear quantile (same as pandas default)
+    function quantile(sorted, q) {
+        const pos = (sorted.length - 1) * q;
+        const lo = Math.floor(pos);
+        const hi = Math.ceil(pos);
+        return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+    }
+
+    // ONE box for the values in the window (the last N points). Whiskers reach the furthest value
+    // inside 1.5 x box height, anything beyond is an outlier circle.
+    function boxplot(values) {
+        const names = ['min', 'q1', 'median', 'q3', 'max'];
+        const meta = { mode: 'boxplot', value: 'Live Data', outliers: [[]], truncated: false };
+        if (!values.length) return { labels: [], series: names.map(n => ({ name: n, column: 'Live Data', agg: null, values: [] })), meta: meta };
+        const sorted = values.slice().sort((a, b) => a - b);
+        const q1 = quantile(sorted, 0.25);
+        const md = quantile(sorted, 0.5);
+        const q3 = quantile(sorted, 0.75);
+        const fence = 1.5 * (q3 - q1);
+        const inside = sorted.filter(v => v >= q1 - fence && v <= q3 + fence);
+        meta.outliers = [sorted.filter(v => v < q1 - fence || v > q3 + fence)];
+        const stats = [inside[0], q1, md, q3, inside[inside.length - 1]];
+        return {
+            labels: ['Last ' + values.length + ' values'],
+            series: names.map((n, i) => ({ name: n, column: 'Live Data', agg: null, values: [stats[i]] })),
+            meta: meta
+        };
+    }
+
+    // latest rows, newest first, so the newest row is always visible at the top
+    function table(points) {
+        const rows = points.slice().reverse();
+        return {
+            labels: rows.map(p => String(p.row || p.n)),
+            series: [{ name: 'Label', column: 'Label', agg: null, values: rows.map(p => p.label) },
+                     { name: 'Value', column: 'Live Data', agg: null, values: rows.map(p => p.value) }],
+            meta: { mode: 'table' }
+        };
+    }
+
     function sortedPairs(points, limit) {
         return points.map(p => ({ label: p.label, value: p.value }))
             .sort((a, b) => b.value - a.value).slice(0, limit);
@@ -100,6 +141,8 @@ window.LiveCharts = (function () {
             return { labels: points.map((p, i) => (p.row || i + 1)), series: [series(values)], meta: { mode: 'raw' } };
         }
         if (type === 'histogram') return histogram(values);
+        if (type === 'boxplot') return boxplot(values);
+        if (type === 'table') return table(points);
         if (type === 'density') return density(values);
         if (type === 'gauge') {
             ctl.gaugeMax = Math.max(ctl.gaugeMax, niceMax(Math.max.apply(null, values.concat([0]))));
@@ -190,7 +233,7 @@ window.LiveCharts = (function () {
     // ---------- controller ----------
     function create(canvas) {
         const ctl = { type: 'line', scheme: 'default', speed: 750, max: 20, points: [], chart: null,
-                      builtType: null, peak: 0, floor: 0, gaugeMax: 0 };
+                      builtType: null, peak: 0, floor: 0, gaugeMax: 0, seen: 0, dpr: 0 };
 
         function animation(on) {
             if (!on || !(ctl.speed > 0) || reduceMotion()) return false;
@@ -200,6 +243,7 @@ window.LiveCharts = (function () {
         function build() {
             const result = shape(ctl.type, ctl.points, ctl);
             const cfg = FC().buildConfig(result, ctl.type, ctl.scheme, { maintainAspectRatio: false, options: { animate: false } });
+            if (ctl.dpr) cfg.options.devicePixelRatio = ctl.dpr;
             const key = ctl.type === 'hbar' ? 'x' : 'y';
             if (FIXED_AXIS.indexOf(ctl.type) !== -1 && cfg.options.scales && cfg.options.scales[key]) {
                 const sc = cfg.options.scales[key];
@@ -248,6 +292,7 @@ window.LiveCharts = (function () {
         return {
             canvas: canvas,
             push: function (point) {
+                point.n = ++ctl.seen;
                 ctl.points.push(point);
                 if (point.value > ctl.peak) ctl.peak = point.value;
                 if (point.value < ctl.floor) ctl.floor = point.value;
@@ -273,9 +318,18 @@ window.LiveCharts = (function () {
                 ctl.points = [];
                 ctl.peak = 0;
                 ctl.floor = 0;
-                ctl.gaugeMax = 0;
+                ctl.seen = 0;
                 if (ctl.chart) { ctl.chart.destroy(); ctl.chart = null; }
                 ctl.builtType = null;
+            },
+            // sharper canvas (used while recording video): n = pixel ratio, 0 = back to the screen default
+            setScale: function (n) {
+                ctl.dpr = Number(n) > 0 ? Number(n) : 0;
+                const chart = ctl.chart;
+                if (!chart) return;
+                chart.options.devicePixelRatio = ctl.dpr || window.devicePixelRatio || 1;
+                chart.stop();
+                chart.resize();
             },
             points: function () { return ctl.points.slice(); },
             hasData: function () { return ctl.points.length > 0; },

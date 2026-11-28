@@ -594,3 +594,33 @@ body.page-app .notification.fade-out {
 
     body.page-app .notification-container { left: 10px; right: 10px; max-width: none; }
 }
+
+
+/* ---------- Video recording ---------- */
+body.page-app .rec-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #C4342C;
+}
+
+body.page-app .rec-timer::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #C4342C;
+    animation: ld-pulse 1.4s infinite;
+}
+
+body.page-app .rec-timer[hidden] {
+    display: none;
+}
+
+body.page-app .btn.recording {
+    border-color: #C4342C;
+    color: #C4342C;
+}

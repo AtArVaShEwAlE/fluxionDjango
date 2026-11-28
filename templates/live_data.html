@@ -130,13 +130,16 @@
                         </optgroup>
                         <optgroup label="Spread">
                             <option value="histogram">Histogram</option>
-                            <option value="density">Density</option>
+                            <option value="boxplot">Box plot</option>
                         </optgroup>
                         <optgroup label="Relationship">
                             <option value="scatter">Scatter</option>
                         </optgroup>
                         <optgroup label="Plan and progress">
                             <option value="gauge">Gauge</option>
+                        </optgroup>
+                        <optgroup label="Tables">
+                            <option value="table">Table</option>
                         </optgroup>
                     </select>
                     <small class="form-help">Charts that need several columns (stacked, combo, bubble, Gantt...) are in Create Chart.</small>
@@ -216,6 +219,8 @@
                     <label style="display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="exportWhiteBg" checked> White background</label>
                     <button class="btn btn-secondary btn-sm" id="exportImageBtn">Save image</button>
                     <button class="btn btn-secondary btn-sm" id="shareImageBtn" disabled>Share image</button>
+                    <button class="btn btn-secondary btn-sm" id="recordBtn" type="button">Record video</button>
+                    <span class="rec-timer" id="recTimer" hidden>00:00</span>
                 </div>
             </div>
         </div>
@@ -294,5 +299,6 @@
 <script src="{% static 'js/file_viewer.js' %}"></script>
 <script src="{% static 'js/live_socket.js' %}"></script>
 <script src="{% static 'js/live_charts.js' %}"></script>
+<script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/live_data.js' %}"></script>
 {% endblock %}
