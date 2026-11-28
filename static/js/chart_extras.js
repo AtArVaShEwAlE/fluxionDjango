@@ -780,6 +780,11 @@ window.FluxionExtras = (function () {
         exportBg = box.checked;
         box.addEventListener('change', function () { exportBg = box.checked; });
     });
+    // read the checkbox at export time, never a stale copy
+    function wantBg() {
+        const box = document.getElementById('exportWhiteBg');
+        return box ? box.checked : exportBg;
+    }
     // Sharp copy of a chart on a white background (for PNG / PDF / board export).
     function hiResCanvas(chart, scale) {
         const dpr0 = chart.options.devicePixelRatio;
@@ -793,7 +798,7 @@ window.FluxionExtras = (function () {
             out.width = chart.canvas.width;
             out.height = chart.canvas.height;
             const c = out.getContext('2d');
-            if (exportBg) {
+            if (wantBg()) {
                 c.fillStyle = '#FFFFFF';
                 c.fillRect(0, 0, out.width, out.height);
             }
@@ -818,7 +823,8 @@ window.FluxionExtras = (function () {
                 const orig = cv.toDataURL.bind(cv);
                 cv.toDataURL = function (type) {
                     if (type === undefined || type === 'image/png') {
-                        try { return hiResCanvas(chart, 3).toDataURL('image/png'); } catch (e) { /* fall back */ }
+                        const cur = window.Chart && window.Chart.getChart ? window.Chart.getChart(cv) : null;
+                        try { if (cur) return hiResCanvas(cur, 3).toDataURL('image/png'); } catch (e) { /* fall back */ }
                     }
                     return orig.apply(cv, arguments);
                 };
@@ -979,5 +985,5 @@ window.FluxionExtras = (function () {
         config.plugins = (config.plugins || []).concat([resetPlugin], list);
     }
 
-        return { prepare: prepare, apply: apply, hiRes: hiRes, makeFmt: makeFmt, getExportBg: function () { return exportBg; } };
+        return { prepare: prepare, apply: apply, hiRes: hiRes, makeFmt: makeFmt, getExportBg: wantBg };
 })();
