@@ -763,3 +763,146 @@ body.page-app .suggest-chip span {
     font-size: 0.78rem;
     color: var(--pa-ink-soft);
 }
+
+
+/* ---------- Phase 25: compact layout ---------- */
+body.page-app.page-create-chart .page-header { margin-bottom: 1rem; padding: 0.5rem 2rem 0; }
+body.page-app.page-create-chart .page-header h1 { font-size: 1.6rem; margin: 40px 0 0.25rem; }
+
+/* no dataset: one compact row */
+body.page-app.page-create-chart .no-data-state { margin-bottom: 1.25rem; }
+body.page-app.page-create-chart .no-data-state .empty-state { padding: 1rem 1.25rem; }
+body.page-app.page-create-chart .no-data-bar { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; text-align: left; }
+body.page-app.page-create-chart .no-data-bar .empty-icon {
+    margin: 0; width: 40px; height: 40px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; background: var(--pa-accent-soft); color: var(--pa-accent);
+}
+body.page-app.page-create-chart .no-data-bar .empty-icon svg { width: 22px; height: 22px; }
+body.page-app.page-create-chart .no-data-text { flex: 1; min-width: 200px; }
+body.page-app.page-create-chart .no-data-text h4 { margin: 0; font-size: 1rem; }
+body.page-app.page-create-chart .no-data-text p { margin: 0; font-size: 0.88rem; }
+body.page-app.page-create-chart .no-data-state .add-dataset-status { margin: 0.5rem 0 0; min-height: 0; }
+body.page-app.page-create-chart .no-data-state .add-dataset-status:empty { display: none; }
+
+/* file card: name + View file on top, suggestions inside */
+body.page-app.page-create-chart .chart-config-top { padding: 1rem 1.5rem; }
+body.page-app.page-create-chart .dataset-info { text-align: left; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+body.page-app.page-create-chart .dataset-title-row { justify-content: flex-start; margin-bottom: 0.15rem; }
+body.page-app.page-create-chart .dataset-title-row h4 { font-size: 1.05rem; }
+body.page-app.page-create-chart .dataset-info .chart-suggest { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--pa-border); }
+body.page-app.page-create-chart .chart-suggest h5 { margin: 0 0 0.4rem; font-size: 0.78rem; color: var(--pa-ink-soft); }
+body.page-app.page-create-chart .suggest-chip { padding: 0.3rem 0.65rem; border-radius: 8px; }
+body.page-app.page-create-chart .suggest-chip strong { font-size: 0.8rem; }
+body.page-app.page-create-chart .suggest-chip span { font-size: 0.72rem; }
+
+/* chart types card: small row buttons */
+body.page-app.page-create-chart .config-section { background: #ffffff; border: 1px solid var(--pa-border); border-radius: 10px; padding: 0.75rem 1rem; }
+body.page-app.page-create-chart .config-section .config-label { display: inline-block; font-size: 0.9rem; margin-bottom: 0.5rem; }
+body.page-app.page-create-chart .chart-type-suggestion { display: inline-block; margin: 0 0 0.5rem 0.6rem; padding: 0.2rem 0.55rem; }
+body.page-app.page-create-chart .chart-type-grid.chart-type-groups { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.6rem 1rem; }
+body.page-app.page-create-chart .chart-type-group h6 { margin: 0 0 0.3rem; font-size: 0.66rem; }
+body.page-app.page-create-chart .chart-type-row { gap: 0.3rem; }
+body.page-app.page-create-chart .chart-type-btn { flex-direction: row; align-items: center; gap: 0.35rem; padding: 0.25rem 0.55rem; min-width: 0; border-width: 1px; border-radius: 8px; }
+body.page-app.page-create-chart .chart-type-btn:hover { transform: none; }
+body.page-app.page-create-chart .chart-type-btn .icon-lg { width: 16px; height: 16px; }
+body.page-app.page-create-chart .chart-type-btn span { margin: 0; font-size: 0.74rem; white-space: nowrap; }
+
+/* tutorial card: 3 columns, small text */
+body.page-app.page-create-chart .chart-guide { margin-top: 0.6rem; padding: 0.5rem 0.8rem; border-left-width: 3px; border-radius: 8px; }
+body.page-app.page-create-chart .chart-guide-head { margin-bottom: 0.25rem; font-size: 0.85rem; }
+body.page-app.page-create-chart .chart-guide dl {
+    display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 1fr;
+    gap: 0.05rem 1.25rem; font-size: 0.8rem;
+}
+body.page-app.page-create-chart .chart-guide dt { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pa-ink-soft); }
+body.page-app.page-create-chart .chart-guide dd { line-height: 1.35; }
+
+@media (max-width: 900px) {
+    body.page-app.page-create-chart .chart-guide dl { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: max-content 1fr; }
+}
+
+
+/* ---------- Phase 25b: compact Data Configuration + Customise ---------- */
+body.page-app.page-create-chart .axis-config-panel {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0 1rem;
+    padding: 0.75rem 1.5rem 1rem;
+}
+body.page-app.page-create-chart .axis-config-panel .config-label { margin-bottom: 0.4rem; font-size: 0.9rem; }
+body.page-app.page-create-chart .field-group { margin-bottom: 0.55rem; }
+body.page-app.page-create-chart .field-group label { margin-bottom: 0.25rem; font-size: 0.78rem; }
+body.page-app.page-create-chart .axis-config-panel .form-select,
+body.page-app.page-create-chart .axis-config-panel .form-input {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+body.page-app.page-create-chart .axis-config-panel .btn-add-y { margin-top: 0.3rem; font-size: 0.78rem; }
+body.page-app.page-create-chart .axis-config-panel .chart-actions { margin-top: 0.25rem; gap: 0.5rem; }
+body.page-app.page-create-chart .axis-config-panel .chart-actions .btn-block {
+    min-width: 150px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.9rem;
+}
+
+/* Customise: small multi-column grid */
+body.page-app.page-create-chart .customise-panel { margin-top: 0.25rem; }
+body.page-app.page-create-chart .customise-panel summary { padding: 0.4rem 0.75rem; font-size: 0.88rem; }
+body.page-app.page-create-chart .customise-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.5rem 1rem;
+    align-items: start;
+    padding: 0.6rem 0.75rem;
+}
+body.page-app.page-create-chart .customise-body label { margin: 0 0 0.2rem; font-size: 0.78rem; }
+body.page-app.page-create-chart .customise-body .opt-check { margin: 0 0 0.15rem; font-size: 0.8rem; }
+body.page-app.page-create-chart .customise-body .form-input,
+body.page-app.page-create-chart .customise-body .form-select {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.82rem;
+    border-radius: 7px;
+}
+body.page-app.page-create-chart .customise-body .opt-row { gap: 0.4rem; }
+body.page-app.page-create-chart .customise-body #optReset { grid-column: 1 / -1; padding: 0.4rem 0.9rem; }
+
+
+/* ---------- Phase 25c: Customise = packed rows, aligned tops, equal control height ---------- */
+body.page-app.page-create-chart .customise-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.6rem 1.25rem;
+    padding: 0.5rem 0.9rem 0.75rem;
+}
+body.page-app.page-create-chart .customise-body > .opt-group {
+    flex: 0 1 auto;
+    min-width: 140px;
+    margin: 0;
+}
+/* groups with a text box or dropdown: flexible, capped so boxes do not stretch */
+body.page-app.page-create-chart .customise-body > .opt-group:has(input[type="text"], input[type="number"], select, #optColors) {
+    flex: 1 1 170px;
+    max-width: 250px;
+}
+body.page-app.page-create-chart .customise-body > .opt-group[data-opt="legend"] {
+    flex-basis: 250px;
+    max-width: 320px;
+}
+body.page-app.page-create-chart .customise-body .form-input,
+body.page-app.page-create-chart .customise-body .form-select {
+    height: 32px;
+    box-sizing: border-box;
+}
+body.page-app.page-create-chart .customise-body > #optReset {
+    flex: 0 0 auto;
+    width: auto;
+    margin-left: auto;
+    align-self: flex-end;
+}
+body.page-app.page-create-chart .axis-config-panel .customise-panel > summary {
+    padding: 0.35rem 0.75rem !important;
+    line-height: 1.2;
+    font-size: 0.88rem;
+}

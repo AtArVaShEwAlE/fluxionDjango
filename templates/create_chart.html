@@ -10,17 +10,20 @@
     <!-- Page Header -->
     <div class="page-header">
         <h1>Create Chart</h1>
-        <p>Build beautiful visualizations from your data</p>
     </div>
 
     <!-- No Data State -->
     <div class="card no-data-state" id="noDataState">
         <div class="empty-state">
+            <div class="no-data-bar"></div>
             <div class="empty-icon"><svg class="icon-xl" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-input-icon lucide-file-input"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M2 15h10"/><path d="m9 18 3-3-3 3"/></svg></div>
-            <h4>No dataset loaded</h4>
-            <p>Pick a recent dataset or add a new one to start charting</p>
-            <button type="button" class="btn btn-primary" id="addDatasetBtn">Add dataset</button>
+            <div class="no-data-text">
+                <h4>No dataset loaded</h4>
+                <p>Pick a recent dataset or add a new one to start charting</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addDatasetBtn">Add dataset</button>
             <input type="file" id="chartFileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+            </div>
             <p class="add-dataset-status" id="addDatasetStatus"></p>
             {% if recent_datasets %}
             <div class="recent-datasets">
@@ -61,6 +64,10 @@
                 <div class="dataset-meta">
                     <span id="datasetRows">0 rows</span> • 
                     <span id="datasetCols">0 columns</span>
+                </div>
+                <div class="chart-suggest" id="chartSuggest" hidden>
+                    <h5>Suggested charts (click one to try it)</h5>
+                    <div class="chart-suggest-list" id="chartSuggestList"></div>
                 </div>
             </div>
 
@@ -129,11 +136,6 @@
                     <dt>Tip</dt><dd id="guideTip"></dd>
                 </dl>
             </div>
-            <div class="chart-suggest" id="chartSuggest" hidden>
-                <h5>Suggested charts for your columns (click one to try it)</h5>
-                <div class="chart-suggest-list" id="chartSuggestList"></div>
-            </div>
-
             <div class="chart-title-section">
                 <label for="chartTitle">Chart Title</label>
                 <input type="text" id="chartTitle" class="chart-title-input" placeholder="Enter your chart title...">

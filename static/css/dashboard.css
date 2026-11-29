@@ -556,3 +556,10 @@ body.page-app .btn-icon-danger:hover {
     background: var(--pa-danger);
     color: #ffffff;
 }
+
+/* file view: wider card, headers keep their width, wide files scroll sideways */
+body.page-app.page-dashboard .container { max-width: 1400px; }
+body.page-app.page-dashboard .data-table-container { overflow-x: auto; }
+body.page-app.page-dashboard .data-table { table-layout: auto; width: 100%; min-width: max-content; }
+body.page-app.page-dashboard .data-table th { white-space: nowrap; min-width: 120px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+body.page-app.page-dashboard .data-table td { max-width: 260px; }
