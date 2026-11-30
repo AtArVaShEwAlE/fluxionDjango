@@ -986,4 +986,4 @@ window.FluxionExtras = (function () {
     }
 
         return { prepare: prepare, apply: apply, hiRes: hiRes, makeFmt: makeFmt, getExportBg: wantBg };
-})();
+})(); 
