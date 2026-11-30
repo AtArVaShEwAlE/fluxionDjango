@@ -26,9 +26,10 @@
         </div>
         <div class="charts-grid" id="chartsGrid">
             {% for chart in charts %}
-                <div class="chart-card" data-title="{{ chart.title|lower }}" data-date="{{ chart.created_at.isoformat }}">
-                    <div class="chart-card-body">
-                        <div>
+                <div class="chart-card" data-id="{{ chart.id }}" data-title="{{ chart.title|lower }}" data-date="{{ chart.created_at.isoformat }}">
+                    <div class="chart-thumb is-loading" role="button" tabindex="0" aria-label="View {{ chart.title }}" onclick="viewChartModal({{ chart.id }})" onkeydown="if (event.key === 'Enter') viewChartModal({{ chart.id }})">
+                        <span class="chart-thumb-box"><canvas class="chart-thumb-canvas"></canvas></span>
+                        <div class="chart-thumb-icon">
                             {% if chart.chart_type == 'bar' %}<div class="icon-lg"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-bar-big-icon lucide-chart-bar-big"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg></div>
                             {% elif chart.chart_type == 'line' %}<div class="icon-lg"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line-icon lucide-chart-line"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
                             {% elif chart.chart_type == 'pie' %}<div class="icon-lg"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-pie-icon lucide-chart-pie"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg></div>
@@ -44,18 +45,23 @@
                             {% else %}<div class="icon-lg"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></div>
                             {% endif %}
                         </div>
-                        <h3 class="chart-title">{{ chart.title }}</h3>
-                        <div class="chart-meta">
-                            <span class="chart-date">{{ chart.created_at|date:"M d, Y \a\t h:i A" }}</span>
-                        </div>
                     </div>
-                    <div class="chart-card-footer">
-                        <button class="btn btn-primary btn-sm" onclick="viewChartModal({{ chart.id }})">
-                            View Chart
-                        </button>
-                        <button class="btn btn-danger btn-sm" onclick="deleteChart({{ chart.id }}, '{{ chart.title|escapejs }}')">
-                            Delete
-                        </button>
+                    <div class="chart-card-info">
+                        <h3 class="chart-title" title="{{ chart.title }}">{{ chart.title }}</h3>
+                        <div class="chart-card-row">
+                            <div class="chart-meta">
+                                <span class="chart-type-tag">{{ chart.get_chart_type_display|default:chart.chart_type }}</span>
+                                <span class="chart-date">{{ chart.created_at|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="chart-acts">
+                                <button type="button" class="chart-act" title="View" aria-label="View chart" onclick="viewChartModal({{ chart.id }})">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                                <button type="button" class="chart-act chart-act-danger" title="Delete" aria-label="Delete chart" onclick="deleteChart({{ chart.id }}, '{{ chart.title|escapejs }}')">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             {% endfor %}
