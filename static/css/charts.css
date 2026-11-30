@@ -321,7 +321,7 @@ body.page-app .empty-actions {
 }
 
 
-/* ---------- Phase 27: compact preview cards ---------- */
+/* ---------- Phase 27: compact cards with chart-type thumbnails ---------- */
 body.page-app.page-charts .charts-grid {
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 1rem;
@@ -341,7 +341,7 @@ body.page-app.page-charts .chart-card:hover {
     box-shadow: 0 8px 22px rgba(16, 32, 26, 0.08);
 }
 
-/* preview area */
+/* thumbnail: a drawn picture of the chart type (see chart_thumbs.js) */
 body.page-app.page-charts .chart-thumb {
     position: relative;
     aspect-ratio: 16 / 10;
@@ -356,48 +356,36 @@ body.page-app.page-charts .chart-thumb:focus-visible {
     outline-offset: -2px;
 }
 
-body.page-app.page-charts .chart-thumb-box {
+body.page-app.page-charts .chart-thumb .thumb-art {
     position: absolute;
-    inset: 8px;
-    z-index: 1;
+    inset: 0;
     display: block;
 }
 
+body.page-app.page-charts .chart-thumb .thumb-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.35s ease;
+}
+
+body.page-app.page-charts .chart-card:hover .thumb-art svg {
+    transform: scale(1.04);
+}
+
+/* no-script fallback: the old type icon, hidden once the thumbnail is drawn */
 body.page-app.page-charts .chart-thumb-icon {
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
     color: var(--pa-accent);
-    opacity: 0.3;
+    opacity: 0.35;
 }
 
-body.page-app.page-charts .chart-thumb-icon .icon-lg {
-    width: 44px;
-    height: 44px;
-}
-
-body.page-app.page-charts .chart-thumb-icon .icon-lg svg {
-    width: 100%;
-    height: 100%;
-}
-
-body.page-app.page-charts .chart-thumb.has-preview .chart-thumb-icon { display: none; }
-body.page-app.page-charts .chart-thumb.no-preview .chart-thumb-box { display: none; }
-
-body.page-app.page-charts .chart-thumb.is-loading::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
-    transform: translateX(-100%);
-    animation: pa-shimmer 1.4s ease-in-out infinite;
-}
-
-@keyframes pa-shimmer {
-    to { transform: translateX(100%); }
-}
+body.page-app.page-charts .chart-thumb-icon .icon-lg { width: 44px; height: 44px; }
+body.page-app.page-charts .chart-thumb-icon .icon-lg svg { width: 100%; height: 100%; }
+body.page-app.page-charts .chart-thumb.has-art .chart-thumb-icon { display: none; }
 
 /* info row: title, then type tag + date on the left, icon buttons on the right */
 body.page-app.page-charts .chart-card-info {
@@ -482,5 +470,6 @@ body.page-app.page-charts .chart-act-danger:hover { background: var(--pa-danger-
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body.page-app.page-charts .chart-thumb.is-loading::after { animation: none; }
+    body.page-app.page-charts .chart-thumb .thumb-art svg { transition: none; }
+    body.page-app.page-charts .chart-card:hover .thumb-art svg { transform: none; }
 }

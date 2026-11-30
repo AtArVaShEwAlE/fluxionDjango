@@ -26,9 +26,8 @@
         </div>
         <div class="charts-grid" id="chartsGrid">
             {% for chart in charts %}
-                <div class="chart-card" data-id="{{ chart.id }}" data-title="{{ chart.title|lower }}" data-date="{{ chart.created_at.isoformat }}">
-                    <div class="chart-thumb is-loading" role="button" tabindex="0" aria-label="View {{ chart.title }}" onclick="viewChartModal({{ chart.id }})" onkeydown="if (event.key === 'Enter') viewChartModal({{ chart.id }})">
-                        <span class="chart-thumb-box"><canvas class="chart-thumb-canvas"></canvas></span>
+                <div class="chart-card" data-id="{{ chart.id }}" data-type="{{ chart.chart_type }}" data-title="{{ chart.title|lower }}" data-date="{{ chart.created_at.isoformat }}">
+                    <div class="chart-thumb" role="button" tabindex="0" aria-label="View {{ chart.title }}" onclick="viewChartModal({{ chart.id }})" onkeydown="if (event.key === 'Enter') viewChartModal({{ chart.id }})">
                         <div class="chart-thumb-icon">
                             {% if chart.chart_type == 'bar' %}<div class="icon-lg"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-bar-big-icon lucide-chart-bar-big"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg></div>
                             {% elif chart.chart_type == 'line' %}<div class="icon-lg"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line-icon lucide-chart-line"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
@@ -127,5 +126,6 @@
 
 {% block extra_js %}
 {% include 'partials/chart_scripts.html' %}
+<script src="{% static 'js/chart_thumbs.js' %}"></script>
 <script src="{% static 'js/charts.js' %}"></script>
 {% endblock %}

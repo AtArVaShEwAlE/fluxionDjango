@@ -73,6 +73,33 @@ function showAlert(message, type = 'info') {
     }, 5000);
 }
 
+// ---------- thumbnails: the board layout (S / M / L tiles) drawn with one picture per chart type ----------
+// The tile list comes from the board view page (its #boardData JSON), so no extra server endpoint is needed.
+async function renderBoardThumb(card) {
+    const thumb = card.querySelector('.report-thumb');
+    const grid = card.querySelector('.report-thumb-grid');
+    try {
+        if (!thumb || !grid || !window.FluxionThumbs) return;
+        const html = await fetch(card.dataset.viewUrl).then(r => r.text());
+        const node = new DOMParser().parseFromString(html, 'text/html').getElementById('boardData');
+        const data = node ? JSON.parse(node.textContent) : null;
+        const tiles = (data && data.tiles) || [];
+        if (!tiles.length) return;   // empty board: the faint icon stays
+        FluxionThumbs.board(grid, tiles.map(t => ({ type: t.chart_type, size: t.size })), card.querySelector('.report-thumb-more'));
+    } catch (error) {
+        console.warn('Thumbnail failed for board', card.dataset.id, error);
+    }
+}
+
+function initBoardThumbs() {
+    if (!window.FluxionThumbs) return;
+    document.querySelectorAll('.report-card').forEach(function (card) {
+        FluxionThumbs.whenVisible(card, function () { renderBoardThumb(card); });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initBoardThumbs);
+
 // Search + sort (pure client-side)
 document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('boardSearchInput');

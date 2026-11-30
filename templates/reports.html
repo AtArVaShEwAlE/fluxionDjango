@@ -30,7 +30,7 @@
         <div class="reports-grid" id="reportsGrid">
             {% for report in reports %}
                 <div class="report-card" data-id="{{ report.id }}" data-title="{{ report.title|lower }}" data-date="{{ report.created_at }}">
-                    <div class="report-thumb is-loading" role="button" tabindex="0" aria-label="View {{ report.title }}" onclick="viewReportModal({{ report.id }})" onkeydown="if (event.key === 'Enter') viewReportModal({{ report.id }})">
+                    <div class="report-thumb" role="button" tabindex="0" aria-label="View {{ report.title }}" onclick="viewReportModal({{ report.id }})" onkeydown="if (event.key === 'Enter') viewReportModal({{ report.id }})">
                         <div class="report-thumb-grid"></div>
                         <div class="report-thumb-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
@@ -107,6 +107,6 @@
 
 {% block extra_js %}
 {% include 'partials/chart_scripts.html' %}
-<script src="{% static 'js/card_preview.js' %}"></script>
+<script src="{% static 'js/chart_thumbs.js' %}"></script>
 <script src="{% static 'js/reports.js' %}"></script>
 {% endblock %}

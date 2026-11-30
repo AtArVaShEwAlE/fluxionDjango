@@ -323,7 +323,7 @@ function showAlert(message, type = 'info') {
 
 document.addEventListener('DOMContentLoaded', function() {
     initReportListControls();
-    initReportPreviews();
+    initReportThumbs();
 
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
@@ -335,52 +335,25 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// ---------- card previews: up to 4 small charts of the report, loaded when the card scrolls into view ----------
-const PREVIEW_TILES = 4;
-
-async function renderReportPreview(card) {
+// ---------- thumbnails: the chart types inside the report, drawn as a mosaic ----------
+async function renderReportThumb(card) {
     const thumb = card.querySelector('.report-thumb');
     const grid = card.querySelector('.report-thumb-grid');
-    if (!thumb || !grid || !window.Chart || !window.FluxionChart || !window.FluxionPreview) return;
     try {
-        const response = await fetch(`/get-report/${card.dataset.id}`);
-        const data = await response.json();
-        if (!data.success) throw new Error('no report');
-        const charts = (data.report && data.report.charts) || [];
-        if (!charts.length) throw new Error('empty report');
-        const shown = charts.slice(0, PREVIEW_TILES);
-        grid.className = 'report-thumb-grid is-' + shown.length;
-        const jobs = shown.map(function (chart) {
-            const tile = document.createElement('span');
-            tile.className = 'report-tile';
-            const box = document.createElement('span');
-            box.className = 'report-tile-box';
-            const canvas = document.createElement('canvas');
-            box.appendChild(canvas);
-            tile.appendChild(box);
-            grid.appendChild(tile);
-            return FluxionPreview.draw(canvas, chart).catch(function () { tile.classList.add('no-preview'); });
-        });
-        if (charts.length > shown.length) {
-            const more = card.querySelector('.report-thumb-more');
-            more.textContent = '+' + (charts.length - shown.length);
-            more.hidden = false;
-        }
-        thumb.classList.add('has-preview');
-        await Promise.all(jobs);
+        if (!thumb || !grid || !window.FluxionThumbs) return;
+        const data = await fetch(`/get-report/${card.dataset.id}`).then(r => r.json());
+        const charts = (data.success && data.report && data.report.charts) || [];
+        if (!charts.length) return;   // nothing left in the report: the faint icon stays
+        FluxionThumbs.mosaic(grid, charts.map(c => ({ type: c.chart_type })), card.querySelector('.report-thumb-more'));
     } catch (error) {
-        thumb.classList.add('no-preview');
-    } finally {
-        thumb.classList.remove('is-loading');
+        console.warn('Thumbnail failed for report', card.dataset.id, error);
     }
 }
 
-function initReportPreviews() {
-    if (!window.FluxionPreview) return;
+function initReportThumbs() {
+    if (!window.FluxionThumbs) return;
     document.querySelectorAll('.report-card').forEach(function (card) {
-        FluxionPreview.whenVisible(card, function () {
-            FluxionPreview.enqueue(function () { return renderReportPreview(card); });
-        });
+        FluxionThumbs.whenVisible(card, function () { renderReportThumb(card); });
     });
 }
 

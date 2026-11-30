@@ -178,3 +178,53 @@ body.page-view-board .board-filter-clear {
     font-family: inherit;
     cursor: pointer;
 }
+
+
+/* ---------- Phase 27: board view polish ---------- */
+body.page-view-board .page-header { margin-bottom: 1.25rem; padding: 1rem 0 0; }
+
+body.page-view-board #boardStatus {
+    display: inline-block;
+    margin: 0;
+    padding: 0.25rem 0.8rem;
+    background: var(--pa-bg-soft);
+    border: 1px solid var(--pa-border);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+body.page-view-board .board-grid { gap: 1rem; }
+
+body.page-view-board .board-tile {
+    padding: 1rem 1.1rem 1.1rem;
+    border-radius: 12px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.page-view-board .board-tile:hover {
+    border-color: var(--pa-border-strong);
+    box-shadow: 0 8px 22px rgba(16, 32, 26, 0.07);
+}
+
+body.page-view-board .board-tile h4 { margin-bottom: 0.6rem; font-size: 0.95rem; }
+
+@media (min-width: 901px) {
+    body.page-view-board .page-header h1 { margin: 40px 0 0.4rem; font-size: 1.8rem; }
+
+    /* actions become one toolbar */
+    body.page-view-board .board-view-actions {
+        display: flex;
+        width: max-content;
+        max-width: 100%;
+        margin: 0.9rem auto 0;
+        gap: 0.4rem;
+        padding: 0.4rem;
+        background: #ffffff;
+        border: 1px solid var(--pa-border);
+        border-radius: 12px;
+    }
+
+    body.page-view-board .board-view-actions .btn { min-height: 0; padding: 0.45rem 0.95rem; font-size: 0.85rem; }
+    body.page-view-board .board-view-actions label { padding: 0 0.4rem; color: var(--pa-ink-soft); }
+}

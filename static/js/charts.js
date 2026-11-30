@@ -375,7 +375,7 @@ function copyToClipboard(text) {
 // Initialize page
 document.addEventListener('DOMContentLoaded', function() {
     initListControls();
-    initCardPreviews();
+    initCardThumbs();
 
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
@@ -387,78 +387,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// ---------- card previews: a small live render, loaded when the card scrolls into view ----------
-const PREVIEW_PARALLEL = 3;
-const previewQueue = [];
-let previewActive = 0;
-
-// small, calm version of the real config: no legend, title, axes, tooltips or hover
-function quietConfig(cfg) {
-    const o = cfg.options = cfg.options || {};
-    o.animation = false;
-    o.events = [];
-    o.layout = { padding: 2 };
-    o.plugins = o.plugins || {};
-    ['legend', 'title', 'subtitle', 'tooltip'].forEach(function (k) {
-        o.plugins[k] = Object.assign({}, o.plugins[k], { display: false });
+// Thumbnails: a drawn picture of the chart type on every card (no data, no requests)
+function initCardThumbs() {
+    if (!window.FluxionThumbs) return;
+    document.querySelectorAll('.chart-card').forEach(function (card) {
+        FluxionThumbs.fillCard(card.querySelector('.chart-thumb'), card.dataset.type);
     });
-    o.plugins.tooltip.enabled = false;
-    Object.keys(o.scales || {}).forEach(function (k) { o.scales[k].display = false; });
-    return cfg;
-}
-
-async function renderCardPreview(card) {
-    const thumb = card.querySelector('.chart-thumb');
-    const canvas = card.querySelector('.chart-thumb-canvas');
-    if (!thumb || !canvas || !window.Chart || !window.FluxionChart) return;
-    const id = card.dataset.id;
-    try {
-        const replies = await Promise.all([
-            fetch(`/get-chart/${id}`).then(r => r.json()),
-            fetch(`/chart-data/${id}`).then(r => r.json())
-        ]);
-        const meta = replies[0];
-        const result = replies[1];
-        if (!meta.success || !result.success) throw new Error('no data');
-        const chart = meta.chart;
-        const options = Object.assign({}, chart.config.chart_options || {}, { animate: false, show_title: false });
-        const cfg = quietConfig(FluxionChart.buildConfig(
-            result, chart.chart_type, chart.config.color_scheme,
-            { maintainAspectRatio: false, options: options, chartTitle: '' }
-        ));
-        new Chart(canvas.getContext('2d'), cfg);
-        thumb.classList.add('has-preview');
-    } catch (error) {
-        thumb.classList.add('no-preview');
-    } finally {
-        thumb.classList.remove('is-loading');
-    }
-}
-
-function pumpPreviews() {
-    while (previewActive < PREVIEW_PARALLEL && previewQueue.length) {
-        const card = previewQueue.shift();
-        previewActive++;
-        renderCardPreview(card).finally(function () {
-            previewActive--;
-            pumpPreviews();
-        });
-    }
-}
-
-function initCardPreviews() {
-    const cards = Array.from(document.querySelectorAll('.chart-card'));
-    if (!cards.length) return;
-    function queue(card) { previewQueue.push(card); pumpPreviews(); }
-    if (!('IntersectionObserver' in window)) { cards.forEach(queue); return; }
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            observer.unobserve(entry.target);
-            queue(entry.target);
-        });
-    }, { rootMargin: '250px' });
-    cards.forEach(function (card) { observer.observe(card); });
 }
 
 // Search + sort for the chart grid (pure client-side, cards already in the DOM)
