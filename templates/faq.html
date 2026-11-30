@@ -56,7 +56,7 @@
         <details class="faq-item" data-cat="charts">
             <summary>How do I create a chart?</summary>
             <div class="faq-answer">
-                <p>After uploading, hit "Create Chart" on the dataset preview. Pick one of 22 chart types and widgets (bar, line, pie, scatter, horizontal bar, area, doughnut, radar, stacked bar, combo, histogram, stacked area, dual-axis line, bubble, waterfall, funnel, Pareto, bullet, density, Gantt, gauge or sparkline), choose your columns, give it a title, and hit Update Chart to preview. The Customise panel lets you change the title, legend, axis titles, grid, font size, colours and line smoothing. Save Chart stores it under <a href="{% url 'charts' %}" class="auth-link">My Charts</a>.</p>
+                <p>After uploading, hit "Create Chart" on the dataset preview. Suggested charts for your columns appear under the file name, or pick any of the 30 chart types yourself, grouped as Compare, Trend, Parts of a whole, Spread, Relationship, Plan and progress, Tables, and Flow and hierarchy. The Chart types topic below explains each one. Choose your columns, give it a title, and hit Update Chart to preview. The Customise panel covers the title, legend, axis titles, grid, font size, colours, number format, Rows from / to and more. Save Chart stores it under <a href="{% url 'charts' %}" class="auth-link">My Charts</a>.</p>
             </div>
         </details>
 
@@ -81,6 +81,41 @@
             </div>
         </details>
 
+        <details class="faq-item" data-cat="charts">
+            <summary>Can I filter a board?</summary>
+            <div class="faq-answer">
+                <p>Yes. When you create or edit a board, pick up to 3 columns as slicers. People viewing the board choose values for a text column, or a minimum and maximum for a number column, and every chart on the board updates. This works on shared boards too. The choice is not saved, so a reload clears it. A chart whose dataset has no such column ignores the filter. Viewers can see the values in your slicer columns.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="charts">
+            <summary>How do I chart only some rows?</summary>
+            <div class="faq-answer">
+                <p>Open Customise and set Rows from / to using row numbers, for example 45 to 128. Show top N keeps only the biggest categories. Both work on the chart types where they make sense. The Live page has the same row range for dataset streams.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="charts">
+            <summary>What can I do on the Live page?</summary>
+            <div class="faq-answer">
+                <p>Stream simulated data, a column from one of your datasets, or an API that returns JSON. 17 chart types work there: bar, horizontal bar, radar, line, area, sparkline, pie, doughnut, funnel, waterfall, Pareto, histogram, density, box plot, scatter, gauge and table. The table shows the latest rows and the box plot summarises the last N values. Save image exports the chart. Live charts are not saved to My Charts.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="charts">
+            <summary>Can I record a live chart as a video?</summary>
+            <div class="faq-answer">
+                <p>Yes. Press Record video, then Stop recording to save. You get a WebM file (MP4 if your browser cannot make WebM), up to 3 minutes. The chart is drawn at a higher resolution while recording so the video stays sharp. Keep the tab open and visible: browsers slow hidden tabs and the video can freeze. The White background tick applies. Untick it and the video background is black, because video has no transparency.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="charts">
+            <summary>How do I export a chart as an image or PDF?</summary>
+            <div class="faq-answer">
+                <p>Use Download on Create Chart, the PNG and PDF buttons in My Charts, on boards and on shared pages, or Save image on the Live page. Tick White background for a white fill. Untick it for a transparent PNG.</p>
+            </div>
+        </details>
+
         <details class="faq-item" data-cat="sharing">
             <summary>How do I share a chart, report or board?</summary>
             <div class="faq-answer">
@@ -92,6 +127,13 @@
             <summary>Can I embed a chart on my own site?</summary>
             <div class="faq-answer">
                 <p>Yes. Charts and reports have an Embed button that copies an <code>&lt;iframe&gt;</code> snippet you can paste into any webpage. Boards are shared by link only.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="data">
+            <summary>Can people screenshot my charts?</summary>
+            <div class="faq-answer">
+                <p>Fluxion blurs charts when the window loses focus or PrintScreen is pressed, hides them when printing, and blocks right-click on them. That stops casual capture, but no website can stop a phone camera or a screen recorder, so share only what you are happy for viewers to see.</p>
             </div>
         </details>
 

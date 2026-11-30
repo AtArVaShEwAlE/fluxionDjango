@@ -22,7 +22,9 @@
         let shown = 0;
 
         items.forEach(function (item) {
-            const catOk = activeCat === 'all' || item.getAttribute('data-cat') === activeCat;
+            const cat = item.getAttribute('data-cat');
+            // "All" keeps the 30 chart-type entries out of the way. Searching, or the Chart types chip, shows them.
+            const catOk = activeCat === 'all' ? (Boolean(query) || cat !== 'types') : cat === activeCat;
             const textOk = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
             const visible = catOk && textOk;
             item.hidden = !visible;

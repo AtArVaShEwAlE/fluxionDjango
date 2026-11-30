@@ -7,7 +7,7 @@
 
 {% block head_meta %}
 <script>document.documentElement.classList.add('lx-motion');setTimeout(function(){if(!window.__lxMotion){document.documentElement.classList.remove('lx-motion');}},3000);</script>
-<meta name="description" content="Upload a CSV or Excel file and turn it into charts, reports and self-refreshing boards. 22 chart types and widgets, live data, public share links. No formulas, no setup.">
+<meta name="description" content="Upload a CSV or Excel file and turn it into charts, reports and self-refreshing boards. 30 chart types and widgets, live data, public share links. No formulas, no setup.">
 <meta property="og:site_name" content="Fluxion">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fluxion - Turn Spreadsheets Into Answers">
@@ -48,7 +48,7 @@
             <ul class="lx-checks" data-lx data-lx-delay="220">
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No credit card required</li>
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>CSV and Excel files up to 16 MB</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>22 chart types and widgets, fully customisable</li>
+                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30 chart types and widgets, fully customisable</li>
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Public links, viewers need no account</li>
             </ul>
         </div>
@@ -81,7 +81,7 @@
 <!-- ============ Facts strip ============ -->
 <section class="lx-strip" data-lx>
     <div class="lx-strip-inner">
-        <div class="lx-fact"><span class="lx-fact-num" data-count="11">11</span><span class="lx-fact-label">chart types</span></div>
+        <div class="lx-fact"><span class="lx-fact-num" data-count="30">30</span><span class="lx-fact-label">chart types</span></div>
         <div class="lx-fact"><span class="lx-fact-num" data-count="16" data-suffix=" MB">16 MB</span><span class="lx-fact-label">per uploaded file</span></div>
         <div class="lx-fact"><span class="lx-fact-num" data-count="3">3</span><span class="lx-fact-label">file formats: CSV, XLSX, XLS</span></div>
         <div class="lx-fact"><span class="lx-fact-num" data-count="1">1</span><span class="lx-fact-label">link to share a chart, report or board</span></div>
@@ -150,8 +150,8 @@
             </article>
             <article class="lx-card" data-lx data-lx-delay="160">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
-                <h3>22 chart types</h3>
-                <p>Bar, line, pie, scatter, horizontal bar, area, doughnut, radar, stacked bar, combo and histogram. Switch type without re-uploading.</p>
+                <h3>30 chart types</h3>
+                <p>Bar, line, pie and scatter, up to Gantt, gauge, pivot tables, heatmaps, box plots, Sankey, sunburst and Marimekko. Eight groups, and you can switch type without re-uploading.</p>
             </article>
             <article class="lx-card" data-lx data-lx-delay="0">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/></svg></div>
@@ -176,12 +176,12 @@
             <article class="lx-card" data-lx data-lx-delay="80">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
                 <h3>Live Charts</h3>
-                <p>Stream data into a line, bar, scatter or gauge view from simulated data, one of your datasets or an API endpoint that returns JSON.</p>
+                <p>Stream data into 17 chart types, including line, bar, gauge, table and box plot, from simulated data, one of your datasets or an API endpoint that returns JSON.</p>
             </article>
             <article class="lx-card" data-lx data-lx-delay="160">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></div>
                 <h3>Share and embed</h3>
-                <p>One public link per chart, report or board. Unshare any time, embed charts and reports with an iframe, and export charts as PNG or PDF.</p>
+                <p>One public link per chart, report or board. Unshare any time, embed charts and reports with an iframe, and export charts as PNG or PDF with a white or transparent background.</p>
             </article>
         </div>
     </div>
@@ -214,6 +214,7 @@
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Refresh on demand or on a timer</li>
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Download the whole board as PNG or PDF</li>
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Share it with one public link</li>
+                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Filter every chart on the board with up to 3 slicers</li>
             </ul>
         </div>
         <div class="lx-board" id="lxBoard" data-lx data-lx-delay="120" aria-hidden="true">
@@ -248,10 +249,11 @@
         </div>
         <div class="lx-split-copy" data-lx data-lx-delay="120">
             <h2>Watch your data move in real time</h2>
-            <p>Start with built-in simulated data, stream a column from one of your own datasets, or poll an API endpoint that returns JSON. Choose a line, bar, scatter or gauge view, then set the update interval, the number of points and the colour scheme.</p>
+            <p>Start with built-in simulated data, stream a column from one of your own datasets, or poll an API endpoint that returns JSON. Choose from 17 chart types, including line, bar, gauge, table and box plot, then set the update interval, the number of points and the colour scheme.</p>
             <ul class="lx-list">
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Update interval from 100 ms to 5 seconds</li>
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pause, resume, clear and export an image</li>
+                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Record a sharp video of the live chart, up to 3 minutes</li>
                 <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Point it at your own API with a JSON value path</li>
             </ul>
         </div>
@@ -296,11 +298,11 @@
 </section>
 
 <!-- ============ Chart types marquee ============ -->
-<section class="lx-marquee-sec" aria-label="Chart types: bar, line, pie, scatter, horizontal bar, area, doughnut, radar, stacked bar, combo, histogram">
+<section class="lx-marquee-sec" aria-label="Chart types: bar, horizontal bar, line, area, pie, doughnut, scatter, radar, stacked bar, combo, histogram, stacked area, dual-axis line, bubble, waterfall, funnel, pareto, bullet, density, gantt, gauge, sparkline, table, pivot table, heatmap, box plot, sankey, sunburst, marimekko, key influencers">
     <div class="lx-marquee" aria-hidden="true">
-        <div class="lx-marquee-track">
-            <span class="lx-chip">Bar</span><span class="lx-chip">Line</span><span class="lx-chip">Pie</span><span class="lx-chip">Scatter</span><span class="lx-chip">Horizontal bar</span><span class="lx-chip">Area</span><span class="lx-chip">Doughnut</span><span class="lx-chip">Radar</span><span class="lx-chip">Stacked bar</span><span class="lx-chip">Combo</span><span class="lx-chip">Histogram</span>
-            <span class="lx-chip">Bar</span><span class="lx-chip">Line</span><span class="lx-chip">Pie</span><span class="lx-chip">Scatter</span><span class="lx-chip">Horizontal bar</span><span class="lx-chip">Area</span><span class="lx-chip">Doughnut</span><span class="lx-chip">Radar</span><span class="lx-chip">Stacked bar</span><span class="lx-chip">Combo</span><span class="lx-chip">Histogram</span>
+        <div class="lx-marquee-track" style="animation-duration: 60s">
+        <span class="lx-chip">Bar</span><span class="lx-chip">Horizontal bar</span><span class="lx-chip">Line</span><span class="lx-chip">Area</span><span class="lx-chip">Pie</span><span class="lx-chip">Doughnut</span><span class="lx-chip">Scatter</span><span class="lx-chip">Radar</span><span class="lx-chip">Stacked bar</span><span class="lx-chip">Combo</span><span class="lx-chip">Histogram</span><span class="lx-chip">Stacked area</span><span class="lx-chip">Dual-axis line</span><span class="lx-chip">Bubble</span><span class="lx-chip">Waterfall</span><span class="lx-chip">Funnel</span><span class="lx-chip">Pareto</span><span class="lx-chip">Bullet</span><span class="lx-chip">Density</span><span class="lx-chip">Gantt</span><span class="lx-chip">Gauge</span><span class="lx-chip">Sparkline</span><span class="lx-chip">Table</span><span class="lx-chip">Pivot table</span><span class="lx-chip">Heatmap</span><span class="lx-chip">Box plot</span><span class="lx-chip">Sankey</span><span class="lx-chip">Sunburst</span><span class="lx-chip">Marimekko</span><span class="lx-chip">Key influencers</span>
+        <span class="lx-chip">Bar</span><span class="lx-chip">Horizontal bar</span><span class="lx-chip">Line</span><span class="lx-chip">Area</span><span class="lx-chip">Pie</span><span class="lx-chip">Doughnut</span><span class="lx-chip">Scatter</span><span class="lx-chip">Radar</span><span class="lx-chip">Stacked bar</span><span class="lx-chip">Combo</span><span class="lx-chip">Histogram</span><span class="lx-chip">Stacked area</span><span class="lx-chip">Dual-axis line</span><span class="lx-chip">Bubble</span><span class="lx-chip">Waterfall</span><span class="lx-chip">Funnel</span><span class="lx-chip">Pareto</span><span class="lx-chip">Bullet</span><span class="lx-chip">Density</span><span class="lx-chip">Gantt</span><span class="lx-chip">Gauge</span><span class="lx-chip">Sparkline</span><span class="lx-chip">Table</span><span class="lx-chip">Pivot table</span><span class="lx-chip">Heatmap</span><span class="lx-chip">Box plot</span><span class="lx-chip">Sankey</span><span class="lx-chip">Sunburst</span><span class="lx-chip">Marimekko</span><span class="lx-chip">Key influencers</span>
         </div>
     </div>
 </section>
