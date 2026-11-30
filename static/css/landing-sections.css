@@ -469,3 +469,44 @@ body.page-landing .lx-cta-card .ln-btn-primary:focus-visible {
         animation: none;
     }
 }
+
+
+/* ---------- Phase 26 polish ---------- */
+
+/* use cases are not a sequence: short accent bar instead of 01-04 badges, one hover signal only */
+body.page-landing .lx-use::before {
+    counter-increment: none;
+    content: '';
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin-bottom: 1.1rem;
+    background: var(--ln-accent, #1F9D6E);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+body.page-landing .lx-use:hover::before {
+    width: 52px;
+    background: var(--ln-accent, #1F9D6E);
+    color: inherit;
+    transform: none;
+}
+
+body.page-landing .lx-use::after {
+    display: none;
+}
+
+body.page-landing .lx-use:hover {
+    transform: translateY(-3px);
+}
+
+/* 30 chart chips instead of 11: slightly smaller so the strip stays calm */
+body.page-landing .lx-marquee-track {
+    gap: 0.7rem;
+}
+
+body.page-landing .lx-chip {
+    padding: 0.5rem 1.05rem;
+    font-size: 0.9rem;
+}
