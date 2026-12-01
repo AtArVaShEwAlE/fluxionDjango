@@ -111,6 +111,32 @@ for k in ('second_axis', 'center_total', 'insight', 'zoom'):
     check(f'{k} "yes" dropped', clean_options({k: 'yes'}), {})
     check(f'{k} True kept', clean_options({k: True}), {k: True})
 
+# Phase 28 keys
+FULL3 = {'entrance': 'grow', 'shadow': True, 'bar_radius': 8, 'line_width': 3, 'point_style': 'triangle'}
+check('28 full roundtrip', clean_options(dict(FULL3)), FULL3)
+check('28 idempotent', clean_options(clean_options(dict(FULL3))), FULL3)
+for v in ('grow', 'rise', 'fade', 'draw'):
+    check(f'entrance {v} kept', clean_options({'entrance': v}), {'entrance': v})
+check('entrance bad dropped', clean_options({'entrance': 'spin'}), {})
+check('entrance list no crash', clean_options({'entrance': ['grow']}), {})
+check('entrance none dropped', clean_options({'entrance': 'none'}), {})
+check('shadow "yes" dropped', clean_options({'shadow': 'yes'}), {})
+check('shadow False kept', clean_options({'shadow': False}), {'shadow': False})
+for v in ('circle', 'rect', 'triangle', 'none'):
+    check(f'point_style {v} kept', clean_options({'point_style': v}), {'point_style': v})
+check('point_style bad dropped', clean_options({'point_style': 'star'}), {})
+check('bar_radius 0 kept', clean_options({'bar_radius': 0}), {'bar_radius': 0})
+check('bar_radius 20 kept', clean_options({'bar_radius': 20}), {'bar_radius': 20})
+check('bar_radius 21 dropped', clean_options({'bar_radius': 21}), {})
+check('bar_radius -1 dropped', clean_options({'bar_radius': -1}), {})
+check('bar_radius True dropped', clean_options({'bar_radius': True}), {})
+check('bar_radius str dropped', clean_options({'bar_radius': '5'}), {})
+check('bar_radius 5.0 -> 5', clean_options({'bar_radius': 5.0}), {'bar_radius': 5})
+check('line_width 1 kept', clean_options({'line_width': 1}), {'line_width': 1})
+check('line_width 6 kept', clean_options({'line_width': 6}), {'line_width': 6})
+check('line_width 0 dropped', clean_options({'line_width': 0}), {})
+check('line_width 7 dropped', clean_options({'line_width': 7}), {})
+
 w = max(len(r[1]) for r in rows)
 for res, label, got, exp in rows:
     if res == 'FAIL':

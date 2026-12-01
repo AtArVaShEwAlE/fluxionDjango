@@ -22,6 +22,12 @@ MIN_LAST_N = 3
 MAX_LAST_N = 200
 MAX_ROW = 10_000_000
 
+ENTRANCES = ('grow', 'rise', 'fade', 'draw')
+POINT_STYLES = ('circle', 'rect', 'triangle', 'none')
+MIN_RADIUS = 0
+MAX_RADIUS = 20
+MIN_LINE = 1
+MAX_LINE = 6
 
 def _text(value, limit):
     """Stripped string, or None if not a string / empty / too long."""
@@ -71,7 +77,7 @@ def clean_options(raw):
     out = {}
     for key in ('show_title', 'grid', 'smooth', 'value_labels', 'highlight', 'trendline',
                 'log_scale', 'gradient', 'animate', 'second_axis', 'center_total', 'insight', 'zoom',
-                'spark_points', 'spark_minmax', 'spark_header'):
+                'spark_points', 'spark_minmax', 'spark_header', 'shadow'):
         if isinstance(raw.get(key), bool):
             out[key] = raw[key]
     for key, limit in (('title_text', MAX_TITLE), ('x_title', MAX_AXIS_TITLE),
@@ -89,7 +95,8 @@ def clean_options(raw):
     if (isinstance(refs, list) and 0 < len(refs) <= 3
             and all(isinstance(r, str) and r in REF_LINES for r in refs)):
         out['ref_lines'] = [r for r in REF_LINES if r in refs]
-    for key, allowed in (('sort', SORTS), ('number_format', NUMBER_FORMATS)):
+    for key, allowed in (('sort', SORTS), ('number_format', NUMBER_FORMATS),
+                         ('entrance', ENTRANCES), ('point_style', POINT_STYLES)):
         value = raw.get(key)
         if isinstance(value, str) and value in allowed:
             out[key] = value
@@ -115,6 +122,12 @@ def clean_options(raw):
         value = raw.get(key)
         if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and abs(value) <= 1e15:
             out[key] = float(value)
+    for key, lo, hi in (('bar_radius', MIN_RADIUS, MAX_RADIUS), ('line_width', MIN_LINE, MAX_LINE)):
+        value = raw.get(key)
+        if isinstance(value, float) and value.is_integer():
+            value = int(value)
+        if isinstance(value, int) and not isinstance(value, bool) and lo <= value <= hi:
+            out[key] = value
     colors = _colors(raw.get('series_colors'))
     if colors:
         out['series_colors'] = colors
