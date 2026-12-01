@@ -16,6 +16,16 @@ window.FluxionOptionsPanel = (function () {
     const GRAD_OK = ['bar', 'hbar', 'combo', 'histogram', 'area', 'pareto', 'sparkline'];
     const ZOOM_OK = ['line', 'area', 'scatter', 'bar', 'combo'];
     const ENT_OK = ['bar', 'hbar', 'stacked', 'combo', 'histogram', 'line', 'area', 'radar', 'pie', 'doughnut', 'scatter'];
+    const BAR_T = ['bar', 'hbar', 'stacked', 'combo', 'histogram'];
+    const LINE_T = ['line', 'area', 'combo', 'radar', 'scatter'];
+    // one-click looks: each sets only these keys (Default clears them)
+    const LOOK_KEYS = ['bar_radius', 'line_width', 'point_style', 'shadow', 'gradient', 'font_size'];
+    const LOOKS = {
+        default: {},
+        clean: { bar_radius: 2, line_width: 2, point_style: 'none', gradient: false },
+        soft: { bar_radius: 14, line_width: 3, point_style: 'circle', shadow: true },
+        bold: { bar_radius: 0, line_width: 5, point_style: 'rect', gradient: false, font_size: 14 }
+    };
     const MAX_COLORS = 10;
 
     let state = {}; 
@@ -124,6 +134,11 @@ window.FluxionOptionsPanel = (function () {
         show('spark3', type === 'sparkline');
         show('xrange', type === 'density');
         show('entrance', ENT_OK.indexOf(type) !== -1);
+        show('look', ENT_OK.indexOf(type) !== -1);
+        show('barradius', BAR_T.indexOf(type) !== -1);
+        show('linewidth', LINE_T.indexOf(type) !== -1);
+        show('pointstyle', LINE_T.indexOf(type) !== -1);
+        show('shadow', ENT_OK.indexOf(type) !== -1);
     }
 
     function syncControls() {
@@ -152,6 +167,10 @@ window.FluxionOptionsPanel = (function () {
         $('optGradient').checked = state.gradient !== false;
         $('optAnimate').checked = state.animate !== false;
         $('optEntrance').value = state.entrance || '';
+        $('optBarRadius').value = state.bar_radius === undefined ? '' : state.bar_radius;
+        $('optLineWidth').value = state.line_width === undefined ? '' : state.line_width;
+        $('optPointStyle').value = state.point_style || '';
+        $('optShadow').checked = state.shadow === true;
         $('optAxis2').checked = state.second_axis === true;
         $('optTotal').checked = state.center_total === true;
         $('optInsight').checked = state.insight === true;
@@ -235,6 +254,29 @@ window.FluxionOptionsPanel = (function () {
         };
         ['optRefAvg', 'optRefMin', 'optRefMax'].forEach(id => listen(id, 'change', readRefs));
         listen('optEntrance', 'change', e => setOrDelete('entrance', e.target.value));
+        listen('optPointStyle', 'change', e => setOrDelete('point_style', e.target.value));
+        listen('optShadow', 'change', e => { if (e.target.checked) state.shadow = true; else delete state.shadow; });
+        const readInt = (id, key, lo, hi, clamp) => {
+            const el = $(id);
+            if (el.value === '') { delete state[key]; return; }
+            const n = parseInt(el.value, 10);
+            if (!Number.isFinite(n)) return;
+            if (n >= lo && n <= hi) state[key] = n;
+            else if (clamp) { const c = Math.min(hi, Math.max(lo, n)); el.value = c; state[key] = c; }
+        };
+        listen('optBarRadius', 'input', () => readInt('optBarRadius', 'bar_radius', 0, 20, false));
+        listen('optBarRadius', 'change', () => readInt('optBarRadius', 'bar_radius', 0, 20, true));
+        listen('optLineWidth', 'input', () => readInt('optLineWidth', 'line_width', 1, 6, false));
+        listen('optLineWidth', 'change', () => readInt('optLineWidth', 'line_width', 1, 6, true));
+        document.querySelectorAll('#customisePanel [data-look]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const look = LOOKS[btn.getAttribute('data-look')] || {};
+                LOOK_KEYS.forEach(k => { delete state[k]; });
+                Object.keys(look).forEach(k => { state[k] = look[k]; });
+                syncControls();
+                changed();
+            });
+        });
         listen('optNumFormat', 'change', e => setOrDelete('number_format', e.target.value === 'auto' ? '' : e.target.value));
         const readTop = clamp => {
             const el = $('optTopN');

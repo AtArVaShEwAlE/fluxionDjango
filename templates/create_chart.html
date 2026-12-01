@@ -223,6 +223,10 @@
                             <option value="purple">Purple Tones</option>
                             <option value="rainbow">Rainbow</option>
                             <option value="cbsafe">Colour-blind safe</option>
+                            <option value="ocean">Ocean</option>
+                            <option value="sunset">Sunset</option>
+                            <option value="pastel">Pastel</option>
+                            <option value="mono">Mono</option>
                         </select>
                     </div>
                 </div>
@@ -334,6 +338,34 @@
                                     <option value="draw">Draw</option>
                                 </select>
                             </div>
+                            <div class="opt-entrance" data-opt="look">
+                                <label>Look</label>
+                                <div class="opt-look-row">
+                                    <button type="button" class="btn btn-secondary btn-sm" data-look="default">Default</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" data-look="clean">Clean</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" data-look="soft">Soft</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" data-look="bold">Bold</button>
+                                </div>
+                            </div>
+                            <div class="opt-entrance" data-opt="barradius">
+                                <label for="optBarRadius">Bar corners (0-20)</label>
+                                <input type="number" id="optBarRadius" class="form-input" min="0" max="20" placeholder="Default">
+                            </div>
+                            <div class="opt-entrance" data-opt="linewidth">
+                                <label for="optLineWidth">Line width (1-6)</label>
+                                <input type="number" id="optLineWidth" class="form-input" min="1" max="6" placeholder="Default">
+                            </div>
+                            <div class="opt-entrance" data-opt="pointstyle">
+                                <label for="optPointStyle">Point style</label>
+                                <select id="optPointStyle" class="form-select">
+                                    <option value="">Default</option>
+                                    <option value="circle">Circle</option>
+                                    <option value="rect">Square</option>
+                                    <option value="triangle">Triangle</option>
+                                    <option value="none">None</option>
+                                </select>
+                            </div>
+                            <label class="opt-check" data-opt="shadow"><input type="checkbox" id="optShadow"> Soft shadow</label>
                             <label class="opt-check" data-opt="axis2"><input type="checkbox" id="optAxis2"> Second Y axis for lines</label>
                             <label class="opt-check" data-opt="total"><input type="checkbox" id="optTotal"> Centre total</label>
                             <label class="opt-check" data-opt="zoom"><input type="checkbox" id="optZoom"> Zoom and pan</label>

@@ -9,7 +9,11 @@ window.FluxionChart = (function () {
         blue: ['#3B82F6', '#2563EB', '#1D4ED8', '#1E40AF', '#1E3A8A'],
         purple: ['#8B5CF6', '#7C3AED', '#6D28D9', '#5B21B6', '#4C1D95'],
         rainbow: ['#EF4444', '#F97316', '#EAB308', '#22C55E', '#3B82F6', '#8B5CF6'],
-        cbsafe: ['#0072B2', '#E69F00', '#009E73', '#D55E00', '#CC79A7', '#56B4E9']
+        cbsafe: ['#0072B2', '#E69F00', '#009E73', '#D55E00', '#CC79A7', '#56B4E9'],
+        ocean: ['#0EA5E9', '#06B6D4', '#0284C7', '#38BDF8', '#0369A1', '#67E8F9'],
+        sunset: ['#F97316', '#EF4444', '#F59E0B', '#EC4899', '#B91C1C', '#FB923C'],
+        pastel: ['#93C5FD', '#A7F3D0', '#FDE68A', '#FBCFE8', '#C4B5FD', '#FCA5A5'],
+        mono: ['#111827', '#4B5563', '#9CA3AF', '#D1D5DB', '#374151', '#6B7280']
     };
     // Chart.js has no 'hbar' / 'area' type: they are bar / line plus options.
     const JS_TYPE = { hbar: 'bar', area: 'line', stacked: 'bar', combo: 'bar', histogram: 'bar' };

@@ -915,6 +915,22 @@ window.FluxionExtras = (function () {
         };
     }
 
+    // ---------- look (Phase 28B): soft shadow behind the data ----------
+    function shadowPlugin() {
+        return {
+            id: 'fxShadow',
+            beforeDatasetDraw: function (chart) {
+                const c = chart.ctx;
+                const k = chart.currentDevicePixelRatio || 1;   // shadow size ignores the canvas scale
+                c.save();
+                c.shadowColor = 'rgba(16,32,26,0.30)';
+                c.shadowBlur = 12 * k;
+                c.shadowOffsetY = 5 * k;
+            },
+            afterDatasetDraw: function (chart) { chart.ctx.restore(); }
+        };
+    }
+
     // ---------- config patch ----------
     function solidify(datasets) {
         datasets.forEach(function (ds) {
@@ -1025,6 +1041,22 @@ window.FluxionExtras = (function () {
                 ds.borderWidth = 2;
             });
         }
+
+        if (ENT_OK.indexOf(type) !== -1) {
+            config.data.datasets.forEach(function (ds) {
+                const kind = ds.type || config.type;
+                if (kind === 'bar' && o.bar_radius !== undefined) {
+                    ds.borderRadius = o.bar_radius;
+                    ds.borderSkipped = (o.bar_radius && type !== 'stacked') ? 'start' : false;
+                }
+                if ((kind === 'line' || kind === 'radar') && o.line_width !== undefined) ds.borderWidth = o.line_width;
+                if (o.point_style && (kind === 'line' || kind === 'radar' || kind === 'scatter')) {
+                    if (o.point_style !== 'none') ds.pointStyle = o.point_style;
+                    else if (kind !== 'scatter') ds.pointRadius = 0;
+                }
+            });
+        }
+        
         if (o.insight) {
             opt.layout = opt.layout || {};
             opt.layout.padding = Object.assign({}, opt.layout.padding, { bottom: 38 });
@@ -1039,6 +1071,7 @@ window.FluxionExtras = (function () {
         if (o.insight) list.push(insightPlugin(o, F, type));
         if (type === 'scatter' && o.gradient !== false) list.push(scatterGlowPlugin());
         if (o.zoom && ZOOM_OK.indexOf(type) !== -1) list.push(zoomPlugin());
+        if (o.shadow && ENT_OK.indexOf(type) !== -1) list.push(shadowPlugin());
         list.push(hiResPlugin());
         if (entPlugin) list.push(entPlugin);
         config.plugins = (config.plugins || []).concat([resetPlugin], list);
