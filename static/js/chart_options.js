@@ -15,6 +15,7 @@ window.FluxionOptionsPanel = (function () {
     const LOG_NO = ['stacked', 'histogram', 'radar', 'pie', 'doughnut', 'stacked_area', 'dual_line', 'bubble', 'waterfall', 'funnel', 'pareto', 'bullet', 'density', 'gantt', 'sparkline'];
     const GRAD_OK = ['bar', 'hbar', 'combo', 'histogram', 'area', 'pareto', 'sparkline'];
     const ZOOM_OK = ['line', 'area', 'scatter', 'bar', 'combo'];
+    const ENT_OK = ['bar', 'hbar', 'stacked', 'combo', 'histogram', 'line', 'area', 'radar', 'pie', 'doughnut', 'scatter'];
     const MAX_COLORS = 10;
 
     let state = {}; 
@@ -122,6 +123,7 @@ window.FluxionOptionsPanel = (function () {
         show('spark2', type === 'sparkline');
         show('spark3', type === 'sparkline');
         show('xrange', type === 'density');
+        show('entrance', ENT_OK.indexOf(type) !== -1);
     }
 
     function syncControls() {
@@ -149,6 +151,7 @@ window.FluxionOptionsPanel = (function () {
         $('optNumFormat').value = state.number_format || 'auto';
         $('optGradient').checked = state.gradient !== false;
         $('optAnimate').checked = state.animate !== false;
+        $('optEntrance').value = state.entrance || '';
         $('optAxis2').checked = state.second_axis === true;
         $('optTotal').checked = state.center_total === true;
         $('optInsight').checked = state.insight === true;
@@ -231,7 +234,7 @@ window.FluxionOptionsPanel = (function () {
             if (r.length) state.ref_lines = r; else delete state.ref_lines;
         };
         ['optRefAvg', 'optRefMin', 'optRefMax'].forEach(id => listen(id, 'change', readRefs));
-        listen('optSort', 'change', e => setOrDelete('sort', e.target.value));
+        listen('optEntrance', 'change', e => setOrDelete('entrance', e.target.value));
         listen('optNumFormat', 'change', e => setOrDelete('number_format', e.target.value === 'auto' ? '' : e.target.value));
         const readTop = clamp => {
             const el = $('optTopN');

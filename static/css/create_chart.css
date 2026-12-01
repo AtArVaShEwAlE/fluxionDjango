@@ -906,3 +906,6 @@ body.page-app.page-create-chart .axis-config-panel .customise-panel > summary {
     line-height: 1.2;
     font-size: 0.88rem;
 }
+
+body.page-app.page-create-chart .customise-body .opt-entrance { margin: 0.35rem 0 0.15rem; }
+body.page-app.page-create-chart .customise-body .opt-entrance label { display: block; font-size: 0.8rem; margin-bottom: 0.2rem; }

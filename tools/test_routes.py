@@ -106,7 +106,7 @@ try:
     check('about page motion assets', 'info-motion.js' in ab_html and 'css/about.css' in ab_html, True)
     fq_html = anon.get('/faq').content.decode()
     check('faq page search box', 'id="faqSearch"' in fq_html, True)
-    check('faq page 10 questions', fq_html.count('class="faq-item"'), 10)
+    check('faq page 16 questions', fq_html.count('class="faq-item"'), 16)
     check('faq page script', 'js/faq.js' in fq_html, True)
     ct_html = anon.get('/contact').content.decode()
     check('contact page redesigned', 'id="contactForm"' in ct_html and 'class="ct-' in ct_html, True)

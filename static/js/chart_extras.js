@@ -866,6 +866,55 @@ window.FluxionExtras = (function () {
         };
     }
 
+    // ---------- entrance animation (saved option `entrance`) ----------
+    const ENT_OK = ['bar', 'hbar', 'stacked', 'combo', 'histogram', 'line', 'area', 'radar', 'pie', 'doughnut', 'scatter'];
+    // fade / draw: Chart.js own animation is off (duration 0); this plugin redraws the chart each frame
+    // with rising opacity (fade) or a left-to-right reveal (draw). Skips when animation === false
+    // (board refresh, hi-res export).
+    function entrancePlugin(kind, dur) {
+        return {
+            id: 'fxEntrance',
+            afterInit: function (chart) {
+                if (chart.options.animation === false) return;
+                const st = chart.$fxEnt = { t0: null, p: 0, done: false, on: false };
+                const tick = function (t) {
+                    if (chart.$fxDead || !chart.ctx) return;
+                    if (st.t0 === null) st.t0 = t;
+                    const x = Math.min(1, (t - st.t0) / dur);
+                    st.p = 1 - Math.pow(1 - x, 3);
+                    st.done = x >= 1;
+                    try { chart.draw(); } catch (e) { st.done = true; }
+                    if (!st.done) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            },
+            beforeDatasetsDraw: function (chart) {
+                const st = chart.$fxEnt;
+                if (!st || st.done || chart.options.animation === false || !chart.chartArea) return;
+                const c = chart.ctx;
+                c.save();
+                st.on = true;
+                if (kind === 'fade') {
+                    c.globalAlpha = st.p;
+                } else {
+                    const a = chart.chartArea;
+                    const pad = 14;
+                    c.beginPath();
+                    c.rect(a.left - pad, a.top - pad, (a.right - a.left + 2 * pad) * st.p, a.bottom - a.top + 2 * pad);
+                    c.clip();
+                }
+            },
+            afterDatasetsDraw: function (chart) {
+                const st = chart.$fxEnt;
+                if (st && st.on) {
+                    chart.ctx.restore();
+                    st.on = false;
+                }
+            },
+            afterDestroy: function (chart) { chart.$fxDead = true; }
+        };
+    }
+
     // ---------- config patch ----------
     function solidify(datasets) {
         datasets.forEach(function (ds) {
@@ -917,6 +966,15 @@ window.FluxionExtras = (function () {
         }
 
         if (o.animate === false) opt.animation = false;
+        let entPlugin = null;
+        if (o.entrance && o.animate !== false && ENT_OK.indexOf(type) !== -1 && !fc.internals.reduceMotion()) {
+            if (o.entrance === 'rise') {
+                opt.animation = { duration: 900, easing: 'easeOutBack' };
+            } else if (o.entrance === 'fade' || (o.entrance === 'draw' && !round)) {
+                opt.animation = { duration: 0 };
+                entPlugin = entrancePlugin(o.entrance, 1100);
+            }
+        }
         if (o.gradient === false) solidify(config.data.datasets);
 
         if (o.log_scale && LOG_NO.indexOf(type) === -1 && scales[valueKey]) {
@@ -982,6 +1040,7 @@ window.FluxionExtras = (function () {
         if (type === 'scatter' && o.gradient !== false) list.push(scatterGlowPlugin());
         if (o.zoom && ZOOM_OK.indexOf(type) !== -1) list.push(zoomPlugin());
         list.push(hiResPlugin());
+        if (entPlugin) list.push(entPlugin);
         config.plugins = (config.plugins || []).concat([resetPlugin], list);
     }
 
