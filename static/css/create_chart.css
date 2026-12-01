@@ -912,3 +912,6 @@ body.page-app.page-create-chart .customise-body .opt-entrance label { display: b
 
 body.page-app.page-create-chart .customise-body .opt-look-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 body.page-app.page-create-chart .customise-body .opt-look-row .btn { width: auto; padding: 0.3rem 0.65rem; font-size: 0.75rem; }
+
+.preview-actions .anim-btn { display: none; }
+.preview-actions:has(#downloadBtn[style*="block"]) .anim-btn { display: inline-flex; }

@@ -23,6 +23,8 @@ const colorScheme = document.getElementById('colorScheme');
 const updateChartBtn = document.getElementById('updateChartBtn');
 const saveChartBtn = document.getElementById('saveChartBtn');
 const downloadBtn = document.getElementById('downloadBtn');
+const gifBtn = document.getElementById('gifBtn');
+const videoBtn = document.getElementById('videoBtn');
 const chartCanvas = document.getElementById('chartCanvas');
 const noChartState = document.getElementById('noChartState');
 const yAxisGroup = document.getElementById('yAxisGroup');
@@ -318,6 +320,8 @@ function initializeChartBuilder() {
         }
     });
     downloadBtn.addEventListener('click', handleDownloadChart);
+    gifBtn.addEventListener('click', () => handleAnimExport('gif', gifBtn));
+    videoBtn.addEventListener('click', () => handleAnimExport('video', videoBtn));
 
     xAxisSelect.addEventListener('change', validateSelections);
     yAxisSelect.addEventListener('change', validateSelections);
@@ -858,6 +862,44 @@ function handleDownloadChart() {
     link.download = `${chartTitle.value || 'chart'}.png`;
     link.href = chartCanvas.toDataURL();
     link.click();
+}
+
+// Animated export: replays the entrance off-screen and saves a GIF or a video
+function handleAnimExport(kind, btn) {
+    if (!lastResult || !currentChart) {
+        alert('Please create a chart first');
+        return;
+    }
+    if (!window.FluxionAnim) {
+        alert('Animated export did not load. Hard refresh the page (Ctrl+Shift+R).');
+        return;
+    }
+    const title = chartTitle.value || defaultTitle();
+    const type = selectedChartType;
+    const scheme = colorScheme.value;
+    const result = lastResult;
+    const label = btn.textContent;
+    gifBtn.disabled = true;
+    videoBtn.disabled = true;
+    const restore = function () {
+        btn.textContent = label;
+        gifBtn.disabled = false;
+        videoBtn.disabled = false;
+    };
+    FluxionAnim.run(kind, {
+        width: chartCanvas.clientWidth,
+        height: chartCanvas.clientHeight,
+        name: title,
+        make: function () {
+            const o = FluxionOptionsPanel.get();
+            if (o.animate === false) delete o.animate;   // always move in the export
+            return FluxionChart.buildConfig(result, type, scheme, { chartTitle: title, options: o, maintainAspectRatio: false });
+        }
+    }, {
+        onStatus: function (t) { btn.textContent = t; },
+        onDone: restore,
+        onError: function (m) { restore(); alert(m); }
+    });
 }
 
 window.addEventListener('beforeunload', function() {

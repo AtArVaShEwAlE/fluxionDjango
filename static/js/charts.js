@@ -2,6 +2,7 @@
 
 let currentModalChart = null;
 let currentChartData = null;
+let currentModalResult = null;   // server data of the chart shown in the modal (for GIF / video export)
 
 // View Chart in Modal
 async function viewChartModal(chartId) {
@@ -39,6 +40,8 @@ function openChartModal(chartData) {
     modalEditBtn.onclick = () => editChart(chartData.id);
     downloadPNGBtn.onclick = () => downloadChartAsPNG(chartData.title);
     downloadPDFBtn.onclick = () => downloadChartAsPDF(chartData.title);
+    currentModalResult = null;
+    ensureAnimButtons(downloadPDFBtn);
     shareBtn.onclick = () => shareChart(chartData.id, chartData.is_public);
     embedBtn.onclick = () => embedChart(chartData.id, chartData.is_public);
     document.getElementById('unshareChartBtn').onclick = () => unshareChart(chartData.id);
@@ -47,6 +50,60 @@ function openChartModal(chartData) {
     setTimeout(() => {
         renderModalChart(chartData);
     }, 100);
+}
+
+// Animated export buttons (GIF / Video), created once next to the PDF button
+function ensureAnimButtons(afterBtn) {
+    if (document.getElementById('downloadChartGIF')) return;
+    const make = function (id, text, kind) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = id;
+        b.className = afterBtn.className;
+        b.textContent = text;
+        b.addEventListener('click', function () { exportModalAnim(kind); });
+        return b;
+    };
+    afterBtn.after(make('downloadChartGIF', 'GIF', 'gif'), make('downloadChartVideo', 'Video', 'video'));
+}
+
+function exportModalAnim(kind) {
+    const canvas = document.getElementById('modalChartCanvas');
+    if (!currentChartData || !currentModalResult || !currentModalChart) {
+        showAlert('Chart is still loading, try again in a moment', 'info');
+        return;
+    }
+    if (!window.FluxionAnim) {
+        showAlert('Animated export did not load. Hard refresh the page (Ctrl+Shift+R).', 'error');
+        return;
+    }
+    const cd = currentChartData;
+    const result = currentModalResult;
+    const gifBtn = document.getElementById('downloadChartGIF');
+    const videoBtn = document.getElementById('downloadChartVideo');
+    const btn = kind === 'video' ? videoBtn : gifBtn;
+    const label = btn.textContent;
+    gifBtn.disabled = true;
+    videoBtn.disabled = true;
+    const restore = function () {
+        btn.textContent = label;
+        gifBtn.disabled = false;
+        videoBtn.disabled = false;
+    };
+    FluxionAnim.run(kind, {
+        width: canvas.clientWidth,
+        height: canvas.clientHeight,
+        name: cd.title,
+        make: function () {
+            const o = JSON.parse(JSON.stringify((cd.config && cd.config.chart_options) || {}));
+            if (o.animate === false) delete o.animate;   // always move in the export
+            return FluxionChart.buildConfig(result, cd.chart_type, cd.config.color_scheme, { maintainAspectRatio: false, options: o, chartTitle: cd.title });
+        }
+    }, {
+        onStatus: function (t) { btn.textContent = t; },
+        onDone: restore,
+        onError: function (m) { restore(); showAlert(m, 'error'); }
+    });
 }
 
 // Close Modal
@@ -88,7 +145,7 @@ async function renderModalChart(chartData) {
     // Modal closed, or another chart opened, while we waited
     const modal = document.getElementById('chartModal');
     if (!modal.classList.contains('show') || currentChartData.id !== chartData.id) return;
-
+    currentModalResult = result;
     currentModalChart = new Chart(
         ctx,
         FluxionChart.buildConfig(
