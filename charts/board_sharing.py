@@ -31,8 +31,8 @@ def public_board_payload(board):
         })
     return {'title': board.title, 'refresh_seconds': board.refresh_seconds,
             'chart_count': len(tiles), 'tiles': tiles,
-            'slicers': board.slicers or [],
-            'slicer_url': reverse('shared_board_slicers', args=[board.share_token])}
+            'slicers': (board.slicers or []) if board.slicers_public else [],
+            'slicer_url': reverse('shared_board_slicers', args=[board.share_token]) if board.slicers_public else ''}
 
 
 @login_required
@@ -82,7 +82,8 @@ def shared_board_chart_data(request, share_token, chart_id):
              .filter(pk=chart_id, owner_id=board.owner_id).first())
     if chart is None:
         return JsonResponse({'success': False, 'error': 'Not found'}, status=404)
-    return _run_chart(chart, _filters_from_request(request, set(board.slicers or [])))
+    filters = _filters_from_request(request, set(board.slicers or [])) if board.slicers_public else []
+    return _run_chart(chart, filters)
 
 
 @require_GET
@@ -91,4 +92,6 @@ def shared_board_slicers(request, share_token):
     board = Dashboard.objects.filter(share_token=share_token, is_public=True).first()
     if board is None:
         return JsonResponse({'success': False, 'error': 'Not found'}, status=404)
+    if not board.slicers_public:
+        return JsonResponse({'success': True, 'slicers': []})
     return JsonResponse({'success': True, 'slicers': board_slicer_options(board)})

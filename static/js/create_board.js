@@ -65,6 +65,8 @@ function loadExistingBoard() {
     document.getElementById('boardTitle').value = board.title || '';
     document.getElementById('boardRefresh').value = String(board.refresh_seconds || 0);
     boardSlicers = Array.isArray(board.slicers) ? board.slicers.slice() : [];
+    const publicBox = document.getElementById('boardSlicersPublic');
+    if (publicBox) publicBox.checked = board.slicers_public !== false;
     (board.items || []).forEach(it => {
         const box = pickerBox(it.chart_id);
         if (!box) return;   // chart deleted since the board was saved
@@ -183,7 +185,8 @@ async function handleSaveBoard() {
         const response = await fetch(url, {
             method: method,
             headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: title, items: boardItems, refresh_seconds: refresh, slicers: boardSlicers })
+        body: JSON.stringify({ title: title, items: boardItems, refresh_seconds: refresh, slicers: boardSlicers,
+            slicers_public: !!(document.getElementById('boardSlicersPublic') || {}).checked })
         });
         let data = {};
         try {

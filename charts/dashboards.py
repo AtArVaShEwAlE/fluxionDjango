@@ -54,6 +54,9 @@ def clean_title(raw, default='Untitled Board'):
     title = raw.strip() if isinstance(raw, str) else ''
     return title[:255] or default
 
+def clean_flag(raw, default):
+    """Strict bool, anything else -> default."""
+    return raw if isinstance(raw, bool) else default
 
 def _owned_chart_ids(user):
     return set(user.charts.values_list('pk', flat=True))
@@ -143,6 +146,7 @@ def save_board(request):
             items=items,
             refresh_seconds=clean_refresh(data.get('refresh_seconds')),
             slicers=clean_slicers(data.get('slicers')),
+            slicers_public=clean_flag(data.get('slicers_public'), False),
         )
     except Exception as e:
         logger.exception('Error saving board')
@@ -172,6 +176,8 @@ def update_board(request, board_id):
         board.refresh_seconds = clean_refresh(data['refresh_seconds'])
     if 'slicers' in data:
         board.slicers = clean_slicers(data['slicers'])
+    if 'slicers_public' in data:
+        board.slicers_public = clean_flag(data['slicers_public'], board.slicers_public)
     board.save()
     return JsonResponse({'success': True, 'board_id': board.id,
                          'message': 'Board updated successfully!'})
