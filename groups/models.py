@@ -1,0 +1,91 @@
+"""Group collaboration (Phase 29A): groups, members with roles, invites."""
+import secrets
+from datetime import timedelta
+
+from django.conf import settings
+from django.db import models
+from django.utils import timezone
+
+ROLE_OWNER = 'owner'
+ROLE_ADMIN = 'admin'
+ROLE_MEMBER = 'member'
+ROLE_VIEWER = 'viewer'
+ROLE_CHOICES = [
+    (ROLE_OWNER, 'Owner'),
+    (ROLE_ADMIN, 'Admin'),
+    (ROLE_MEMBER, 'Member'),
+    (ROLE_VIEWER, 'Viewer'),
+]
+RANK = {ROLE_VIEWER: 0, ROLE_MEMBER: 1, ROLE_ADMIN: 2, ROLE_OWNER: 3}
+INVITE_ROLES = (ROLE_VIEWER, ROLE_MEMBER, ROLE_ADMIN)   # nobody is invited as owner
+
+MAX_NAME = 80
+MAX_DESC = 200
+MAX_MEMBERS = 50
+MAX_OWNED = 20          # groups one user may own
+MAX_OPEN_LINKS = 10     # active invite links per group
+INVITE_DAYS = 7
+LINK_MAX_USES = 10
+
+
+def new_token():
+    return secrets.token_urlsafe(32)
+
+
+def default_expiry():
+    return timezone.now() + timedelta(days=INVITE_DAYS)
+
+
+class Group(models.Model):
+    name = models.CharField(max_length=MAX_NAME)
+    description = models.CharField(max_length=MAX_DESC, blank=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                              related_name='owned_groups')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+
+class Membership(models.Model):
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='memberships')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                             related_name='group_memberships')
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default=ROLE_MEMBER)
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'user'], name='uniq_group_member')]
+        ordering = ['joined_at']
+
+    def __str__(self):
+        return f'{self.user_id} in {self.group_id} ({self.role})'
+
+
+class GroupInvite(models.Model):
+    """Link invite (invited_user empty, several uses) or personal invite (one use, accept/decline)."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='invites')
+    token = models.CharField(max_length=64, unique=True, default=new_token)
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default=ROLE_MEMBER)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                   related_name='sent_group_invites')
+    invited_user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                                     on_delete=models.CASCADE, related_name='group_invites')
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(default=default_expiry)
+    max_uses = models.PositiveSmallIntegerField(default=LINK_MAX_USES)
+    uses = models.PositiveSmallIntegerField(default=0)
+    revoked = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def is_usable(self):
+        return (not self.revoked and self.uses < self.max_uses
+                and self.expires_at > timezone.now())
+
+    def __str__(self):
+        return f'invite {self.pk} to {self.group_id}'

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ group.name }} - Fluxion{% endblock %}
+
+{% block body_class %}page-app page-groups{% endblock %}
+
+{% block content %}
+<div class="container" data-gid="{{ group.id }}">
+    <div class="page-header">
+        <h1>{{ group.name }}</h1>
+        {% if group.description %}<p>{{ group.description }}</p>{% endif %}
+        <p class="gr-sub">Your role: <span class="gr-role gr-role-{{ my_role }}">{{ my_role|capfirst }}</span>
+            &middot; <a href="{% url 'groups' %}" class="auth-link">All groups</a></p>
+    </div>
+
+    <div class="card gr-card">
+        <div class="card-header"><h3 class="card-title">Members ({{ members|length }})</h3></div>
+        {% for m in members %}
+        <div class="gr-row" data-user="{{ m.user_id }}">
+            <div class="gr-row-main">
+                <strong>{{ m.username }}</strong>{% if m.is_me %} <span class="gr-sub">(you)</span>{% endif %}
+                <span class="gr-sub">Joined {{ m.joined|date:"M d, Y" }}</span>
+            </div>
+            <div class="gr-row-acts">
+                {% if m.roles %}
+                <select class="gr-select" data-act="role" aria-label="Role of {{ m.username }}">
+                    {% for r in m.roles %}<option value="{{ r }}" {% if r == m.role %}selected{% endif %}>{{ r|capfirst }}</option>{% endfor %}
+                </select>
+                {% else %}
+                <span class="gr-role gr-role-{{ m.role }}">{{ m.role|capfirst }}</span>
+                {% endif %}
+                {% if m.can_transfer %}<button type="button" class="btn btn-secondary btn-sm" data-act="transfer">Make owner</button>{% endif %}
+                {% if m.can_remove %}<button type="button" class="btn btn-danger btn-sm" data-act="remove">Remove</button>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        {% if not is_owner %}
+        <div class="gr-foot"><button type="button" class="btn btn-secondary btn-sm" data-act="leave">Leave group</button></div>
+        {% endif %}
+    </div>
+
+    {% if can_invite %}
+    <div class="card gr-card">
+        <div class="card-header"><h3 class="card-title">Invite people</h3></div>
+        <p class="gr-sub">Links last 7 days and work for up to 10 people. Anyone with a link can join, so share it carefully.</p>
+        <div class="gr-form">
+            <select id="grLinkRole" class="gr-select">
+                {% for r in invite_roles %}<option value="{{ r }}" {% if r == 'member' %}selected{% endif %}>{{ r|capfirst }}</option>{% endfor %}
+            </select>
+            <button type="button" class="btn btn-primary" id="grLinkBtn">Create invite link</button>
+        </div>
+        {% for inv in links %}
+        <div class="gr-row" data-invite="{{ inv.id }}">
+            <div class="gr-row-main">
+                <input type="text" class="gr-input gr-link" readonly value="{{ inv.url }}" aria-label="Invite link">
+                <span class="gr-sub">{{ inv.role|capfirst }} &middot; used {{ inv.uses }}/{{ inv.max_uses }} &middot; expires {{ inv.expires_at|date:"M d" }}</span>
+            </div>
+            <div class="gr-row-acts">
+                <button type="button" class="btn btn-secondary btn-sm" data-act="copy" data-url="{{ inv.url }}">Copy</button>
+                {% if inv.can_revoke %}<button type="button" class="btn btn-danger btn-sm" data-act="revoke">Revoke</button>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="gr-split"></div>
+        <p class="gr-sub">Or invite someone by username. They accept it on their Groups page.</p>
+        <div class="gr-form">
+            <input type="text" id="grUserName" class="gr-input" maxlength="150" placeholder="Username">
+            <select id="grUserRole" class="gr-select">
+                {% for r in invite_roles %}<option value="{{ r }}" {% if r == 'member' %}selected{% endif %}>{{ r|capfirst }}</option>{% endfor %}
+            </select>
+            <button type="button" class="btn btn-secondary" id="grUserBtn">Send invite</button>
+        </div>
+        {% for inv in personal %}
+        <div class="gr-row" data-invite="{{ inv.id }}">
+            <div class="gr-row-main"><strong>{{ inv.invited_user.username }}</strong><span class="gr-sub">Pending &middot; {{ inv.role|capfirst }}</span></div>
+            <div class="gr-row-acts">{% if inv.can_revoke %}<button type="button" class="btn btn-danger btn-sm" data-act="revoke">Cancel</button>{% endif %}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if can_edit %}
+    <div class="card gr-card">
+        <div class="card-header"><h3 class="card-title">Group details</h3></div>
+        <div class="gr-form">
+            <input type="text" id="grEditName" class="gr-input" maxlength="80" value="{{ group.name }}" aria-label="Group name">
+            <input type="text" id="grEditDesc" class="gr-input" maxlength="200" value="{{ group.description }}" placeholder="Description" aria-label="Description">
+            <button type="button" class="btn btn-secondary" id="grRename">Save</button>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if is_owner %}
+    <div class="card gr-card gr-danger">
+        <div class="card-header"><h3 class="card-title">Danger zone</h3></div>
+        <p class="gr-sub">Deleting the group removes its members and invites.</p>
+        <button type="button" class="btn btn-danger" data-act="delete-group">Delete group</button>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/groups.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/groups.js' %}"></script>
+{% endblock %}

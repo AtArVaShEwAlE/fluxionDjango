@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'charts',
     'streaming',
     'core',
+    'groups',
 ]
 
 MIDDLEWARE = [

@@ -26,6 +26,7 @@ urlpatterns = [
     path('', include('datasets.urls')),
     path('', include('charts.urls')), 
     path('', include('streaming.urls')),
+    path('', include('groups.urls')),
 ]
 handler404 = 'core.error_views.page_not_found'
 handler500 = 'core.error_views.server_error'

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Join {{ group.name }} - Fluxion{% endblock %}
+
+{% block body_class %}page-app page-groups{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card gr-card gr-join">
+        <h1>Join {{ group.name }}</h1>
+        {% if group.description %}<p>{{ group.description }}</p>{% endif %}
+        <p class="gr-sub">{{ member_count }} member{{ member_count|pluralize }} &middot; invited by {{ invite.created_by.username }} &middot; you would join as <strong>{{ invite.role|capfirst }}</strong></p>
+        <button type="button" class="btn btn-primary" id="grJoinBtn" data-token="{{ invite.token }}">Join group</button>
+        <a href="{% url 'groups' %}" class="btn btn-secondary">Not now</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/groups.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/groups.js' %}"></script>
+{% endblock %}
