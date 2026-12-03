@@ -89,3 +89,32 @@ class GroupInvite(models.Model):
 
     def __str__(self):
         return f'invite {self.pk} to {self.group_id}'
+
+
+PERM_VIEW = 'view'
+PERM_COPY = 'copy'
+PERM_EDIT = 'edit'
+PERM_CHOICES = [
+    (PERM_VIEW, 'View only'),
+    (PERM_COPY, 'Can make a copy'),
+    (PERM_EDIT, 'Can edit the original'),
+]
+PERMS = (PERM_VIEW, PERM_COPY, PERM_EDIT)
+
+
+class ChartShare(models.Model):
+    """A chart shared to a group. The owner picks the permission per share (Phase 29B)."""
+    chart = models.ForeignKey('charts.Chart', on_delete=models.CASCADE, related_name='group_shares')
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='chart_shares')
+    permission = models.CharField(max_length=10, choices=PERM_CHOICES, default=PERM_VIEW)
+    shared_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                  related_name='chart_shares_made')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['chart', 'group'], name='uniq_chart_group_share')]
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        return f'chart {self.chart_id} -> group {self.group_id} ({self.permission})'

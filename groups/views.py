@@ -13,7 +13,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from . import services
 from .models import (INVITE_ROLES, LINK_MAX_USES, MAX_DESC, MAX_NAME, MAX_OPEN_LINKS, MAX_OWNED,
-                     RANK, ROLE_OWNER, Group, GroupInvite, Membership)
+                     RANK, ROLE_OWNER, ChartShare, Group, GroupInvite, Membership)
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -97,6 +97,14 @@ def group_detail(request, group_id):
         'invite_roles': services.invite_roles_for(my_role),
         'links': [], 'personal': [],
     }
+    ctx['shares'] = [{
+        'id': sh.id, 'chart_id': sh.chart_id, 'title': sh.chart.title,
+        'type': sh.chart.get_chart_type_display() or sh.chart.chart_type,
+        'by': sh.shared_by.username, 'permission': sh.permission,
+        'permission_label': sh.get_permission_display(),
+        'can_copy': sh.permission == 'copy' and sh.shared_by_id != request.user.id and my_role != 'viewer',
+        'can_remove': sh.shared_by_id == request.user.id or my_role in ('owner', 'admin'),
+    } for sh in ChartShare.objects.filter(group=group).select_related('chart', 'shared_by')]
     if ctx['can_invite']:
         for inv in _active_invites(group).select_related('invited_user'):
             if not inv.is_usable():
@@ -173,6 +181,7 @@ def leave_group(request, group_id):
         return error
     if mine.role == ROLE_OWNER:
         return _err('Transfer ownership before you leave')
+    ChartShare.objects.filter(group_id=mine.group_id, shared_by=request.user).delete()
     mine.delete()
     return JsonResponse({'success': True})
 
@@ -234,6 +243,7 @@ def member_remove(request, group_id, user_id):
         return _err('Not found', 404)
     if not services.can_remove(mine.role, target.role):
         return _err('You cannot remove that member', 403)
+    ChartShare.objects.filter(group=mine.group, shared_by_id=target.user_id).delete()
     target.delete()
     return JsonResponse({'success': True})
 

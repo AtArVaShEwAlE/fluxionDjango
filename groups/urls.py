@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import sharing, views
 
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
@@ -18,4 +18,12 @@ urlpatterns = [
     path('group-invite-accept/<int:invite_id>', views.invite_accept, name='group_invite_accept'),
     path('group-invite-decline/<int:invite_id>', views.invite_decline, name='group_invite_decline'),
     path('join-group/<str:token>', views.join_group, name='join_group'),
+    # 29B: charts shared to groups
+    path('chart-group-shares/<int:chart_id>', sharing.chart_group_options, name='chart_group_options'),
+    path('share-chart-group/<int:chart_id>', sharing.share_chart_group, name='share_chart_group'),
+    path('unshare-chart-group/<int:chart_id>', sharing.unshare_chart_group, name='unshare_chart_group'),
+    path('group-share-remove/<int:group_id>/<int:share_id>', sharing.remove_share, name='group_share_remove'),
+    path('group/<int:group_id>/chart/<int:chart_id>', sharing.group_chart, name='group_chart'),
+    path('group-chart-data/<int:group_id>/<int:chart_id>', sharing.group_chart_data, name='group_chart_data'),
+    path('group-chart-copy/<int:group_id>/<int:chart_id>', sharing.group_chart_copy, name='group_chart_copy'),
 ]

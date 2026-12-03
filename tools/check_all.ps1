@@ -8,5 +8,6 @@ python tools\test_shapes.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_widgets.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_rows.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_groups.py 2>$null | Select-String 'FAIL|checks,'
+python tools\test_group_share.py 2>$null | Select-String 'FAIL|checks,'
 Select-String -Path templates\*.html,templates\*\*.html -Pattern 'width="28"height|<pathd|<circlecx|<rectx|<polygonp|%\}/\*\*'
 git status --short

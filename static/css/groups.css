@@ -1,55 +1,107 @@
 /* Groups pages (Phase 29A). Theme tokens come from app-theme.css (body.page-app). */
-body.page-groups .gr-card { margin-bottom: 1.5rem; }
-body.page-groups .gr-sub { font-size: 0.85rem; color: var(--pa-ink-soft); margin: 0; }
+body.page-groups { font-family: var(--pa-font-body); }
+body.page-groups button,
+body.page-groups input,
+body.page-groups select { font-family: inherit; }
 
-body.page-groups .gr-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.75rem 0; }
+body.page-groups .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Header */
+body.page-groups .page-header { text-align: center; padding: 1rem 0 0.5rem; margin-bottom: 1.5rem; }
+body.page-groups .page-header h1 { margin: 1.5rem 0 0.4rem; font-size: 2rem; line-height: 1.2; }
+body.page-groups .page-header p { margin: 0.25rem 0 0; font-size: 1rem; }
+body.page-groups .page-header a { color: var(--pa-accent-dark); font-weight: 600; text-decoration: none; }
+body.page-groups .page-header a:hover { text-decoration: underline; }
+
+/* Cards */
+body.page-groups .gr-card { margin-bottom: 1.25rem; padding: 1.5rem; }
+body.page-groups .gr-card .card-header { margin-bottom: 1rem; padding-bottom: 0.75rem; }
+body.page-groups .gr-card .card-title { margin: 0; font-size: 1.1rem; }
+body.page-groups .gr-sub { font-size: 0.85rem; color: var(--pa-ink-soft); margin: 0; line-height: 1.4; }
+body.page-groups .gr-card > p.gr-sub { margin-bottom: 0.75rem; }
+
+/* Form rows: every control is the same height */
+body.page-groups .gr-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: stretch; margin: 0.5rem 0 0.75rem; }
 body.page-groups .gr-input,
 body.page-groups .gr-select {
-    padding: 0.65rem 0.85rem;
+    height: 42px;
+    padding: 0 0.85rem;
     background: #ffffff;
     color: var(--pa-ink);
     border: 1px solid var(--pa-border);
     border-radius: 10px;
-    font-family: inherit;
     font-size: 0.92rem;
+    box-sizing: border-box;
 }
 body.page-groups .gr-form .gr-input { flex: 1 1 200px; min-width: 0; }
 body.page-groups .gr-input:focus,
 body.page-groups .gr-select:focus { outline: none; border-color: var(--pa-accent); box-shadow: 0 0 0 3px var(--pa-accent-soft); }
-body.page-groups .gr-link { width: 100%; font-size: 0.8rem; background: var(--pa-bg-soft); }
+body.page-groups .gr-link { width: 100%; height: 36px; font-size: 0.8rem; background: var(--pa-bg-soft); }
+body.page-groups .gr-form .btn {
+    height: 42px; padding: 0 1.25rem; display: inline-flex; align-items: center; justify-content: center;
+    white-space: nowrap; font-size: 0.92rem; box-sizing: border-box;
+}
+body.page-groups .btn.btn-sm {
+    height: 34px; padding: 0 0.9rem; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; white-space: nowrap; box-sizing: border-box;
+}
 
+/* Rows (members, invites) */
 body.page-groups .gr-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-    padding: 0.7rem 0; border-bottom: 1px solid var(--pa-border);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap;
+    padding: 0.8rem 0; border-bottom: 1px solid var(--pa-border);
 }
 body.page-groups .gr-row:last-child { border-bottom: none; }
-body.page-groups .gr-row-main { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1 1 220px; }
-body.page-groups .gr-row-acts { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-body.page-groups .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.82rem; }
-body.page-groups .gr-foot { padding-top: 0.9rem; }
-body.page-groups .gr-split { border-top: 1px solid var(--pa-border); margin: 1.25rem 0 0.75rem; }
+body.page-groups .gr-row-main { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; flex: 1 1 240px; }
+body.page-groups .gr-row-main strong { color: var(--pa-ink); font-size: 0.98rem; }
+body.page-groups .gr-row-acts { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+body.page-groups .gr-row-acts .gr-select { height: 34px; font-size: 0.85rem; }
+body.page-groups .gr-foot { padding-top: 1rem; border-top: 1px solid var(--pa-border); margin-top: 0.25rem; }
+body.page-groups .gr-split { margin: 0.9rem 0 0.75rem; }
 
+/* Role badge */
 body.page-groups .gr-role {
-    display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; line-height: 1.3;
     background: var(--pa-bg-soft); color: var(--pa-ink-soft); border: 1px solid var(--pa-border);
 }
 body.page-groups .gr-role-owner { background: var(--pa-accent); color: #ffffff; border-color: var(--pa-accent); }
 body.page-groups .gr-role-admin { background: var(--pa-accent-soft); color: var(--pa-accent-dark); border-color: var(--pa-accent-soft); }
 
-body.page-groups .gr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+/* Group tiles */
+body.page-groups .gr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
 body.page-groups .gr-group {
-    display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem 1.25rem; text-decoration: none;
+    display: flex; flex-direction: column; gap: 0.5rem; padding: 1.15rem 1.25rem; text-decoration: none; min-height: 120px;
     background: var(--pa-surface); border: 1px solid var(--pa-border); border-radius: 14px; transition: all 0.15s ease;
 }
 body.page-groups .gr-group:hover { border-color: var(--pa-accent); box-shadow: 0 8px 20px rgba(31, 157, 110, 0.12); transform: translateY(-2px); }
 body.page-groups .gr-group-name { font-weight: 700; color: var(--pa-ink); font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-body.page-groups .gr-group-desc { color: var(--pa-ink-soft); font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+body.page-groups .gr-group-desc { color: var(--pa-ink-soft); font-size: 0.88rem; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 body.page-groups .gr-group-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
 
 body.page-groups .gr-danger { border-color: #F6C6C2; }
+body.page-groups .gr-danger .btn { height: 42px; padding: 0 1.25rem; display: inline-flex; align-items: center; font-size: 0.92rem; }
+body.page-groups .gr-name { display: block; }
 body.page-groups .gr-join { max-width: 520px; margin: 3rem auto; text-align: center; }
-body.page-groups .gr-join .btn { margin: 0.4rem 0.25rem 0; }
+body.page-groups .gr-join h1 { font-size: 1.7rem; margin: 0 0 0.6rem; }
+body.page-groups .gr-join p { margin: 0 0 0.75rem; }
+body.page-groups .gr-join .btn { margin: 0.5rem 0.25rem 0; height: 42px; padding: 0 1.5rem; display: inline-flex; align-items: center; text-decoration: none; }
 
 @media (max-width: 600px) {
-    body.page-groups .gr-row-acts { width: 100%; }
+    body.page-groups .container { padding: 0 0.9rem; }
+    body.page-groups .gr-card { padding: 1.1rem; }
+    body.page-groups .gr-row-acts { width: 100%; justify-content: flex-start; }
+    body.page-groups .gr-form .btn { flex: 1 1 100%; }
+    body.page-groups .page-header h1 { font-size: 1.6rem; }
 }
+
+/* 29B: shared charts */
+body.page-groups .gr-perm { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: var(--pa-bg-soft); color: var(--pa-ink-soft); border: 1px solid var(--pa-border); }
+body.page-groups .gr-perm-copy { background: #FFF7E6; color: #9A6A00; border-color: #F3DFAE; }
+body.page-groups .gr-perm-edit { background: var(--pa-accent-soft); color: var(--pa-accent-dark); border-color: var(--pa-accent-soft); }
+body.page-groups .gr-chart-box { position: relative; height: 480px; width: 100%; }
+body.page-groups .gr-chart-box canvas { max-width: 100%; max-height: 100%; }
+body.page-groups .gr-chart-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.75rem; }
+body.page-groups .gr-chart-actions .btn { height: 42px; padding: 0 1.4rem; display: inline-flex; align-items: center; text-decoration: none; }
+body.page-groups .gr-center { text-align: center; }
+body.page-groups a.btn-sm { text-decoration: none; }
+@media (max-width: 600px) { body.page-groups .gr-chart-box { height: 320px; } }

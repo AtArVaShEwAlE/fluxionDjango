@@ -113,6 +113,20 @@
                 await send('/group-invite-revoke/' + gid() + '/' + inviteRow.getAttribute('data-invite'), 'POST', {});
                 window.location.reload();
             });
+        } else if (act === 'unshare-chart') {
+            const row = btn.closest('[data-share]');
+            if (!confirm('Stop sharing this chart with the group?')) return;
+            run(btn, async function () {
+                await send('/group-share-remove/' + gid() + '/' + row.getAttribute('data-share'), 'POST', {});
+                window.location.reload();
+            });
+        } else if (act === 'copy-chart') {
+            const row = btn.closest('[data-share]');
+            if (!confirm('Make your own copy of this chart and its data file?')) return;
+            run(btn, async function () {
+                const d = await send('/group-chart-copy/' + gid() + '/' + row.getAttribute('data-chart'), 'POST', {});
+                window.location.href = d.url;
+            });
         } else if (act === 'copy') {
             const label = btn.textContent;
             navigator.clipboard.writeText(btn.getAttribute('data-url')).then(function () {

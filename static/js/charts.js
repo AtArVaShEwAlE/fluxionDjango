@@ -42,6 +42,7 @@ function openChartModal(chartData) {
     downloadPDFBtn.onclick = () => downloadChartAsPDF(chartData.title);
     currentModalResult = null;
     ensureAnimButtons(downloadPDFBtn);
+    if (window.FluxionGroupShare) FluxionGroupShare.attach(chartData);
     shareBtn.onclick = () => shareChart(chartData.id, chartData.is_public);
     embedBtn.onclick = () => embedChart(chartData.id, chartData.is_public);
     document.getElementById('unshareChartBtn').onclick = () => unshareChart(chartData.id);

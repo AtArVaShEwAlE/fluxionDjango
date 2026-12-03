@@ -11,7 +11,7 @@
         <h1>{{ group.name }}</h1>
         {% if group.description %}<p>{{ group.description }}</p>{% endif %}
         <p class="gr-sub">Your role: <span class="gr-role gr-role-{{ my_role }}">{{ my_role|capfirst }}</span>
-            &middot; <a href="{% url 'groups' %}" class="auth-link">All groups</a></p>
+            &middot; <a href="{% url 'groups' %}" class="gr-back">All groups</a></p>
     </div>
 
     <div class="card gr-card">
@@ -19,7 +19,7 @@
         {% for m in members %}
         <div class="gr-row" data-user="{{ m.user_id }}">
             <div class="gr-row-main">
-                <strong>{{ m.username }}</strong>{% if m.is_me %} <span class="gr-sub">(you)</span>{% endif %}
+                <span class="gr-name"><strong>{{ m.username }}</strong>{% if m.is_me %} <span class="gr-sub">(you)</span>{% endif %}</span>
                 <span class="gr-sub">Joined {{ m.joined|date:"M d, Y" }}</span>
             </div>
             <div class="gr-row-acts">
@@ -38,6 +38,25 @@
         {% if not is_owner %}
         <div class="gr-foot"><button type="button" class="btn btn-secondary btn-sm" data-act="leave">Leave group</button></div>
         {% endif %}
+    </div>
+
+    <div class="card gr-card">
+        <div class="card-header"><h3 class="card-title">Shared charts ({{ shares|length }})</h3></div>
+        {% for sh in shares %}
+        <div class="gr-row" data-share="{{ sh.id }}" data-chart="{{ sh.chart_id }}">
+            <div class="gr-row-main">
+                <strong>{{ sh.title }}</strong>
+                <span class="gr-sub">{{ sh.type }} &middot; shared by {{ sh.by }} &middot; <span class="gr-perm gr-perm-{{ sh.permission }}">{{ sh.permission_label }}</span></span>
+            </div>
+            <div class="gr-row-acts">
+                <a href="{% url 'group_chart' group.id sh.chart_id %}" class="btn btn-secondary btn-sm">Open</a>
+                {% if sh.can_copy %}<button type="button" class="btn btn-primary btn-sm" data-act="copy-chart">Make my copy</button>{% endif %}
+                {% if sh.can_remove %}<button type="button" class="btn btn-danger btn-sm" data-act="unshare-chart">Remove</button>{% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="gr-sub">Nothing shared yet. Open My Charts, open a chart and choose Share to group.</p>
+        {% endfor %}
     </div>
 
     {% if can_invite %}
@@ -103,6 +122,8 @@
 {% endblock %}
 
 {% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
 {% endblock %}
