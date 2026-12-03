@@ -37,6 +37,7 @@ def signup(request):
             form.save()
             messages.success(request, 'Congratulations! Your account has been created.')
             return redirect('login')
+        messages.error(request, 'Please fix the errors and try again.')
     else:
         form = SignupForm()
 
