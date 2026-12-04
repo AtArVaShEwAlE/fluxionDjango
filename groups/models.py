@@ -164,3 +164,24 @@ class GroupBoard(models.Model):
 
     def __str__(self):
         return f'board item {self.pk} in group {self.group_id}'
+
+
+class ChartRevision(models.Model):
+    """One saved state of a chart (Phase 29C). Snapshot is the state AFTER the change; the first row of a
+    chart is kind 'base' = the state before the first tracked change. Restore copies a snapshot back."""
+    KINDS = [('base', 'Original'), ('edit', 'Edit'), ('restore', 'Restore')]
+    chart = models.ForeignKey('charts.Chart', on_delete=models.CASCADE, related_name='revisions')
+    changed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name='chart_revisions')
+    kind = models.CharField(max_length=10, choices=KINDS, default='edit')
+    title = models.CharField(max_length=255)
+    chart_type = models.CharField(max_length=50, blank=True)
+    config = models.JSONField(default=dict)
+    summary = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-id']
+
+    def __str__(self):
+        return f'revision {self.pk} of chart {self.chart_id}'

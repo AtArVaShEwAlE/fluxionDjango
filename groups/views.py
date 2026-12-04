@@ -104,6 +104,7 @@ def group_detail(request, group_id):
         'permission_label': sh.get_permission_display(),
         'can_copy': sh.permission == 'copy' and sh.shared_by_id != request.user.id and my_role != 'viewer',
         'can_remove': sh.shared_by_id == request.user.id or my_role in ('owner', 'admin'),
+        'can_edit': sh.permission == 'edit' and sh.shared_by_id != request.user.id and my_role != 'viewer',
     } for sh in ChartShare.objects.filter(group=group).select_related('chart', 'shared_by')]
     ctx['item_sections'] = [{'kind': k, 'label': lab, 'rows': group_items.group_list(group, k, request.user, my_role)}
                             for k, lab in (('report', 'Reports'), ('board', 'Boards'))]

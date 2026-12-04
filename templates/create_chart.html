@@ -53,6 +53,7 @@
             <div class="edit-banner" id="editBanner" style="display: none;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                 <span>Editing "<strong id="editBannerTitle"></strong>" — changes save to this chart</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="historyBtn" style="margin-left: auto;">History</button>
             </div>
 
             <!-- Dataset Info -->
@@ -436,4 +437,5 @@
 <script src="{% static 'js/chart_guide.js' %}"></script>
 <script src="{% static 'js/file_viewer.js' %}"></script>
 <script src="{% static 'js/create_chart.js' %}"></script>
+<script src="{% static 'js/chart_history.js' %}"></script>
 {% endblock %}

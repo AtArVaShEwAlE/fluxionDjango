@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import group_items, sharing, views
+from . import chart_edit, group_items, sharing, views
 
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
@@ -39,4 +39,12 @@ urlpatterns = [
     path('group-report-data/<int:group_id>/<int:item_id>/<int:chart_id>', group_items.group_report_data, name='group_report_data'),
     path('group-board-data/<int:group_id>/<int:item_id>/<int:chart_id>', group_items.group_board_data, name='group_board_data'),
     path('group-board-slicers/<int:group_id>/<int:item_id>', group_items.group_board_slicers, name='group_board_slicers'),
+    # 29C: edit rights + history
+    path('group-chart-edit-data/<int:group_id>/<int:chart_id>', chart_edit.group_chart_edit_data, name='group_chart_edit_data'),
+    path('group-chart-query/<int:group_id>/<int:chart_id>', chart_edit.group_chart_query, name='group_chart_query'),
+    path('group-chart-update/<int:group_id>/<int:chart_id>', chart_edit.group_chart_update, name='group_chart_update'),
+    path('group-chart-revisions/<int:group_id>/<int:chart_id>', chart_edit.group_chart_revisions, name='group_chart_revisions'),
+    path('group-chart-restore/<int:group_id>/<int:chart_id>/<int:rev_id>', chart_edit.group_chart_restore, name='group_chart_restore'),
+    path('chart-revisions/<int:chart_id>', chart_edit.chart_revisions, name='chart_revisions'),
+    path('chart-restore/<int:chart_id>/<int:rev_id>', chart_edit.chart_restore, name='chart_restore'),
 ]

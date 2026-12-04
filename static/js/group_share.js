@@ -77,6 +77,7 @@ window.FluxionGroupShare = (function () {
         go.type = 'button';
         go.addEventListener('click', async function () {
             if (sel.value === 'copy' && !confirm('"Can make a copy" gives members their own copy of your whole data file, every row. Continue?')) return;
+            if (sel.value === 'edit' && !confirm('"Can edit" lets members pick any column of your data for this chart, so they can see summaries of every column. Your data rows stay unchanged and you can restore old versions. Continue?')) return;
             go.disabled = true;
             try {
                 await send('/share-chart-group/' + current.id, 'POST', { group_id: g.id, permission: sel.value });
@@ -114,7 +115,7 @@ window.FluxionGroupShare = (function () {
         overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
         const box = el('div', 'gs-box');
         box.appendChild(el('h3', '', 'Share "' + current.title + '" to a group'));
-        box.appendChild(el('p', 'gs-note', 'Group members see this chart. View only shows just the chart. A copy hands them their own copy of your data file. Edit lets them change the chart (coming soon).'));
+        box.appendChild(el('p', 'gs-note', 'Group members see this chart. View only shows just the chart. A copy hands them their own copy of your data file. Edit lets them change its title, columns, options and row range (never your data rows); every change is saved in History.'));
         const list = el('div', '');
         list.appendChild(el('p', 'gs-note', 'Loading...'));
         box.appendChild(list);

@@ -121,15 +121,21 @@ def update_chart(request, chart_id):
     data, error = _json_body(request)
     if error:
         return error
+    from groups import chart_edit   # local import: groups imports this module
+    stale = chart_edit.conflict(chart, data)
+    if stale:
+        return stale
     try:
         chart_type = data.get('chart_type', chart.chart_type)
         if chart_type not in VALID_TYPES:
             return JsonResponse({'success': False, 'error': 'Invalid chart type'}, status=400)
 
+        before = chart_edit.snapshot(chart)
         chart.title = data.get('title', chart.title)
         chart.chart_type = chart_type
         chart.config = _build_config(data, (chart.config or {}).get('chart_options'))
         chart.save()
+        chart_edit.record(chart, request.user, before)
         return JsonResponse({'success': True, 'chart_id': chart.id,
                              'message': 'Chart updated successfully!'})
     except Exception as e:
@@ -153,7 +159,8 @@ def get_chart(request, chart_id):
     chart, error = _owned_chart(request, chart_id)
     if error:
         return error
-    return JsonResponse({'success': True, 'chart': chart.to_dict()})
+    from groups import chart_edit   # local import: groups imports this module
+    return JsonResponse({'success': True, 'chart': {**chart.to_dict(), 'version': chart_edit.version(chart)}})
 
 # ---------- Sharing ----------
 

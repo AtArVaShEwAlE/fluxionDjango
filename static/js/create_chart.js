@@ -11,6 +11,9 @@ function rowKey() {
     return (o.row_from || '') + '-' + (o.row_to || '');
 }
 let editingChartId = null; // set when we're editing an existing chart instead of creating a new one
+let editGroupId = null;    // set when a group member edits a chart shared with edit rights
+let editBase = '';         // version token from the server, sent back on save (stale-save warning)
+let forceSave = false;     // true after the editor chose to overwrite a newer version
 
 const noDataState = document.getElementById('noDataState');
 const chartBuilder = document.getElementById('chartBuilder');
@@ -58,6 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function initializePage() {
     const params = new URLSearchParams(window.location.search);
     const editId = params.get('edit');
+    editGroupId = parseInt(params.get('group'), 10) || null;
 
     if (editId) {
         loadChartForEditing(parseInt(editId, 10));
@@ -139,7 +143,7 @@ async function verifyStoredDataset(json) {
 
 async function loadChartForEditing(chartId) {
     try {
-        const response = await fetch(`/get-chart/${chartId}`);
+        const response = await fetch(editGroupId ? `/group-chart-edit-data/${editGroupId}/${chartId}` : `/get-chart/${chartId}`);
         const data = await response.json();
 
         if (!data.success) {
@@ -150,6 +154,7 @@ async function loadChartForEditing(chartId) {
 
         const chart = data.chart;
         editingChartId = chart.id;
+        editBase = chart.version || '';
         currentDataset = chart.dataset;
 
         showChartBuilder();
@@ -700,7 +705,7 @@ function buildQuerySpecCore() {
 
 async function fetchChartData() {
     lastRowKey = rowKey();
-    const response = await fetch(`/dataset-data/${currentDataset.id}`, {
+    const response = await fetch(editGroupId ? `/group-chart-query/${editGroupId}/${editingChartId}` : `/dataset-data/${currentDataset.id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(buildQuerySpec())
@@ -796,7 +801,8 @@ function handleSaveChart() {
 }
 
 // Update the existing chart in place (edit flow) -- PUT, not POST, no dataset_id change needed
-function handleUpdateExistingChart() {
+function handleUpdateExistingChart(force) {
+    forceSave = force === true;
     if (!currentChart) {
         alert('Please build the chart first');
         return;
@@ -807,7 +813,7 @@ function handleUpdateExistingChart() {
     saveChartBtn.disabled = true;
     saveChartBtn.textContent = 'Updating...';
 
-    fetch(`/update-chart/${editingChartId}`, {
+    fetch(editGroupId ? `/group-chart-update/${editGroupId}/${editingChartId}` : `/update-chart/${editingChartId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(chartConfig)
@@ -815,8 +821,9 @@ function handleUpdateExistingChart() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            window.location.href = '/charts';
+            window.location.href = editGroupId ? `/group/${editGroupId}` : '/charts';
         } else {
+            if (data.conflict && confirm(data.error + '\n\nSave anyway and overwrite their changes? You can bring theirs back from History.')) { handleUpdateExistingChart(true); return; }
             alert('Error updating chart: ' + (data.error || 'Unknown error'));
             saveChartBtn.disabled = false;
             saveChartBtn.textContent = 'Update Chart';
@@ -850,6 +857,8 @@ function buildChartConfigPayload() {
     }
 
     Object.assign(chartConfig, widgetConfig());
+    chartConfig.base_version = editBase;
+    chartConfig.force = forceSave;
     return chartConfig;
 }
 
