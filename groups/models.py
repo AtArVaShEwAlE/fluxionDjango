@@ -118,3 +118,49 @@ class ChartShare(models.Model):
 
     def __str__(self):
         return f'chart {self.chart_id} -> group {self.group_id} ({self.permission})'
+
+class GroupReport(models.Model):
+    """A report inside a group (Phase 29E).
+
+    report set   -> shared by its owner; charts come from that report (owner's own charts).
+    report empty -> made in the group by an owner or admin; chart_ids must be charts shared to THIS group.
+    """
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='group_reports')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name='group_reports_made')
+    report = models.ForeignKey('charts.Report', null=True, blank=True, on_delete=models.CASCADE,
+                               related_name='group_shares')
+    title = models.CharField(max_length=255, blank=True)
+    chart_ids = models.JSONField(default=list)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'report'], condition=models.Q(report__isnull=False),
+                                               name='uniq_group_report_share')]
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        return f'report item {self.pk} in group {self.group_id}'
+
+
+class GroupBoard(models.Model):
+    """A board inside a group (Phase 29E). Same two sources as GroupReport."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='group_boards')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name='group_boards_made')
+    board = models.ForeignKey('charts.Dashboard', null=True, blank=True, on_delete=models.CASCADE,
+                              related_name='group_shares')
+    title = models.CharField(max_length=255, blank=True)
+    items = models.JSONField(default=list)          # [{chart_id, size}] for boards made in the group
+    refresh_seconds = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'board'], condition=models.Q(board__isnull=False),
+                                               name='uniq_group_board_share')]
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        return f'board item {self.pk} in group {self.group_id}'

@@ -1,0 +1,24 @@
+/* Group reports and boards (Phase 29E). Scoped to body.page-group-item / page-group-build. */
+body.page-group-item .gi-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; align-items: center; margin-top: 1rem; }
+body.page-group-item .gi-check { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; cursor: pointer; }
+body.page-group-item .gi-note { font-size: .85rem; opacity: .7; margin-top: .75rem; }
+body.page-group-item .gi-panel { background: #fff; border: 1px solid #E3E9E6; border-radius: 16px; padding: 1.5rem; margin: 0 auto 1.5rem; max-width: 900px; box-shadow: 0 12px 30px rgba(16,32,26,.06); }
+body.page-group-item .gi-panel-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+body.page-group-item .gi-panel-head h2 { font-size: 1.1rem; margin: 0; }
+body.page-group-item .gi-chart { position: relative; width: 100%; height: 380px; }
+body.page-group-item .gi-by { font-size: .8rem; opacity: .65; margin: .75rem 0 0; }
+@media (max-width: 768px) { body.page-group-item .gi-chart { height: 280px; } }
+
+body.page-group-build .gb-wrap { max-width: 1000px; margin: 0 auto; }
+body.page-group-build .gb-title { width: 100%; padding: .7rem .9rem; border: 1px solid #CBD6D1; border-radius: 10px; font: inherit; margin-bottom: 1rem; }
+body.page-group-build .gb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+body.page-group-build .gb-col { background: #fff; border: 1px solid #E3E9E6; border-radius: 14px; padding: 1rem; min-height: 200px; }
+body.page-group-build .gb-col h3 { margin: 0 0 .6rem; font-size: 1rem; }
+body.page-group-build .gb-row { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; border-top: 1px solid #E3E9E6; flex-wrap: wrap; }
+body.page-group-build .gb-name { flex: 1 1 130px; min-width: 0; font-weight: 600; font-size: .9rem; }
+body.page-group-build .gb-name small { display: block; font-weight: 400; opacity: .65; }
+body.page-group-build .gb-row button, body.page-group-build .gb-row select { height: 30px; border-radius: 8px; border: 1px solid #CBD6D1; background: #fff; cursor: pointer; font: inherit; font-size: .8rem; padding: 0 .55rem; }
+body.page-group-build .gb-empty { font-size: .85rem; opacity: .65; margin: 0; }
+body.page-group-build .gb-foot { display: flex; gap: .6rem; justify-content: flex-end; margin-top: 1.25rem; align-items: center; flex-wrap: wrap; }
+body.page-group-build .gb-msg { color: #C4342C; font-size: .85rem; margin-right: auto; }
+@media (max-width: 768px) { body.page-group-build .gb-cols { grid-template-columns: 1fr; } }

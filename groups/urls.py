@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import sharing, views
+from . import group_items, sharing, views
 
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
@@ -26,4 +26,17 @@ urlpatterns = [
     path('group/<int:group_id>/chart/<int:chart_id>', sharing.group_chart, name='group_chart'),
     path('group-chart-data/<int:group_id>/<int:chart_id>', sharing.group_chart_data, name='group_chart_data'),
     path('group-chart-copy/<int:group_id>/<int:chart_id>', sharing.group_chart_copy, name='group_chart_copy'),
+    # 29E: reports and boards in groups
+    path('item-group-shares/<str:kind>/<int:pk>', group_items.item_group_options, name='item_group_options'),
+    path('share-item-group/<str:kind>/<int:pk>', group_items.share_item_group, name='share_item_group'),
+    path('unshare-item-group/<str:kind>/<int:pk>', group_items.unshare_item_group, name='unshare_item_group'),
+    path('group-item-remove/<int:group_id>/<str:kind>/<int:pk>', group_items.item_remove, name='group_item_remove'),
+    path('group-item-save/<int:group_id>/<str:kind>', group_items.item_save, name='group_item_save'),
+    path('group/<int:group_id>/build/<str:kind>', group_items.group_build, name='group_build'),
+    path('group/<int:group_id>/build/<str:kind>/<int:pk>', group_items.group_build, name='group_build_edit'),
+    path('group/<int:group_id>/report/<int:item_id>', group_items.group_report, name='group_report'),
+    path('group/<int:group_id>/board/<int:item_id>', group_items.group_board, name='group_board'),
+    path('group-report-data/<int:group_id>/<int:item_id>/<int:chart_id>', group_items.group_report_data, name='group_report_data'),
+    path('group-board-data/<int:group_id>/<int:item_id>/<int:chart_id>', group_items.group_board_data, name='group_board_data'),
+    path('group-board-slicers/<int:group_id>/<int:item_id>', group_items.group_board_slicers, name='group_board_slicers'),
 ]

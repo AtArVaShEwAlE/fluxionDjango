@@ -127,6 +127,13 @@
                 const d = await send('/group-chart-copy/' + gid() + '/' + row.getAttribute('data-chart'), 'POST', {});
                 window.location.href = d.url;
             });
+        } else if (act === 'remove-item') {
+            const row = btn.closest('[data-item]');
+            if (!confirm('Remove this from the group? The original charts are not deleted.')) return;
+            run(btn, async function () {
+                await send('/group-item-remove/' + gid() + '/' + row.getAttribute('data-kind') + '/' + row.getAttribute('data-item'), 'POST', {});
+                window.location.reload();
+            });
         } else if (act === 'copy') {
             const label = btn.textContent;
             navigator.clipboard.writeText(btn.getAttribute('data-url')).then(function () {

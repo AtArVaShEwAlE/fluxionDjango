@@ -59,6 +59,30 @@
         {% endfor %}
     </div>
 
+    {% for sec in item_sections %}
+    <div class="card gr-card">
+        <div class="card-header"><h3 class="card-title">{{ sec.label }} ({{ sec.rows|length }})</h3></div>
+        {% for it in sec.rows %}
+        <div class="gr-row" data-item="{{ it.id }}" data-kind="{{ it.kind }}">
+            <div class="gr-row-main">
+                <strong>{{ it.title }}</strong>
+                <span class="gr-sub">{{ it.count }} chart{{ it.count|pluralize }} &middot; {% if it.source == 'shared' %}shared by {{ it.by }}{% else %}made by {{ it.by }}{% endif %}</span>
+            </div>
+            <div class="gr-row-acts">
+                <a href="{% if it.kind == 'report' %}{% url 'group_report' group.id it.id %}{% else %}{% url 'group_board' group.id it.id %}{% endif %}" class="btn btn-secondary btn-sm">Open</a>
+                {% if it.can_edit %}<a href="{% url 'group_build_edit' group.id it.kind it.id %}" class="btn btn-secondary btn-sm">Edit</a>{% endif %}
+                {% if it.can_remove %}<button type="button" class="btn btn-danger btn-sm" data-act="remove-item">{% if it.source == 'shared' %}Remove{% else %}Delete{% endif %}</button>{% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="gr-sub">{% if sec.kind == 'report' %}No reports yet. Open Reports and choose Share to group, or make one from the charts members shared.{% else %}No boards yet. Open one of your boards and choose Share to group, or make one from the charts members shared.{% endif %}</p>
+        {% endfor %}
+        {% if can_build %}
+        <div class="gr-foot"><a href="{% url 'group_build' group.id sec.kind %}" class="btn btn-primary btn-sm">Make a {{ sec.kind }} from shared charts</a></div>
+        {% endif %}
+    </div>
+    {% endfor %}
+
     {% if can_invite %}
     <div class="card gr-card">
         <div class="card-header"><h3 class="card-title">Invite people</h3></div>

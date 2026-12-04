@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% if build_json.start.id %}Edit{% else %}Make{% endif %} {{ kind }} - {{ group.name }} - Fluxion{% endblock %}
+
+{% block body_class %}page-app page-group-build{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>{% if build_json.start.id %}Edit{% else %}Make{% endif %} a {{ kind }}</h1>
+        <p>Group {{ group.name }}. You can only use charts that members shared to this group. Everyone in the group can open it.</p>
+    </div>
+    <div class="gb-wrap">
+        <input type="text" id="gbTitle" class="gb-title" maxlength="255" placeholder="Title" aria-label="Title">
+        {% if kind == 'board' %}
+        <p class="gb-empty" style="margin-bottom:1rem;">Refresh:
+            <select id="gbRefresh" aria-label="Refresh">
+                <option value="0">Manual</option><option value="30">30 seconds</option>
+                <option value="60">1 minute</option><option value="300">5 minutes</option>
+            </select>
+        </p>
+        {% endif %}
+        <div class="gb-cols">
+            <div class="gb-col"><h3>Shared to this group</h3><div id="gbPool"></div></div>
+            <div class="gb-col"><h3>In this {{ kind }}</h3><div id="gbPicked"></div></div>
+        </div>
+        <div class="gb-foot">
+            <span class="gb-msg" id="gbMsg"></span>
+            <a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Cancel</a>
+            <button type="button" class="btn btn-primary" id="gbSave">Save</button>
+        </div>
+    </div>
+</div>
+{{ build_json|json_script:"buildData" }}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_items.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/group_build.js' %}"></script>
+{% endblock %}

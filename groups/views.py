@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import services
+from . import group_items, services
 from .models import (INVITE_ROLES, LINK_MAX_USES, MAX_DESC, MAX_NAME, MAX_OPEN_LINKS, MAX_OWNED,
                      RANK, ROLE_OWNER, ChartShare, Group, GroupInvite, Membership)
 
@@ -105,6 +105,9 @@ def group_detail(request, group_id):
         'can_copy': sh.permission == 'copy' and sh.shared_by_id != request.user.id and my_role != 'viewer',
         'can_remove': sh.shared_by_id == request.user.id or my_role in ('owner', 'admin'),
     } for sh in ChartShare.objects.filter(group=group).select_related('chart', 'shared_by')]
+    ctx['item_sections'] = [{'kind': k, 'label': lab, 'rows': group_items.group_list(group, k, request.user, my_role)}
+                            for k, lab in (('report', 'Reports'), ('board', 'Boards'))]
+    ctx['can_build'] = my_role in group_items.BUILD_ROLES
     if ctx['can_invite']:
         for inv in _active_invites(group).select_related('invited_user'):
             if not inv.is_usable():
@@ -182,6 +185,7 @@ def leave_group(request, group_id):
     if mine.role == ROLE_OWNER:
         return _err('Transfer ownership before you leave')
     ChartShare.objects.filter(group_id=mine.group_id, shared_by=request.user).delete()
+    group_items.drop_shares(mine.group_id, request.user.id)
     mine.delete()
     return JsonResponse({'success': True})
 
@@ -244,6 +248,7 @@ def member_remove(request, group_id, user_id):
     if not services.can_remove(mine.role, target.role):
         return _err('You cannot remove that member', 403)
     ChartShare.objects.filter(group=mine.group, shared_by_id=target.user_id).delete()
+    group_items.drop_shares(mine.group_id, target.user_id)
     target.delete()
     return JsonResponse({'success': True})
 

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ report.title }} - {{ group.name }} - Fluxion{% endblock %}
+
+{% block body_class %}page-app page-group-item page-group-report{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>{{ report.title }}</h1>
+        <p>{{ report.chart_count }} chart{{ report.chart_count|pluralize }} &middot; {% if source == 'shared' %}shared{% else %}made{% endif %} by {{ by }} &middot; group {{ group.name }}</p>
+        <div class="gi-actions">
+            <label class="gi-check"><input type="checkbox" id="exportWhiteBg" checked> White background</label>
+            <button type="button" class="btn btn-primary" id="giPdfBtn">Download PDF</button>
+            <button type="button" class="btn btn-secondary" id="giLinkBtn" data-url="{{ request.build_absolute_uri }}">Copy group link</button>
+            {% if can_edit %}<a href="{% url 'group_build_edit' group.id 'report' item.id %}" class="btn btn-secondary">Edit</a>{% endif %}
+            <a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Back to group</a>
+        </div>
+        <p class="gi-note">Only members of this group can open this page. The link does not work for anyone else.</p>
+    </div>
+
+    {% for chart in report.charts %}
+    <div class="gi-panel">
+        <div class="gi-panel-head">
+            <h2>{{ chart.title }}</h2>
+            <button type="button" class="btn btn-secondary btn-sm" data-png="{{ forloop.counter0 }}" data-title="{{ chart.title }}">Download PNG</button>
+        </div>
+        <div class="gi-chart"><canvas id="reportChart{{ forloop.counter0 }}"></canvas></div>
+        {% if chart.by %}<p class="gi-by">Shared by {{ chart.by }}</p>{% endif %}
+    </div>
+    {% empty %}
+    <div class="gi-panel"><p class="gi-note">No charts left in this report. The members who shared them may have stopped sharing.</p></div>
+    {% endfor %}
+</div>
+{{ report|json_script:"report-data" }}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_items.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+{% include 'partials/chart_scripts.html' %}
+<script src="{% static 'js/group_report.js' %}"></script>
+{% endblock %}
