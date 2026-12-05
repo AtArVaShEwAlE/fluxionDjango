@@ -17,7 +17,7 @@ from charts.queries import spec_from_chart
 from charts.views import _build_config
 from datasets.services import load_dataframe, run_query
 
-from . import services
+from . import activity, services
 from .models import PERM_EDIT, ChartRevision, ChartShare
 
 logger = logging.getLogger(__name__)
@@ -218,7 +218,8 @@ def group_chart_update(request, group_id, chart_id):
     chart.title = clean_title(data.get('title'), default=chart.title)
     chart.config = config   # chart type and dataset never change here
     chart.save()
-    record(chart, request.user, before)
+    rev = record(chart, request.user, before)
+    activity.log(group_id, request.user, 'chart_edited', chart.title, rev.summary if rev else '')
     return JsonResponse({'success': True, 'chart_id': chart.id, 'version': version(chart),
                          'message': 'Chart updated successfully!'})
 
@@ -252,6 +253,8 @@ def _restore(request, chart_id, rev_id, group_id=None):
     chart.config = dict(rev.config or {})
     chart.save()
     record(chart, request.user, before, kind='restore', summary=f'Restored version #{rev.id}')
+    if group_id is not None:
+        activity.log(group_id, request.user, 'chart_restored', chart.title)
     return JsonResponse({'success': True, 'version': version(chart)})
 
 

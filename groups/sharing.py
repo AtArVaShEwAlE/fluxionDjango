@@ -19,7 +19,7 @@ from charts.views import _run_chart
 from datasets.models import Dataset
 from datasets.services import delete_cache, load_dataframe, save_cache
 
-from . import services
+from . import activity, services
 from .models import PERM_COPY, PERMS, ChartShare, Membership
 
 logger = logging.getLogger(__name__)
@@ -106,6 +106,8 @@ def share_chart_group(request, chart_id):
         return _err('Viewers cannot share charts', 403)
     share, created = ChartShare.objects.update_or_create(
         chart=chart, group=mine.group, defaults={'permission': permission, 'shared_by': request.user})
+    if created:
+        activity.log(mine.group, request.user, 'chart_shared', chart.title)
     return JsonResponse({'success': True, 'created': created, 'permission': share.permission})
 
 
@@ -122,6 +124,7 @@ def unshare_chart_group(request, chart_id):
     deleted, _ = ChartShare.objects.filter(chart=chart, group_id=group_id).delete()
     if not deleted:
         return _err('Not found', 404)
+    activity.log(group_id, request.user, 'chart_unshared', chart.title)
     return JsonResponse({'success': True})
 
 
@@ -137,6 +140,7 @@ def remove_share(request, group_id, share_id):
         return _err('Not found', 404)
     if share.shared_by_id != request.user.id and mine.role not in ('owner', 'admin'):
         return _err('You cannot remove that share', 403)
+    activity.log(group_id, request.user, 'chart_unshared', share.chart.title)
     share.delete()
     return JsonResponse({'success': True})
 
@@ -228,4 +232,5 @@ def group_chart_copy(request, group_id, chart_id):
                 pass
             delete_cache(ds)
         return _err(f'Could not copy: {e}', 500)
+    activity.log(group_id, request.user, 'chart_copied', chart.title)
     return JsonResponse({'success': True, 'chart_id': new.id, 'url': reverse('charts')})

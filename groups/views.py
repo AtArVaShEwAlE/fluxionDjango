@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import group_items, services
+from . import activity, group_items, services
 from .models import (INVITE_ROLES, LINK_MAX_USES, MAX_DESC, MAX_NAME, MAX_OPEN_LINKS, MAX_OWNED,
                      RANK, ROLE_OWNER, ChartShare, Group, GroupInvite, Membership)
 
@@ -187,6 +187,7 @@ def leave_group(request, group_id):
         return _err('Transfer ownership before you leave')
     ChartShare.objects.filter(group_id=mine.group_id, shared_by=request.user).delete()
     group_items.drop_shares(mine.group_id, request.user.id)
+    activity.log(mine.group_id, request.user, 'member_left')
     mine.delete()
     return JsonResponse({'success': True})
 
@@ -234,6 +235,7 @@ def member_role(request, group_id, user_id):
         return _err('You cannot set that role', 403)
     target.role = new_role
     target.save(update_fields=['role'])
+    activity.log(mine.group_id, request.user, 'role_changed', target.user.username, f'a {new_role}')
     return JsonResponse({'success': True})
 
 
@@ -250,6 +252,7 @@ def member_remove(request, group_id, user_id):
         return _err('You cannot remove that member', 403)
     ChartShare.objects.filter(group=mine.group, shared_by_id=target.user_id).delete()
     group_items.drop_shares(mine.group_id, target.user_id)
+    activity.log(mine.group_id, request.user, 'member_removed', target.user.username)
     target.delete()
     return JsonResponse({'success': True})
 
@@ -348,6 +351,7 @@ def _join(invite_id, user):
         if services.is_full(inv.group):
             return None, 'This group is full'
         m = Membership.objects.create(group=inv.group, user=user, role=inv.role)
+        activity.log(inv.group, user, 'member_joined')
         inv.uses += 1
         inv.save(update_fields=['uses'])
         return m, None

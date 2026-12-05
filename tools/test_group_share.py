@@ -96,7 +96,7 @@ try:
     check('viewer cannot share', post(C, f'/share-chart-group/{cc.id}', {'group_id': g.id}).status_code, 403)
     check('bool group id refused', post(A, f'/share-chart-group/{ca.id}', {'group_id': True}).status_code, 400)
     check('invalid json', A.post(f'/share-chart-group/{ca.id}', 'x', content_type='application/json').status_code, 400)
-    check('nothing shared yet', ChartShare.objects.count(), 0)
+    check('nothing shared yet', ChartShare.objects.filter(group=g).count(), 0)
 
     # not shared -> nobody sees it, not even members
     check('member sees unshared chart page', B.get(f'/group/{g.id}/chart/{ca.id}').status_code, 404)

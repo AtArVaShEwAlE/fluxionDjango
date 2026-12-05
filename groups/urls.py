@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import chart_edit, group_items, sharing, views
+from . import chart_edit, discuss, group_items, sharing, views
 
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
@@ -47,4 +47,10 @@ urlpatterns = [
     path('group-chart-restore/<int:group_id>/<int:chart_id>/<int:rev_id>', chart_edit.group_chart_restore, name='group_chart_restore'),
     path('chart-revisions/<int:chart_id>', chart_edit.chart_revisions, name='chart_revisions'),
     path('chart-restore/<int:chart_id>/<int:rev_id>', chart_edit.chart_restore, name='chart_restore'),
+    # 29D: comments, activity feed, presence
+    path('group-comments/<int:group_id>/<int:chart_id>', discuss.comments_list, name='group_comments'),
+    path('group-comment-add/<int:group_id>/<int:chart_id>', discuss.comment_add, name='group_comment_add'),
+    path('group-comment-delete/<int:group_id>/<int:comment_id>', discuss.comment_delete, name='group_comment_delete'),
+    path('group-activity/<int:group_id>', discuss.activity_list, name='group_activity'),
+    path('group-presence/<int:group_id>', discuss.presence, name='group_presence'),
 ]

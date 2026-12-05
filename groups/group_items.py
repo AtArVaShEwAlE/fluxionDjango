@@ -21,7 +21,7 @@ from charts.board_models import Dashboard
 from charts.slicers import board_slicer_options
 from charts.views import _filters_from_request, _run_chart
 
-from . import services
+from . import activity, services
 from .models import ChartShare, GroupBoard, GroupReport, Membership
 
 logger = logging.getLogger(__name__)
@@ -172,6 +172,8 @@ def share_item_group(request, kind, pk):
             group=mine.group, **{field: obj}, defaults={'created_by': request.user})
     except IntegrityError:
         created = False
+    if created:
+        activity.log(mine.group, request.user, f'{kind}_shared', obj.title)
     return JsonResponse({'success': True, 'created': created})
 
 
@@ -200,6 +202,7 @@ def item_remove(request, group_id, kind, pk):
         return _err('Not found', 404)
     if not can_manage(item, mine.role, request.user):
         return _err('You cannot remove that', 403)
+    activity.log(group_id, request.user, 'item_removed', item_title(item, kind), kind)
     item.delete()
     return JsonResponse({'success': True})
 
@@ -290,6 +293,7 @@ def item_save(request, group_id, kind):
         fields = {'title': title, 'items': items, 'refresh_seconds': clean_refresh(data.get('refresh_seconds'))}
     if item is None:
         item = MODELS[kind].objects.create(group_id=group_id, created_by=request.user, **fields)
+        activity.log(group_id, request.user, f'{kind}_made', fields['title'])
     else:
         for k, v in fields.items():
             setattr(item, k, v)

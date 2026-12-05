@@ -185,3 +185,50 @@ class ChartRevision(models.Model):
 
     def __str__(self):
         return f'revision {self.pk} of chart {self.chart_id}'
+
+
+class ChartComment(models.Model):
+    """A comment on a chart, inside one group (Phase 29D). Same chart in two groups = two threads."""
+    chart = models.ForeignKey('charts.Chart', on_delete=models.CASCADE, related_name='group_comments')
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='chart_comments')
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                               on_delete=models.SET_NULL, related_name='chart_comments')
+    body = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['id']
+        indexes = [models.Index(fields=['group', 'chart', 'id'])]
+
+    def __str__(self):
+        return f'comment {self.pk} on chart {self.chart_id} in group {self.group_id}'
+
+
+class GroupActivity(models.Model):
+    """One line in a group's activity feed (Phase 29D). verb + label are rendered into text by activity.py."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='activity')
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                              on_delete=models.SET_NULL, related_name='group_activity')
+    verb = models.CharField(max_length=30)
+    label = models.CharField(max_length=255, blank=True)
+    extra = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-id']
+        indexes = [models.Index(fields=['group', '-id'])]
+
+    def __str__(self):
+        return f'{self.verb} in group {self.group_id}'
+
+
+class GroupPresence(models.Model):
+    """Who is looking at the group right now (Phase 29D). One row per user and group, refreshed by a
+    heartbeat; a row older than PRESENCE_TTL means offline. chart = the chart they have open, if any."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='presence')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='group_presence')
+    chart = models.ForeignKey('charts.Chart', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    last_seen = models.DateTimeField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'user'], name='uniq_group_presence')]

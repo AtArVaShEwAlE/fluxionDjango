@@ -52,12 +52,20 @@
                 <a href="{% url 'group_chart' group.id sh.chart_id %}" class="btn btn-secondary btn-sm">Open</a>
                 {% if sh.can_copy %}<button type="button" class="btn btn-primary btn-sm" data-act="copy-chart">Make my copy</button>{% endif %}
                 {% if sh.can_edit %}<a href="{% url 'create_chart' %}?edit={{ sh.chart_id }}&amp;group={{ group.id }}" class="btn btn-primary btn-sm">Edit</a>{% endif %}
+                <button type="button" class="btn btn-secondary btn-sm" data-discuss="{{ sh.chart_id }}" data-title="{{ sh.title }}">Discuss</button>
                 {% if sh.can_remove %}<button type="button" class="btn btn-danger btn-sm" data-act="unshare-chart">Remove</button>{% endif %}
             </div>
         </div>
         {% empty %}
         <p class="gr-sub">Nothing shared yet. Open My Charts, open a chart and choose Share to group.</p>
         {% endfor %}
+    </div>
+
+    <div class="card gr-card" id="grActivity" data-group="{{ group.id }}">
+        <div class="card-header"><h3 class="card-title">Activity</h3></div>
+        <p class="gr-sub" id="grOnline"></p>
+        <div id="grFeed"></div>
+        <div class="gr-foot"><button type="button" class="btn btn-secondary btn-sm" id="grFeedMore" hidden>Show older</button></div>
     </div>
 
     {% for sec in item_sections %}
@@ -155,4 +163,5 @@
 
 {% block extra_js %}
 <script src="{% static 'js/groups.js' %}"></script>
+<script src="{% static 'js/group_live.js' %}"></script>
 {% endblock %}
