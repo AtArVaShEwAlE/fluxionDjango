@@ -1,0 +1,420 @@
+diff --git a/charts/queries.py b/charts/queries.py
+index c94c5a6..33aacd2 100644
+--- a/charts/queries.py
++++ b/charts/queries.py
+@@ -1,3 +1,17 @@
++from datasets.filters import clean_filters
++
++
++def compact_filters(raw):
++    """Filters from the builder ([{'c','v'}|{'c','min','max'}]) -> clean, saved the same compact way."""
++    out = []
++    for f in clean_filters(raw):
++        if 'values' in f:
++            out.append({'c': f['column'], 'v': f['values']})
++        else:
++            out.append({'c': f['column'], 'min': f['min'], 'max': f['max']})
++    return out
++
++
+ def clean_y_axes(value):
+     """List of unique, non-empty column names (order kept). Anything else -> []."""
+     if not isinstance(value, list):
+@@ -11,6 +25,9 @@ def clean_y_axes(value):
+ def spec_from_chart(chart_type, config):
+     """Saved chart -> query spec. Adds the Customise row range (Rows from / to) to every chart."""
+     spec = _spec_core(chart_type, config)
++    flt = clean_filters(config.get('filters')) if isinstance(config, dict) else []
++    if flt:   # chart-level filters (Phase 29G); board slicers are added on top in charts/views.py
++        spec['filters'] = flt
+     options = config.get('chart_options') if isinstance(config, dict) else None
+     if isinstance(options, dict):
+         for key in ('row_from', 'row_to'):
+diff --git a/charts/urls.py b/charts/urls.py
+index 7a9b53e..7622da8 100644
+--- a/charts/urls.py
++++ b/charts/urls.py
+@@ -1,5 +1,5 @@
+ from django.urls import path
+-from . import board_sharing, dashboards, views
++from . import board_sharing, column_options, dashboards, views
+ urlpatterns = [
+     path('create-chart', views.create_chart, name='create_chart'),
+     path('charts', views.charts, name='charts'),
+@@ -35,6 +35,7 @@ urlpatterns = [
+     path('unshare-report/<int:report_id>', views.unshare_report, name='unshare_report'),
+     path('shared-report/<str:share_token>', views.view_shared_report, name='shared_report'),
+     path('chart-data/<int:chart_id>', views.chart_data, name='chart_data'),
++    path('dataset-column-options/<int:dataset_id>', column_options.dataset_column_options, name='dataset_column_options'),
+     path('shared-data/<str:share_token>', views.shared_chart_data, name='shared_chart_data'),
+     path('shared-report-data/<str:share_token>/<int:chart_id>',
+          views.shared_report_chart_data, name='shared_report_chart_data'),
+diff --git a/charts/views.py b/charts/views.py
+index 3de626a..63796ed 100644
+--- a/charts/views.py
++++ b/charts/views.py
+@@ -9,7 +9,7 @@ from django.urls import reverse
+ from django.views.decorators.clickjacking import xframe_options_exempt
+ from datasets.models import Dataset
+ from datasets.services import load_dataframe, run_query
+-from .queries import spec_from_chart, clean_y_axes, widget_config
++from .queries import compact_filters, spec_from_chart, clean_y_axes, widget_config
+ from .options import clean_options
+ from datasets.filters import clean_filters
+ from .registry import ENABLED
+@@ -35,7 +35,7 @@ def _owned_chart(request, chart_id):
+     return chart, None
+ 
+ 
+-def _build_config(data, keep_options=None):
++def _build_config(data, keep_options=None, keep_filters=None):
+     y_axes = clean_y_axes(data.get('y_axes'))
+     return {
+         **widget_config(data),
+@@ -47,6 +47,7 @@ def _build_config(data, keep_options=None):
+         'color_scheme': data.get('color_scheme', 'default'),
+         'chart_options': (clean_options(data['chart_options']) if 'chart_options' in data
+                           else (keep_options or {})),
++        'filters': compact_filters(data['filters']) if 'filters' in data else list(keep_filters or []),
+     }
+ 
+ def _public_chart(chart):
+@@ -133,7 +134,7 @@ def update_chart(request, chart_id):
+         before = chart_edit.snapshot(chart)
+         chart.title = data.get('title', chart.title)
+         chart.chart_type = chart_type
+-        chart.config = _build_config(data, (chart.config or {}).get('chart_options'))
++        chart.config = _build_config(data, (chart.config or {}).get('chart_options'), (chart.config or {}).get('filters'))
+         chart.save()
+         chart_edit.record(chart, request.user, before)
+         return JsonResponse({'success': True, 'chart_id': chart.id,
+@@ -353,8 +354,8 @@ def _filters_from_request(request, allowed=None):
+ def _run_chart(chart, filters=None):
+     try:
+         spec = spec_from_chart(chart.chart_type, chart.config)
+-        if filters:
+-            spec['filters'] = filters
++        if filters:   # board slicers narrow further, on top of the chart's own filters
++            spec['filters'] = list(spec.get('filters') or []) + list(filters)
+         result = run_query(load_dataframe(chart.dataset), spec)
+     except ValueError as e:
+         return JsonResponse({'success': False, 'error': str(e)}, status=400)
+diff --git a/datasets/views.py b/datasets/views.py
+index 592df1f..81545bc 100644
+--- a/datasets/views.py
++++ b/datasets/views.py
+@@ -13,6 +13,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
+ from django.utils import timezone
+ from .models import Dataset
+ from charts.queries import SHAPE_TYPES, spec_from_chart
++from .filters import clean_filters
+ from .services import _py
+ import pandas as pd
+ from .services import (allowed_file, analyze_dataframe, clean_dataframe, delete_cache,
+@@ -199,6 +200,8 @@ def dataset_data(request, dataset_id):
+         if isinstance(spec, dict) and isinstance(spec.get('chart_type'), str) and spec['chart_type'] in SHAPE_TYPES:
+             cfg = spec.get('config')   # new chart types: the server builds the query from type + columns
+             spec = spec_from_chart(spec['chart_type'], cfg if isinstance(cfg, dict) else {})
++        if isinstance(spec, dict) and 'filters' in spec:   # builder filters (29G): never trust the raw list
++            spec['filters'] = clean_filters(spec['filters'])
+         result = run_query(load_dataframe(dataset), spec)
+     except ValueError as e:
+         return JsonResponse({'success': False, 'error': str(e)}, status=400)
+diff --git a/groups/chart_edit.py b/groups/chart_edit.py
+index ae7f9ec..0b085e1 100644
+--- a/groups/chart_edit.py
++++ b/groups/chart_edit.py
+@@ -14,6 +14,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
+ from charts.dashboards import clean_title
+ from charts.models import Chart
+ from charts.queries import spec_from_chart
++from datasets.filters import clean_filters, column_options
+ from charts.views import _build_config
+ from datasets.services import load_dataframe, run_query
+ 
+@@ -76,7 +77,7 @@ def _changes(before, after):
+         if key == 'chart_options':
+             bo, ao = b.get(key) or {}, a.get(key) or {}
+             names += [f'option {k}' for k in sorted(set(bo) | set(ao)) if bo.get(k) != ao.get(k)]
+-        elif b.get(key) != a.get(key):
++        elif (b.get(key) or None) != (a.get(key) or None):   # missing, empty list and empty text count as the same
+             names.append(key)
+     if not names:
+         return 'No visible change'
+@@ -161,6 +162,9 @@ def _clean_raw_spec(chart, body):
+                 item['agg'] = s['agg']
+             series.append(item)
+     spec['series'] = series
++    flt = clean_filters(body.get('filters'))
++    if flt:
++        spec['filters'] = flt
+     if body.get('raw') is True and chart.chart_type == 'scatter':
+         spec['raw'] = True
+     return spec
+@@ -194,6 +198,22 @@ def group_chart_query(request, group_id, chart_id):
+     return JsonResponse({'success': True, **result})
+ 
+ 
++@login_required
++@require_GET
++def group_chart_column_options(request, group_id, chart_id):
++    """Values to pick from for a filter: text -> distinct values, number -> min and max. Editors only."""
++    share, error = _editor(request, group_id, chart_id)
++    if error:
++        return error
++    col = request.GET.get('column', '')
++    if col not in set(share.chart.dataset.column_names or []):
++        return _err('Unknown column')
++    try:
++        return JsonResponse({'success': True, **column_options(load_dataframe(share.chart.dataset), col)})
++    except FileNotFoundError:
++        return _err('Dataset file is missing', 404)
++
++
+ @login_required
+ @require_http_methods(['PUT', 'POST'])
+ def group_chart_update(request, group_id, chart_id):
+@@ -207,10 +227,10 @@ def group_chart_update(request, group_id, chart_id):
+     stale = conflict(chart, data)
+     if stale:
+         return stale
+-    config = _build_config(data, (chart.config or {}).get('chart_options'))
++    config = _build_config(data, (chart.config or {}).get('chart_options'), (chart.config or {}).get('filters'))
+     cols = set(chart.dataset.column_names or [])
+     used = [config.get('x_axis'), config.get('y_axis'), config.get('value_column'), config.get('label_column'),
+-            *(config.get('y_axes') or [])]
++            *(config.get('y_axes') or []), *(f.get('c') for f in config.get('filters') or [])]
+     bad = sorted({c for c in used if c and c not in cols})
+     if bad:
+         return _err('Unknown column: ' + ', '.join(str(b) for b in bad))
+diff --git a/groups/sharing.py b/groups/sharing.py
+index 46ab56a..e144768 100644
+--- a/groups/sharing.py
++++ b/groups/sharing.py
+@@ -161,6 +161,7 @@ def group_chart(request, group_id, chart_id):
+     return render(request, 'group_chart.html', {
+         'group': mine.group, 'chart': chart, 'share': share, 'payload': payload,
+         'can_copy': share.permission == PERM_COPY and chart.owner_id != request.user.id and mine.role in COPY_ROLES,
++        'can_edit': share.permission == 'edit' and chart.owner_id != request.user.id and mine.role != 'viewer',
+     })
+ 
+ 
+diff --git a/groups/urls.py b/groups/urls.py
+index 195187c..1c3825b 100644
+--- a/groups/urls.py
++++ b/groups/urls.py
+@@ -43,6 +43,7 @@ urlpatterns = [
+     path('group-chart-edit-data/<int:group_id>/<int:chart_id>', chart_edit.group_chart_edit_data, name='group_chart_edit_data'),
+     path('group-chart-query/<int:group_id>/<int:chart_id>', chart_edit.group_chart_query, name='group_chart_query'),
+     path('group-chart-update/<int:group_id>/<int:chart_id>', chart_edit.group_chart_update, name='group_chart_update'),
++    path('group-chart-column-options/<int:group_id>/<int:chart_id>', chart_edit.group_chart_column_options, name='group_chart_column_options'),
+     path('group-chart-revisions/<int:group_id>/<int:chart_id>', chart_edit.group_chart_revisions, name='group_chart_revisions'),
+     path('group-chart-restore/<int:group_id>/<int:chart_id>/<int:rev_id>', chart_edit.group_chart_restore, name='group_chart_restore'),
+     path('chart-revisions/<int:chart_id>', chart_edit.chart_revisions, name='chart_revisions'),
+diff --git a/groups/views.py b/groups/views.py
+index f53c15d..6467c6e 100644
+--- a/groups/views.py
++++ b/groups/views.py
+@@ -59,13 +59,17 @@ def groups_page(request):
+                    .select_related('group')
+                    .annotate(member_count=Count('group__memberships'))
+                    .order_by('group__name'))
++    memberships = list(memberships)
++    counts = unread.totals(request.user, memberships)
++    for m in memberships:
++        m.unread = counts.get(m.group_id, 0)
+     pending = [i for i in GroupInvite.objects
+                .filter(invited_user=request.user, revoked=False, expires_at__gt=timezone.now())
+                .select_related('group', 'created_by') if i.is_usable()]
+     return render(request, 'groups.html', {'memberships': memberships, 'pending': pending,
+                                            'owned_count': request.user.owned_groups.count(),
+                                            'max_owned': MAX_OWNED,
+-                                           'unread': unread.totals(request.user, memberships)})
++                                           'unread': counts})
+ 
+ 
+ @login_required
+diff --git a/static/js/create_chart.js b/static/js/create_chart.js
+index 7c6023f..1874117 100644
+--- a/static/js/create_chart.js
++++ b/static/js/create_chart.js
+@@ -8,7 +8,7 @@ let lastRowKey = '';     // row range of that result: a new range needs a new fe
+ 
+ function rowKey() {
+     const o = (window.FluxionOptionsPanel && FluxionOptionsPanel.get()) || {};
+-    return (o.row_from || '') + '-' + (o.row_to || '');
++    return (o.row_from || '') + '-' + (o.row_to || '') + '|' + JSON.stringify(window.FluxionFilters ? FluxionFilters.get() : []);
+ }
+ let editingChartId = null; // set when we're editing an existing chart instead of creating a new one
+ let editGroupId = null;    // set when a group member edits a chart shared with edit rights
+@@ -183,6 +183,7 @@ async function loadChartForEditing(chartId) {
+         colorScheme.value = config.color_scheme || 'default';
+         loadWidgetConfig(config);
+                 FluxionOptionsPanel.load(config.chart_options || {});
++        FluxionFilters.load(config.filters || []);
+ 
+         // Show the edit banner
+         if (editBanner && editBannerTitle) {
+@@ -311,6 +312,9 @@ async function uploadDataset(fileInput) {
+ 
+ function initializeChartBuilder() {
+     populateColumnSelects();
++    FluxionFilters.init(currentDataset.column_names, function (col) {
++        return (editGroupId ? `/group-chart-column-options/${editGroupId}/${editingChartId}` : `/dataset-column-options/${currentDataset.id}`) + '?column=' + encodeURIComponent(col);
++    }, function () { validateSelections(); });
+     if (builderReady) return;   // listeners already attached (failed edit load), do not double them
+     builderReady = true;
+     initializeChartTypes();
+@@ -680,9 +684,12 @@ function buildQuerySpec() {
+     const o = (window.FluxionOptionsPanel && FluxionOptionsPanel.get()) || {};
+     if (spec.chart_type) {   // the server builds the query: send the Customise options too (row range)
+         spec.config.chart_options = o;
++        spec.config.filters = FluxionFilters.get();
+     } else {
+         if (o.row_from) spec.row_from = o.row_from;
+         if (o.row_to) spec.row_to = o.row_to;
++        const filters = FluxionFilters.get();
++        if (filters.length) spec.filters = filters;
+     }
+     return spec;
+ }
+@@ -843,7 +850,8 @@ function buildChartConfigPayload() {
+         chart_type: selectedChartType,
+         dataset_id: currentDataset.id,
+         color_scheme: colorScheme.value,
+-        chart_options: FluxionOptionsPanel.get()
++        chart_options: FluxionOptionsPanel.get(),
++        filters: FluxionFilters.get()
+     };
+ 
+     if (usesLabelValue(selectedChartType)) {
+diff --git a/static/js/group_share.js b/static/js/group_share.js
+index 33d6d6a..29dc1b6 100644
+--- a/static/js/group_share.js
++++ b/static/js/group_share.js
+@@ -77,7 +77,7 @@ window.FluxionGroupShare = (function () {
+         go.type = 'button';
+         go.addEventListener('click', async function () {
+             if (sel.value === 'copy' && !confirm('"Can make a copy" gives members their own copy of your whole data file, every row. Continue?')) return;
+-            if (sel.value === 'edit' && !confirm('"Can edit" lets members pick any column of your data for this chart, so they can see summaries of every column. Your data rows stay unchanged and you can restore old versions. Continue?')) return;
++            if (sel.value === 'edit' && !confirm('"Can edit" lets members pick any column of your data for this chart, so they can see summaries and the values of every column. Your data rows stay unchanged and you can restore old versions. Continue?')) return;
+             go.disabled = true;
+             try {
+                 await send('/share-chart-group/' + current.id, 'POST', { group_id: g.id, permission: sel.value });
+diff --git a/templates/boards.html b/templates/boards.html
+index d79e79b..61aff97 100644
+--- a/templates/boards.html
++++ b/templates/boards.html
+@@ -51,6 +51,9 @@
+                                 <a href="{% url 'edit_board' board.id %}" class="report-act" title="Edit" aria-label="Edit board">
+                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+                                 </a>
++                                <button type="button" class="report-act" title="Share to group" aria-label="Share board to a group" data-group-share="board" data-id="{{ board.id }}" data-title="{{ board.title }}">
++                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
++                                </button>
+                                 <button type="button" class="report-act report-act-danger" title="Delete" aria-label="Delete board" onclick="deleteBoard(this, {{ board.id }})">
+                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                                 </button>
+@@ -90,4 +93,5 @@
+ {% block extra_js %}
+ <script src="{% static 'js/chart_thumbs.js' %}"></script>
+ <script src="{% static 'js/boards.js' %}"></script>
++<script src="{% static 'js/group_item_share.js' %}"></script>
+ {% endblock %}
+\ No newline at end of file
+diff --git a/templates/create_chart.html b/templates/create_chart.html
+index db4e39a..63b0cf1 100644
+--- a/templates/create_chart.html
++++ b/templates/create_chart.html
+@@ -379,6 +379,13 @@
+                     </div>
+                 </details>
+ 
++                <!-- Filters -->
++                <div class="field-group" id="filterGroup">
++                    <label>Filters (optional)</label>
++                    <div id="filterList"></div>
++                    <button type="button" class="btn btn-secondary btn-sm" id="filterAddBtn">Add filter</button>
++                </div>
++
+                 <!-- Action Buttons -->
+                 <div class="chart-actions">
+                     <button class="btn btn-primary btn-block" id="updateChartBtn">
+@@ -436,6 +443,7 @@
+ <script src="{% static 'js/chart_options.js' %}"></script>
+ <script src="{% static 'js/chart_guide.js' %}"></script>
+ <script src="{% static 'js/file_viewer.js' %}"></script>
++<script src="{% static 'js/chart_filters.js' %}"></script>
+ <script src="{% static 'js/create_chart.js' %}"></script>
+ <script src="{% static 'js/chart_history.js' %}"></script>
+ {% endblock %}
+\ No newline at end of file
+diff --git a/templates/group_chart.html b/templates/group_chart.html
+index 0d48230..f6c6dea 100644
+--- a/templates/group_chart.html
++++ b/templates/group_chart.html
+@@ -20,8 +20,20 @@
+     <div class="gr-chart-actions">
+         <a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Back to group</a>
+         {% if can_copy %}<button type="button" class="btn btn-primary" id="grCopyBtn">Make my copy</button>{% endif %}
++        {% if can_edit %}<a href="{% url 'create_chart' %}?edit={{ chart.id }}&amp;group={{ group.id }}" class="btn btn-primary">Edit chart</a>{% endif %}
+     </div>
+     {% if can_copy %}<p class="gr-sub gr-center">A copy gives you your own chart and your own copy of the data file. It does not change the original.</p>{% endif %}
++
++    <div class="card gr-card" id="grComments" data-group="{{ group.id }}" data-chart="{{ chart.id }}">
++        <div class="card-header"><h3 class="card-title">Comments</h3></div>
++        <p class="gr-sub" id="grcViewing"></p>
++        <div id="grcList"></div>
++        <div class="gr-form" id="grcForm">
++            <textarea id="grcInput" class="gr-input" maxlength="2000" rows="2" placeholder="Write a comment. Use @username to mention a member."></textarea>
++            <button type="button" class="btn btn-primary" id="grcPost">Post</button>
++        </div>
++        <p class="gr-sub" id="grcMsg" role="status"></p>
++    </div>
+ </div>
+ {{ payload|json_script:"grChartData" }}
+ {% endblock %}
+@@ -36,4 +48,5 @@
+ {% block extra_js %}
+ {% include 'partials/chart_scripts.html' %}
+ <script src="{% static 'js/group_chart.js' %}"></script>
++<script src="{% static 'js/group_chart_comments.js' %}"></script>
+ {% endblock %}
+\ No newline at end of file
+diff --git a/templates/groups.html b/templates/groups.html
+index a026e44..3844b83 100644
+--- a/templates/groups.html
++++ b/templates/groups.html
+@@ -49,6 +49,7 @@
+             <span class="gr-group-meta">
+                 <span class="gr-role gr-role-{{ m.role }}">{{ m.get_role_display }}</span>
+                 <span class="gr-sub">{{ m.member_count }} member{{ m.member_count|pluralize }}</span>
++                {% if m.unread %}<span class="gr-badge" style="background:#1F9D6E;color:#fff;border-radius:999px;padding:0 .55rem;font-size:.75rem;font-weight:600;">{{ m.unread }} new</span>{% endif %}
+             </span>
+         </a>
+         {% endfor %}
+diff --git a/tools/check_all.ps1 b/tools/check_all.ps1
+index a85c473..76979f4 100644
+--- a/tools/check_all.ps1
++++ b/tools/check_all.ps1
+@@ -13,5 +13,6 @@ python tools\test_group_reports.py 2>$null | Select-String 'FAIL|checks,'
+ python tools\test_group_edit.py 2>$null | Select-String 'FAIL|checks,'
+ python tools\test_group_live.py 2>$null | Select-String 'FAIL|checks,'
+ python tools\test_group_extras.py 2>$null | Select-String 'FAIL|checks,'
++python tools\test_group_more.py 2>$null | Select-String 'FAIL|checks,'
+ Select-String -Path templates\*.html,templates\*\*.html -Pattern 'width="28"height|<pathd|<circlecx|<rectx|<polygonp|%\}/\*\*'
+ git status --short
+diff --git a/tools/test_group_extras.py b/tools/test_group_extras.py
+index 75b6084..221d0cd 100644
+--- a/tools/test_group_extras.py
++++ b/tools/test_group_extras.py
+@@ -140,7 +140,8 @@ try:
+ 
+     # ---- groups list gets totals ----
+     resp = A.get('/groups')
+-    check('groups page gets an unread map for my groups', (resp.status_code, f'{gid}:' in resp.content.decode()), [(200, True)])
++    check('groups page shows the unread badge', (resp.status_code, ' new</span>' in resp.content.decode()), [(200, True)])
++    check('no badge when nothing is unread', ' new</span>' in D.get('/groups').content.decode(), False)
+ 
+     # ---- public links ----
+     rb = Report.objects.create(owner=sb, title='ZZ X B report', chart_ids=[cb.id])
