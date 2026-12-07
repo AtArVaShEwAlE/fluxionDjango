@@ -49,6 +49,7 @@
             <span class="gr-group-meta">
                 <span class="gr-role gr-role-{{ m.role }}">{{ m.get_role_display }}</span>
                 <span class="gr-sub">{{ m.member_count }} member{{ m.member_count|pluralize }}</span>
+                {% if m.unread %}<span class="gr-badge" style="background:#1F9D6E;color:#fff;border-radius:999px;padding:0 .55rem;font-size:.75rem;font-weight:600;">{{ m.unread }} new</span>{% endif %}
             </span>
         </a>
         {% endfor %}

@@ -62,7 +62,7 @@
     </div>
 
     <div class="card gr-card" id="grActivity" data-group="{{ group.id }}">
-        <div class="card-header"><h3 class="card-title">Activity</h3></div>
+        <div class="card-header"><h3 class="card-title">Activity <span class="gr-sub" id="grActivityNew"></span></h3></div>
         <p class="gr-sub" id="grOnline"></p>
         <div id="grFeed"></div>
         <div class="gr-foot"><button type="button" class="btn btn-secondary btn-sm" id="grFeedMore" hidden>Show older</button></div>
@@ -80,6 +80,7 @@
             <div class="gr-row-acts">
                 <a href="{% if it.kind == 'report' %}{% url 'group_report' group.id it.id %}{% else %}{% url 'group_board' group.id it.id %}{% endif %}" class="btn btn-secondary btn-sm">Open</a>
                 {% if it.can_edit %}<a href="{% url 'group_build_edit' group.id it.kind it.id %}" class="btn btn-secondary btn-sm">Edit</a>{% endif %}
+                {% if it.can_public %}<button type="button" class="btn btn-secondary btn-sm" data-public-link="{{ it.kind }}" data-id="{{ it.id }}" data-on="{{ it.public|yesno:'1,0' }}">{% if it.public %}Public link: on{% else %}Public link{% endif %}</button>{% endif %}
                 {% if it.can_remove %}<button type="button" class="btn btn-danger btn-sm" data-act="remove-item">{% if it.source == 'shared' %}Remove{% else %}Delete{% endif %}</button>{% endif %}
             </div>
         </div>

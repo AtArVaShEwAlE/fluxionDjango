@@ -132,6 +132,7 @@ class GroupReport(models.Model):
                                related_name='group_shares')
     title = models.CharField(max_length=255, blank=True)
     chart_ids = models.JSONField(default=list)
+    public_token = models.CharField(max_length=64, null=True, blank=True, unique=True)   # 29F: anyone-with-link view
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -153,6 +154,7 @@ class GroupBoard(models.Model):
                               related_name='group_shares')
     title = models.CharField(max_length=255, blank=True)
     items = models.JSONField(default=list)          # [{chart_id, size}] for boards made in the group
+    public_token = models.CharField(max_length=64, null=True, blank=True, unique=True)   # 29F: anyone-with-link view
     refresh_seconds = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -232,3 +234,35 @@ class GroupPresence(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['group', 'user'], name='uniq_group_presence')]
+
+
+
+class GroupReadState(models.Model):
+    """How far a member has read the activity feed of a group (Phase 29F unread badges)."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='read_states')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='group_read_states')
+    activity_seen_id = models.BigIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'user'], name='uniq_group_read_state')]
+
+
+class ChartReadState(models.Model):
+    """How far a member has read the comments of one chart in one group."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='chart_read_states')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='chart_read_states')
+    chart = models.ForeignKey('charts.Chart', on_delete=models.CASCADE, related_name='+')
+    seen_comment_id = models.BigIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'user', 'chart'], name='uniq_chart_read_state')]
+
+
+class CommentMention(models.Model):
+    """@username in a comment. read=False shows an @ badge until that chart's thread is opened."""
+    comment = models.ForeignKey(ChartComment, on_delete=models.CASCADE, related_name='mentions')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='comment_mentions')
+    read = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['comment', 'user'], name='uniq_comment_mention')]

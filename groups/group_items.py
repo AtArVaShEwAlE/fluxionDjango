@@ -109,6 +109,8 @@ def group_list(group, kind, user, role):
             'count': len(resolve(it, kind)),
             'can_remove': can_manage(it, role, user),
             'can_edit': (not shared) and can_manage(it, role, user),
+            'public': bool(it.public_token),
+            'can_public': (it.created_by_id == user.id) if shared else role in BUILD_ROLES,
         })
     return out
 

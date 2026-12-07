@@ -5,6 +5,7 @@ Viewers read but do not post. Presence is a heartbeat table, not Channels: it wo
 of processes; polling every few seconds is cheap at group size.
 """
 import json
+import re
 from datetime import timedelta
 
 from django.contrib.auth.decorators import login_required
@@ -13,7 +14,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from . import activity, services
-from .models import ChartComment, ChartShare, GroupActivity, GroupPresence
+from .models import ChartComment, ChartShare, CommentMention, GroupActivity, GroupPresence, Membership
 
 MAX_COMMENT = 2000
 PAGE = 100
@@ -95,6 +96,11 @@ def comment_add(request, group_id, chart_id):
         return _err('Slow down a little. Try again in a minute.', 429)
     c = ChartComment.objects.create(chart=share.chart, group=mine.group, author=request.user, body=text)
     activity.log(mine.group, request.user, 'comment_added', share.chart.title)
+    names = {n.rstrip('.') for n in re.findall(r'(?<![\w@])@([\w.@+-]{1,150})', text)}
+    if names:   # @username of another member of this group = an unread mention for them
+        hit = (Membership.objects.filter(group=mine.group, user__username__in=list(names)[:10])
+               .exclude(user=request.user).values_list('user_id', flat=True))
+        CommentMention.objects.bulk_create([CommentMention(comment=c, user_id=u) for u in hit], ignore_conflicts=True)
     return JsonResponse({'success': True, 'comment': _comment_dict(c, mine)})
 
 

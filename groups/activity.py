@@ -25,6 +25,8 @@ VERBS = {
     'member_left': 'left the group',
     'member_removed': 'removed {label} from the group',
     'role_changed': 'made {label} {extra}',
+    'public_on': 'turned on a public link for {extra} “{label}”',
+    'public_off': 'turned off the public link for {extra} “{label}”',
 }
 
 

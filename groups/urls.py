@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import chart_edit, discuss, group_items, sharing, views
+from . import chart_edit, discuss, group_items, public_items, sharing, unread, views
 
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
@@ -53,4 +53,13 @@ urlpatterns = [
     path('group-comment-delete/<int:group_id>/<int:comment_id>', discuss.comment_delete, name='group_comment_delete'),
     path('group-activity/<int:group_id>', discuss.activity_list, name='group_activity'),
     path('group-presence/<int:group_id>', discuss.presence, name='group_presence'),
+    # 29F: unread badges, mentions, public links
+    path('group-unread/<int:group_id>', unread.group_unread, name='group_unread'),
+    path('group-activity-seen/<int:group_id>', unread.activity_seen, name='group_activity_seen'),
+    path('group-chart-seen/<int:group_id>/<int:chart_id>', unread.chart_seen, name='group_chart_seen'),
+    path('group-item-public/<int:group_id>/<str:kind>/<int:pk>', public_items.item_public, name='group_item_public'),
+    path('public-group/report/<str:token>', public_items.public_report, name='public_group_report'),
+    path('public-group/board/<str:token>', public_items.public_board, name='public_group_board'),
+    path('public-group-data/<str:kind>/<str:token>/<int:chart_id>', public_items.public_data, name='public_group_data'),
 ]
+

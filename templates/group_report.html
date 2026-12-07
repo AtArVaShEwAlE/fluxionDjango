@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ report.title }} - {{ group.name }} - Fluxion{% endblock %}
+{% block title %}{{ report.title }}{% if group %} - {{ group.name }}{% endif %} - Fluxion{% endblock %}
+
+{% block head_meta %}{% if public %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
 
 {% block body_class %}page-app page-group-item page-group-report{% endblock %}
 
@@ -9,15 +11,15 @@
 <div class="container">
     <div class="page-header">
         <h1>{{ report.title }}</h1>
-        <p>{{ report.chart_count }} chart{{ report.chart_count|pluralize }} &middot; {% if source == 'shared' %}shared{% else %}made{% endif %} by {{ by }} &middot; group {{ group.name }}</p>
+        <p>{{ report.chart_count }} chart{{ report.chart_count|pluralize }}{% if not public %} &middot; {% if source == 'shared' %}shared{% else %}made{% endif %} by {{ by }} &middot; group {{ group.name }}{% endif %}</p>
         <div class="gi-actions">
             <label class="gi-check"><input type="checkbox" id="exportWhiteBg" checked> White background</label>
             <button type="button" class="btn btn-primary" id="giPdfBtn">Download PDF</button>
-            <button type="button" class="btn btn-secondary" id="giLinkBtn" data-url="{{ request.build_absolute_uri }}">Copy group link</button>
+            {% if not public %}<button type="button" class="btn btn-secondary" id="giLinkBtn" data-url="{{ request.build_absolute_uri }}">Copy group link</button>{% endif %}
             {% if can_edit %}<a href="{% url 'group_build_edit' group.id 'report' item.id %}" class="btn btn-secondary">Edit</a>{% endif %}
-            <a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Back to group</a>
+            {% if not public %}<a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Back to group</a>{% endif %}
         </div>
-        <p class="gi-note">Only members of this group can open this page. The link does not work for anyone else.</p>
+        {% if not public %}<p class="gi-note">Only members of this group can open this page. The link does not work for anyone else.</p>{% endif %}
     </div>
 
     {% for chart in report.charts %}

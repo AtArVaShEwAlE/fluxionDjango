@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import activity, group_items, services
+from . import activity, group_items, services, unread
 from .models import (INVITE_ROLES, LINK_MAX_USES, MAX_DESC, MAX_NAME, MAX_OPEN_LINKS, MAX_OWNED,
                      RANK, ROLE_OWNER, ChartShare, Group, GroupInvite, Membership)
 
@@ -59,12 +59,16 @@ def groups_page(request):
                    .select_related('group')
                    .annotate(member_count=Count('group__memberships'))
                    .order_by('group__name'))
+    memberships = list(memberships)
+    counts = unread.totals(request.user, memberships)
+    for m in memberships:
+        m.unread = counts.get(m.group_id, 0)
     pending = [i for i in GroupInvite.objects
                .filter(invited_user=request.user, revoked=False, expires_at__gt=timezone.now())
                .select_related('group', 'created_by') if i.is_usable()]
     return render(request, 'groups.html', {'memberships': memberships, 'pending': pending,
                                            'owned_count': request.user.owned_groups.count(),
-                                           'max_owned': MAX_OWNED})
+                                           'max_owned': MAX_OWNED, 'unread': counts})
 
 
 @login_required

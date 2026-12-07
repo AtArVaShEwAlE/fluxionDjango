@@ -133,6 +133,7 @@
         const old = document.getElementById('gcOverlay');
         if (old) old.remove();
         clearInterval(timer);
+        send('/group-chart-seen/' + gid + '/' + chartId, 'POST', {}).then(loadUnread).catch(function () { /* badge only */ });
         openChart = chartId;
         beat();
         const overlay = el('div', 'gc-overlay');
@@ -188,6 +189,7 @@
                 const data = await send('/group-comments/' + gid + '/' + chartId + '?after=' + last, 'GET');
                 const stick = list.scrollTop + list.clientHeight >= list.scrollHeight - 40;
                 data.comments.forEach(draw);
+                if (!first && data.comments.length) send('/group-chart-seen/' + gid + '/' + chartId, 'POST', {}).catch(function () { /* badge only */ });
                 if (first && !data.comments.length) list.appendChild(el('p', 'gc-sub', 'No comments yet.'));
                 if (first && !data.can_post) { form.hidden = true; msg.textContent = 'Viewers can read but not comment.'; }
                 if (first || stick) list.scrollTop = list.scrollHeight;
@@ -222,11 +224,58 @@
         if (b) openDialog(b.getAttribute('data-discuss'), b.getAttribute('data-title'));
     });
 
+
+    // ---------- unread badges + mentions ----------
+    const newEl = document.getElementById('grActivityNew');
+    let seenTimer = null;
+
+    async function loadUnread() {
+        try {
+            const data = await send('/group-unread/' + gid, 'GET');
+            if (newEl) newEl.textContent = data.activity ? '· ' + data.activity + ' new' : '';
+            document.querySelectorAll('[data-discuss]').forEach(function (b) {
+                const c = data.charts[b.getAttribute('data-discuss')] || { comments: 0, mentions: 0 };
+                b.textContent = 'Discuss' + (c.comments ? ' (' + c.comments + ' new)' : '') + (c.mentions ? ' @' : '');
+            });
+            if (data.activity && !seenTimer) {   // badge stays visible a few seconds, then counts as read
+                seenTimer = setTimeout(async function () {
+                    seenTimer = null;
+                    if (document.hidden) return;
+                    try { await send('/group-activity-seen/' + gid, 'POST', {}); } catch (e) { /* try again later */ }
+                }, 6000);
+            }
+        } catch (e) { /* offline: keep old badges */ }
+    }
+
+    // ---------- public link of a report / board ----------
+    document.addEventListener('click', async function (e) {
+        const b = e.target.closest('[data-public-link]');
+        if (!b) return;
+        const url = '/group-item-public/' + gid + '/' + b.getAttribute('data-public-link') + '/' + b.getAttribute('data-id');
+        const on = b.getAttribute('data-on') === '1';
+        try {
+            if (!on) {
+                if (!confirm('Turn on a public link? ANYONE who has the link can see every chart in this item, without logging in. Charts shared by members are included. You can turn it off any time.')) return;
+                const data = await send(url, 'POST', { enable: true });
+                b.setAttribute('data-on', '1');
+                b.textContent = 'Public link: on';
+                prompt('Public link (copy it):', data.url);
+            } else if (confirm('The public link is ON. Turn it OFF now?\n\nOK = turn off. Cancel = show the link.')) {
+                await send(url, 'POST', { enable: false });
+                b.setAttribute('data-on', '0');
+                b.textContent = 'Public link';
+            } else {
+                const data = await send(url, 'POST', { enable: true });
+                prompt('Public link (copy it):', data.url);
+            }
+        } catch (error) { alert(error.message); }
+    });
+
     // ---------- start ----------
-    loadFeed(false);
+    loadFeed();
     beat();
     setInterval(beat, 20000);
-    setInterval(function () { if (!document.hidden && (!oldest || feed.children.length <= 30)) loadFeed(false); }, 30000);
+    setInterval(function () { if (!document.hidden && (!oldest || feed.children.length <= 30)) loadFeed(false); loadUnread(); }, 30000);
     window.addEventListener('pagehide', function () {
         try { send('/group-presence/' + gid, 'POST', { leave: true }); } catch (e) { /* page is closing */ }
     });
