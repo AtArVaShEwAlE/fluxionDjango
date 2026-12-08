@@ -161,6 +161,7 @@ def group_chart(request, group_id, chart_id):
     return render(request, 'group_chart.html', {
         'group': mine.group, 'chart': chart, 'share': share, 'payload': payload,
         'can_copy': share.permission == PERM_COPY and chart.owner_id != request.user.id and mine.role in COPY_ROLES,
+        'can_edit': share.permission == 'edit' and chart.owner_id != request.user.id and mine.role != 'viewer',
     })
 
 

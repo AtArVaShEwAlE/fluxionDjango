@@ -43,6 +43,7 @@ urlpatterns = [
     path('group-chart-edit-data/<int:group_id>/<int:chart_id>', chart_edit.group_chart_edit_data, name='group_chart_edit_data'),
     path('group-chart-query/<int:group_id>/<int:chart_id>', chart_edit.group_chart_query, name='group_chart_query'),
     path('group-chart-update/<int:group_id>/<int:chart_id>', chart_edit.group_chart_update, name='group_chart_update'),
+    path('group-chart-column-options/<int:group_id>/<int:chart_id>', chart_edit.group_chart_column_options, name='group_chart_column_options'),
     path('group-chart-revisions/<int:group_id>/<int:chart_id>', chart_edit.group_chart_revisions, name='group_chart_revisions'),
     path('group-chart-restore/<int:group_id>/<int:chart_id>/<int:rev_id>', chart_edit.group_chart_restore, name='group_chart_restore'),
     path('chart-revisions/<int:chart_id>', chart_edit.chart_revisions, name='chart_revisions'),

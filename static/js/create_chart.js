@@ -8,7 +8,7 @@ let lastRowKey = '';     // row range of that result: a new range needs a new fe
 
 function rowKey() {
     const o = (window.FluxionOptionsPanel && FluxionOptionsPanel.get()) || {};
-    return (o.row_from || '') + '-' + (o.row_to || '');
+    return (o.row_from || '') + '-' + (o.row_to || '') + '|' + JSON.stringify(window.FluxionFilters ? FluxionFilters.get() : []);
 }
 let editingChartId = null; // set when we're editing an existing chart instead of creating a new one
 let editGroupId = null;    // set when a group member edits a chart shared with edit rights
@@ -183,6 +183,7 @@ async function loadChartForEditing(chartId) {
         colorScheme.value = config.color_scheme || 'default';
         loadWidgetConfig(config);
                 FluxionOptionsPanel.load(config.chart_options || {});
+        FluxionFilters.load(config.filters || []);
 
         // Show the edit banner
         if (editBanner && editBannerTitle) {
@@ -311,6 +312,9 @@ async function uploadDataset(fileInput) {
 
 function initializeChartBuilder() {
     populateColumnSelects();
+    FluxionFilters.init(currentDataset.column_names, function (col) {
+        return (editGroupId ? `/group-chart-column-options/${editGroupId}/${editingChartId}` : `/dataset-column-options/${currentDataset.id}`) + '?column=' + encodeURIComponent(col);
+    }, function () { validateSelections(); });
     if (builderReady) return;   // listeners already attached (failed edit load), do not double them
     builderReady = true;
     initializeChartTypes();
@@ -680,9 +684,12 @@ function buildQuerySpec() {
     const o = (window.FluxionOptionsPanel && FluxionOptionsPanel.get()) || {};
     if (spec.chart_type) {   // the server builds the query: send the Customise options too (row range)
         spec.config.chart_options = o;
+        spec.config.filters = FluxionFilters.get();
     } else {
         if (o.row_from) spec.row_from = o.row_from;
         if (o.row_to) spec.row_to = o.row_to;
+        const filters = FluxionFilters.get();
+        if (filters.length) spec.filters = filters;
     }
     return spec;
 }
@@ -843,7 +850,8 @@ function buildChartConfigPayload() {
         chart_type: selectedChartType,
         dataset_id: currentDataset.id,
         color_scheme: colorScheme.value,
-        chart_options: FluxionOptionsPanel.get()
+        chart_options: FluxionOptionsPanel.get(),
+        filters: FluxionFilters.get(),
     };
 
     if (usesLabelValue(selectedChartType)) {

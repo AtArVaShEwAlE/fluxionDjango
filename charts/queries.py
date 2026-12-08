@@ -1,3 +1,15 @@
+from datasets.filters import clean_filters
+
+def compact_filters(raw):
+    """Filters from the builder ([{'c','v'}|{'c','min','max'}]) -> cleaned, saved the same compact way."""
+    out = []
+    for f in clean_filters(raw):
+        if 'values' in f:
+            out.append({'c': f['column'], 'v': f['values']})
+        else:
+            out.append({'c': f['column'], 'min': f['min'], 'max': f['max']})
+    return out
+
 def clean_y_axes(value):
     """List of unique, non-empty column names (order kept). Anything else -> []."""
     if not isinstance(value, list):
@@ -11,6 +23,9 @@ def clean_y_axes(value):
 def spec_from_chart(chart_type, config):
     """Saved chart -> query spec. Adds the Customise row range (Rows from / to) to every chart."""
     spec = _spec_core(chart_type, config)
+    flt = clean_filters(config.get('filters')) if isinstance(config, dict) else []
+    if flt:   # chart-level filters (Phase 29G); board slicers are added on top in charts/views.py
+        spec['filters'] = flt
     options = config.get('chart_options') if isinstance(config, dict) else None
     if isinstance(options, dict):
         for key in ('row_from', 'row_to'):

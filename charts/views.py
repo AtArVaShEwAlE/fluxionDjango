@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.views.decorators.clickjacking import xframe_options_exempt
 from datasets.models import Dataset
 from datasets.services import load_dataframe, run_query
-from .queries import spec_from_chart, clean_y_axes, widget_config
+from .queries import compact_filters, spec_from_chart, clean_y_axes, widget_config
 from .options import clean_options
 from datasets.filters import clean_filters
 from .registry import ENABLED
@@ -35,7 +35,7 @@ def _owned_chart(request, chart_id):
     return chart, None
 
 
-def _build_config(data, keep_options=None):
+def _build_config(data, keep_options=None, keep_filters=None):
     y_axes = clean_y_axes(data.get('y_axes'))
     return {
         **widget_config(data),
@@ -47,6 +47,7 @@ def _build_config(data, keep_options=None):
         'color_scheme': data.get('color_scheme', 'default'),
         'chart_options': (clean_options(data['chart_options']) if 'chart_options' in data
                           else (keep_options or {})),
+        'filters': compact_filters(data['filters']) if 'filters' in data else list(keep_filters or []),
     }
 
 def _public_chart(chart):
@@ -133,7 +134,7 @@ def update_chart(request, chart_id):
         before = chart_edit.snapshot(chart)
         chart.title = data.get('title', chart.title)
         chart.chart_type = chart_type
-        chart.config = _build_config(data, (chart.config or {}).get('chart_options'))
+        chart.config = _build_config(data, (chart.config or {}).get('chart_options'), (chart.config or {}).get('filters'))
         chart.save()
         chart_edit.record(chart, request.user, before)
         return JsonResponse({'success': True, 'chart_id': chart.id,
@@ -353,8 +354,8 @@ def _filters_from_request(request, allowed=None):
 def _run_chart(chart, filters=None):
     try:
         spec = spec_from_chart(chart.chart_type, chart.config)
-        if filters:
-            spec['filters'] = filters
+        if filters:   # board slicers narrow further, on top of the chart's own filters
+            spec['filters'] = list(spec.get('filters') or []) + list(filters)
         result = run_query(load_dataframe(chart.dataset), spec)
     except ValueError as e:
         return JsonResponse({'success': False, 'error': str(e)}, status=400)

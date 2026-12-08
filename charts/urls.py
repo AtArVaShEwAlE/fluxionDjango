@@ -1,5 +1,5 @@
 from django.urls import path
-from . import board_sharing, dashboards, views
+from . import board_sharing, column_options, dashboards, views
 urlpatterns = [
     path('create-chart', views.create_chart, name='create_chart'),
     path('charts', views.charts, name='charts'),
@@ -35,6 +35,7 @@ urlpatterns = [
     path('unshare-report/<int:report_id>', views.unshare_report, name='unshare_report'),
     path('shared-report/<str:share_token>', views.view_shared_report, name='shared_report'),
     path('chart-data/<int:chart_id>', views.chart_data, name='chart_data'),
+    path('dataset-column-options/<int:dataset_id>', column_options.dataset_column_options, name='dataset_column_options'),
     path('shared-data/<str:share_token>', views.shared_chart_data, name='shared_chart_data'),
     path('shared-report-data/<str:share_token>/<int:chart_id>',
          views.shared_report_chart_data, name='shared_report_chart_data'),

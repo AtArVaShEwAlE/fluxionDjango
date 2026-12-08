@@ -15,6 +15,7 @@ from charts.dashboards import clean_title
 from charts.models import Chart
 from charts.queries import spec_from_chart
 from charts.views import _build_config
+from datasets.filters import clean_filters, column_options
 from datasets.services import load_dataframe, run_query
 
 from . import activity, services
@@ -76,7 +77,7 @@ def _changes(before, after):
         if key == 'chart_options':
             bo, ao = b.get(key) or {}, a.get(key) or {}
             names += [f'option {k}' for k in sorted(set(bo) | set(ao)) if bo.get(k) != ao.get(k)]
-        elif b.get(key) != a.get(key):
+        elif (b.get(key) or None) != (a.get(key) or None):   # missing and empty count as the same
             names.append(key)
     if not names:
         return 'No visible change'
@@ -161,6 +162,9 @@ def _clean_raw_spec(chart, body):
                 item['agg'] = s['agg']
             series.append(item)
     spec['series'] = series
+    flt = clean_filters(body.get('filters'))
+    if flt:
+        spec['filters'] = flt
     if body.get('raw') is True and chart.chart_type == 'scatter':
         spec['raw'] = True
     return spec
@@ -207,10 +211,10 @@ def group_chart_update(request, group_id, chart_id):
     stale = conflict(chart, data)
     if stale:
         return stale
-    config = _build_config(data, (chart.config or {}).get('chart_options'))
+    config = _build_config(data, (chart.config or {}).get('chart_options'), (chart.config or {}).get('filters'))
     cols = set(chart.dataset.column_names or [])
     used = [config.get('x_axis'), config.get('y_axis'), config.get('value_column'), config.get('label_column'),
-            *(config.get('y_axes') or [])]
+            *(config.get('y_axes') or []), *(f.get('c') for f in config.get('filters') or [])]
     bad = sorted({c for c in used if c and c not in cols})
     if bad:
         return _err('Unknown column: ' + ', '.join(str(b) for b in bad))
@@ -280,3 +284,20 @@ def chart_restore(request, chart_id, rev_id):
 @require_POST
 def group_chart_restore(request, group_id, chart_id, rev_id):
     return _restore(request, chart_id, rev_id, group_id)
+
+
+
+@login_required
+@require_GET
+def group_chart_column_options(request, group_id, chart_id):
+    """Values to pick from for a filter: text -> distinct values, number -> min and max. Editors only."""
+    share, error = _editor(request, group_id, chart_id)
+    if error:
+        return error
+    col = request.GET.get('column', '')
+    if col not in set(share.chart.dataset.column_names or []):
+        return _err('Unknown column')
+    try:
+        return JsonResponse({'success': True, **column_options(load_dataframe(share.chart.dataset), col)})
+    except FileNotFoundError:
+        return _err('Dataset file is missing', 404)

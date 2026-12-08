@@ -20,8 +20,20 @@
     <div class="gr-chart-actions">
         <a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Back to group</a>
         {% if can_copy %}<button type="button" class="btn btn-primary" id="grCopyBtn">Make my copy</button>{% endif %}
+        {% if can_edit %}<a href="{% url 'create_chart' %}?edit={{ chart.id }}&amp;group={{ group.id }}" class="btn btn-primary">Edit chart</a>{% endif %}
     </div>
     {% if can_copy %}<p class="gr-sub gr-center">A copy gives you your own chart and your own copy of the data file. It does not change the original.</p>{% endif %}
+
+    <div class="card gr-card" id="grComments" data-group="{{ group.id }}" data-chart="{{ chart.id }}">
+        <div class="card-header"><h3 class="card-title">Comments</h3></div>
+        <p class="gr-sub" id="grcViewing"></p>
+        <div id="grcList"></div>
+        <div class="gr-form" id="grcForm">
+            <textarea id="grcInput" class="gr-input" maxlength="2000" rows="2" placeholder="Write a comment. Use @username to mention a member."></textarea>
+            <button type="button" class="btn btn-primary" id="grcPost">Post</button>
+        </div>
+        <p class="gr-sub" id="grcMsg" role="status"></p>
+    </div>
 </div>
 {{ payload|json_script:"grChartData" }}
 {% endblock %}
@@ -36,4 +48,5 @@
 {% block extra_js %}
 {% include 'partials/chart_scripts.html' %}
 <script src="{% static 'js/group_chart.js' %}"></script>
+<script src="{% static 'js/group_chart_comments.js' %}"></script>
 {% endblock %}

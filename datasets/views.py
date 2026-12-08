@@ -13,6 +13,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from django.utils import timezone
 from .models import Dataset
 from charts.queries import SHAPE_TYPES, spec_from_chart
+from .filters import clean_filters
 from .services import _py
 import pandas as pd
 from .services import (allowed_file, analyze_dataframe, clean_dataframe, delete_cache,
@@ -199,6 +200,8 @@ def dataset_data(request, dataset_id):
         if isinstance(spec, dict) and isinstance(spec.get('chart_type'), str) and spec['chart_type'] in SHAPE_TYPES:
             cfg = spec.get('config')   # new chart types: the server builds the query from type + columns
             spec = spec_from_chart(spec['chart_type'], cfg if isinstance(cfg, dict) else {})
+        if isinstance(spec, dict) and 'filters' in spec:   # builder filters: never trust the raw list
+            spec['filters'] = clean_filters(spec['filters'])
         result = run_query(load_dataframe(dataset), spec)
     except ValueError as e:
         return JsonResponse({'success': False, 'error': str(e)}, status=400)

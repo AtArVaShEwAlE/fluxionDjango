@@ -379,6 +379,13 @@
                     </div>
                 </details>
 
+                <!-- Filters -->
+                <div class="field-group" id="filterGroup">
+                    <label>Filters (optional)</label>
+                    <div id="filterList"></div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="filterAddBtn">Add filter</button>
+                </div>
+
                 <!-- Action Buttons -->
                 <div class="chart-actions">
                     <button class="btn btn-primary btn-block" id="updateChartBtn">
@@ -436,6 +443,7 @@
 <script src="{% static 'js/chart_options.js' %}"></script>
 <script src="{% static 'js/chart_guide.js' %}"></script>
 <script src="{% static 'js/file_viewer.js' %}"></script>
+<script src="{% static 'js/chart_filters.js' %}"></script>
 <script src="{% static 'js/create_chart.js' %}"></script>
 <script src="{% static 'js/chart_history.js' %}"></script>
 {% endblock %}
