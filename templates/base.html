@@ -50,7 +50,7 @@
                 <li><a href="{% url 'charts' %}" class="{% if request.resolver_match.url_name == 'charts' %}active{% endif %}">My Charts</a></li>
                 <li><a href="{% url 'reports' %}" class="{% if request.resolver_match.url_name == 'reports' %}active{% endif %}">Reports</a></li>
                 <li><a href="{% url 'boards' %}" class="{% if request.resolver_match.url_name == 'boards' %}active{% endif %}">Boards</a></li>
-                <li><a href="{% url 'groups' %}" class="{% if request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'group_detail' %}active{% endif %}">Groups</a></li>
+                <li><a href="{% url 'groups' %}" class="{% if request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'group_detail' %}active{% endif %}">Groups<span data-nav-badge="groups" style="display:none;margin-left:.35rem;background:#1F9D6E;color:#fff;border-radius:999px;padding:0 .45rem;font-size:.7rem;font-weight:600;line-height:1.5;"></span></a></li>
                 <li><a href="{% url 'live_data' %}" class="{% if request.resolver_match.url_name == 'live_data' %}active{% endif %}">Live Charts</a></li>
             </ul>
             {% endif %}
@@ -114,6 +114,7 @@
     <script src="{% static 'js/base.js' %}?v=2"></script>
     <script src="{% static 'js/navbar.js' %}"></script>
     <script src="{% static 'js/mobile-nav.js' %}"></script>
+    {% if user.is_authenticated %}<script src="{% static 'js/nav_badge.js' %}"></script>{% endif %}
     {% block extra_js %}{% endblock %}
 </body>
 </html> 

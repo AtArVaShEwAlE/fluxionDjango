@@ -58,6 +58,7 @@ urlpatterns = [
     path('group-unread/<int:group_id>', unread.group_unread, name='group_unread'),
     path('group-activity-seen/<int:group_id>', unread.activity_seen, name='group_activity_seen'),
     path('group-chart-seen/<int:group_id>/<int:chart_id>', unread.chart_seen, name='group_chart_seen'),
+    path('groups-unread-total', unread.groups_unread_total, name='groups_unread_total'),
     path('group-item-public/<int:group_id>/<str:kind>/<int:pk>', public_items.item_public, name='group_item_public'),
     path('public-group/report/<str:token>', public_items.public_report, name='public_group_report'),
     path('public-group/board/<str:token>', public_items.public_board, name='public_group_board'),

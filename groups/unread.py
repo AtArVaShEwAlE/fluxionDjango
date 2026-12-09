@@ -5,8 +5,8 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 
 from . import services
-from .models import (ChartComment, ChartReadState, ChartShare, CommentMention, GroupActivity, GroupReadState)
-
+from .models import (ChartComment, ChartReadState, ChartShare, CommentMention, GroupActivity, GroupReadState,
+                     Membership)
 
 def _err(message, status=400):
     return JsonResponse({'success': False, 'error': message}, status=status)
@@ -78,3 +78,10 @@ def chart_seen(request, group_id, chart_id):
                                             defaults={'seen_comment_id': latest})
     CommentMention.objects.filter(user=request.user, comment__group_id=group_id, comment__chart_id=chart_id).update(read=True)
     return JsonResponse({'success': True})
+
+@login_required
+@require_GET
+def groups_unread_total(request):
+    """Unread count over all my groups, for the navbar badge."""
+    memberships = list(Membership.objects.filter(user=request.user).select_related('group'))
+    return JsonResponse({'success': True, 'total': sum(totals(request.user, memberships).values())})

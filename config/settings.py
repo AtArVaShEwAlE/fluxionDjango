@@ -89,6 +89,11 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        'OPTIONS': {
+            'timeout': 20,   # wait up to 20 s for a lock instead of failing at once
+            'init_command': 'PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;',   # readers and one writer no longer block each other
+            'transaction_mode': 'IMMEDIATE',   # take the write lock at the start of a write, so no mid-transaction "database is locked"
+        },
     }
 }
 
