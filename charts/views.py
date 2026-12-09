@@ -71,7 +71,7 @@ def create_chart(request):
 
 @login_required
 def charts(request):
-    user_charts = request.user.charts.all()   # Meta ordering = newest first
+    user_charts = request.user.charts.select_related('dataset')   # Meta ordering = newest first
     return render(request, 'charts.html', {'charts': user_charts})
 
 
