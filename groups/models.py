@@ -242,6 +242,7 @@ class GroupReadState(models.Model):
     group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='read_states')
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='group_read_states')
     activity_seen_id = models.BigIntegerField(default=0)
+    chat_seen_id = models.BigIntegerField(default=0)
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['group', 'user'], name='uniq_group_read_state')]
@@ -266,3 +267,18 @@ class CommentMention(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['comment', 'user'], name='uniq_comment_mention')]
+
+class GroupMessage(models.Model):
+    """One chat message in a group (Phase 30). Group-wide chat, polled like presence."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='chat_messages')
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                               on_delete=models.SET_NULL, related_name='group_messages')
+    body = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+ 
+    class Meta:
+        ordering = ['id']
+        indexes = [models.Index(fields=['group', 'id'])]
+ 
+    def __str__(self):
+        return f'message {self.pk} in group {self.group_id}'

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import chart_edit, discuss, group_items, public_items, sharing, unread, views
+from . import chart_edit, chat, discuss, group_items, public_items, sharing, unread, views
 
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
@@ -59,6 +59,11 @@ urlpatterns = [
     path('group-activity-seen/<int:group_id>', unread.activity_seen, name='group_activity_seen'),
     path('group-chart-seen/<int:group_id>/<int:chart_id>', unread.chart_seen, name='group_chart_seen'),
     path('groups-unread-total', unread.groups_unread_total, name='groups_unread_total'),
+    # Phase 30: group chat
+    path('group-messages/<int:group_id>', chat.messages_list, name='group_messages'),
+    path('group-message-send/<int:group_id>', chat.message_send, name='group_message_send'),
+    path('group-chat-delete/<int:group_id>/<int:message_id>', chat.message_delete, name='group_chat_delete'),
+    path('group-chat-seen/<int:group_id>', chat.chat_seen, name='group_chat_seen'),
     path('group-item-public/<int:group_id>/<str:kind>/<int:pk>', public_items.item_public, name='group_item_public'),
     path('public-group/report/<str:token>', public_items.public_report, name='public_group_report'),
     path('public-group/board/<str:token>', public_items.public_board, name='public_group_board'),
