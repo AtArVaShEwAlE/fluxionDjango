@@ -1,0 +1,61 @@
+/* Phase 30: group item pages (group chart, report, board, build). Prefix beats older page rules. */
+html body.page-gpage.page-app .container { max-width: 1320px; padding: 0 2rem; }
+
+/* ---- shared top bar ---- */
+html body.page-gpage.page-app .gi-top { text-align: left; padding: 1.5rem 0 1rem; margin: 0; }
+html body.page-gpage.page-app .gi-back { display: inline-flex; align-items: center; gap: .35rem; margin-bottom: .6rem; font-size: .85rem; font-weight: 600; color: var(--pa-ink-soft); text-decoration: none; }
+html body.page-gpage.page-app .gi-back:hover { color: var(--pa-accent-dark); }
+html body.page-gpage.page-app .gi-titlebar { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem; }
+html body.page-gpage.page-app .gi-titles { min-width: 0; }
+html body.page-gpage.page-app .gi-titles h1 { margin: 0 0 .25rem; font-size: 1.7rem; line-height: 1.2; text-align: left; letter-spacing: -.01em; }
+html body.page-gpage.page-app .gi-titles p { margin: 0; font-size: .95rem; }
+html body.page-gpage.page-app .gi-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; margin: 0; }
+html body.page-gpage.page-app .gi-actions .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 1rem; font-size: .88rem; text-decoration: none; white-space: nowrap; }
+html body.page-gpage.page-app .gi-check { padding: 0 .35rem; white-space: nowrap; }
+html body.page-gpage.page-app .gi-note,
+html body.page-gpage.page-app .gi-hint { margin: .75rem 0 0; text-align: left; font-size: .82rem; opacity: 1; color: var(--pa-ink-faint); }
+
+/* ---- group chart: big chart left, discussion right ---- */
+html body.page-gpage.page-app .gc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.25rem; align-items: start; margin-bottom: 2rem; }
+html body.page-gpage.page-app .gc-main, html body.page-gpage.page-app .gc-side { min-width: 0; }
+html body.page-gpage.page-app .gc-chart { padding: 1.25rem; margin: 0; }
+html body.page-gpage.page-app .gc-chart .gr-chart-box { height: calc(100vh - 270px); min-height: 440px; }
+html body.page-gpage.page-app .gc-side { position: sticky; top: 84px; }
+html body.page-gpage.page-app #grComments { display: flex; flex-direction: column; height: calc(100vh - 110px); min-height: 440px; margin: 0; padding: 1.1rem 1.25rem; }
+html body.page-gpage.page-app #grComments .card-header { margin-bottom: .75rem; padding-bottom: .6rem; }
+html body.page-gpage.page-app #grcViewing:empty { display: none; }
+html body.page-gpage.page-app #grcList { flex: 1; min-height: 0; overflow-y: auto; padding-right: .25rem; font-size: .9rem; line-height: 1.45; }
+html body.page-gpage.page-app #grcList > * { padding: .65rem .75rem; margin-bottom: .5rem; background: var(--pa-bg-soft); border: 1px solid var(--pa-border); border-radius: 12px; }
+html body.page-gpage.page-app #grcList strong, html body.page-gpage.page-app #grcList b { color: var(--pa-ink); }
+html body.page-gpage.page-app #grcForm { flex: 0 0 auto; flex-wrap: nowrap; align-items: flex-end; margin: .75rem 0 .25rem; padding-top: .75rem; border-top: 1px solid var(--pa-border); }
+html body.page-gpage.page-app #grcInput { height: auto; min-height: 44px; max-height: 120px; padding: .6rem .8rem; resize: vertical; font: inherit; font-size: .9rem; }
+html body.page-gpage.page-app #grcForm .btn { height: 44px; padding: 0 1.1rem; }
+
+/* ---- group report ---- */
+html body.page-gpage.page-app .gi-panel { max-width: none; margin: 0 0 1.25rem; padding: 1.5rem; border-radius: 14px; border: 1px solid var(--pa-border); box-shadow: 0 1px 2px rgba(16,32,26,.04); }
+html body.page-gpage.page-app .gi-panel-head h2 { font-size: 1.1rem; }
+html body.page-gpage.page-app .gi-chart { height: 440px; }
+
+/* ---- group build ---- */
+html body.page-gpage.page-app .gb-wrap { max-width: none; margin: 0 0 2rem; }
+html body.page-gpage.page-app .gb-title { height: 48px; padding: 0 1rem; margin-bottom: 1rem; font-size: 1.05rem; font-weight: 600; border: 1px solid var(--pa-border); border-radius: 12px; background: #fff; }
+html body.page-gpage.page-app .gb-title:focus { outline: none; border-color: var(--pa-accent); box-shadow: 0 0 0 3px var(--pa-accent-soft); }
+html body.page-gpage.page-app .gb-cols { gap: 1.25rem; }
+html body.page-gpage.page-app .gb-col { min-height: 420px; padding: 1.25rem; border: 1px solid var(--pa-border); border-radius: 14px; background: #fff; }
+html body.page-gpage.page-app .gb-col h3 { margin: 0 0 .75rem; padding-bottom: .6rem; border-bottom: 1px solid var(--pa-border); font-size: 1rem; }
+html body.page-gpage.page-app .gb-row { padding: .65rem 0; }
+html body.page-gpage.page-app .gb-foot { position: sticky; bottom: 0; margin: 1.25rem 0 0; padding: .9rem 0; background: linear-gradient(to top, #fff 70%, rgba(255,255,255,0)); }
+html body.page-gpage.page-app .gb-foot .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 1.25rem; text-decoration: none; }
+
+@media (max-width: 1100px) {
+    html body.page-gpage.page-app .gc-layout { grid-template-columns: minmax(0, 1fr); }
+    html body.page-gpage.page-app .gc-side { position: static; }
+    html body.page-gpage.page-app #grComments { height: auto; max-height: 520px; }
+    html body.page-gpage.page-app .gc-chart .gr-chart-box { height: 56vh; min-height: 320px; }
+}
+@media (max-width: 700px) {
+    html body.page-gpage.page-app .container { padding: 0 1rem; }
+    html body.page-gpage.page-app .gi-titles h1 { font-size: 1.4rem; }
+    html body.page-gpage.page-app .gi-actions { justify-content: flex-start; }
+    html body.page-gpage.page-app .gi-chart { height: 300px; }
+}

@@ -3,36 +3,44 @@
 
 {% block title %}{{ chart.title }} - {{ group.name }} - Fluxion{% endblock %}
 
-{% block body_class %}page-app page-groups{% endblock %}
+{% block body_class %}page-app page-groups page-gpage{% endblock %}
 
 {% block content %}
 <div class="container">
-    <div class="page-header">
-        <h1>{{ chart.title }}</h1>
-        <p class="gr-sub">Shared in <a href="{% url 'group_detail' group.id %}">{{ group.name }}</a> by {{ share.shared_by.username }}
-            &middot; <span class="gr-perm gr-perm-{{ share.permission }}">{{ share.get_permission_display }}</span></p>
-    </div>
-
-    <div class="card gr-card">
-        <div class="gr-chart-box"><canvas id="grChart"></canvas></div>
-    </div>
-
-    <div class="gr-chart-actions">
-        <a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Back to group</a>
-        {% if can_copy %}<button type="button" class="btn btn-primary" id="grCopyBtn">Make my copy</button>{% endif %}
-        {% if can_edit %}<a href="{% url 'create_chart' %}?edit={{ chart.id }}&amp;group={{ group.id }}" class="btn btn-primary">Edit chart</a>{% endif %}
-    </div>
-    {% if can_copy %}<p class="gr-sub gr-center">A copy gives you your own chart and your own copy of the data file. It does not change the original.</p>{% endif %}
-
-    <div class="card gr-card" id="grComments" data-group="{{ group.id }}" data-chart="{{ chart.id }}">
-        <div class="card-header"><h3 class="card-title">Comments</h3></div>
-        <p class="gr-sub" id="grcViewing"></p>
-        <div id="grcList"></div>
-        <div class="gr-form" id="grcForm">
-            <textarea id="grcInput" class="gr-input" maxlength="2000" rows="2" placeholder="Write a comment. Use @username to mention a member."></textarea>
-            <button type="button" class="btn btn-primary" id="grcPost">Post</button>
+    <div class="page-header gi-top">
+        <a href="{% url 'group_detail' group.id %}" class="gi-back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> {{ group.name }}</a>
+        <div class="gi-titlebar">
+            <div class="gi-titles">
+                <h1>{{ chart.title }}</h1>
+                <p class="gr-sub">Shared by {{ share.shared_by.username }} &middot; <span class="gr-perm gr-perm-{{ share.permission }}">{{ share.get_permission_display }}</span></p>
+            </div>
+            <div class="gi-actions">
+                {% if can_copy %}<button type="button" class="btn btn-primary" id="grCopyBtn">Make my copy</button>{% endif %}
+                {% if can_edit %}<a href="{% url 'create_chart' %}?edit={{ chart.id }}&amp;group={{ group.id }}" class="btn btn-primary">Edit chart</a>{% endif %}
+            </div>
         </div>
-        <p class="gr-sub" id="grcMsg" role="status"></p>
+        {% if can_copy %}<p class="gr-sub gi-hint">A copy gives you your own chart and your own copy of the data file. It does not change the original.</p>{% endif %}
+    </div>
+
+    <div class="gc-layout">
+        <div class="gc-main">
+            <div class="card gr-card gc-chart">
+                <div class="gr-chart-box"><canvas id="grChart"></canvas></div>
+            </div>
+        </div>
+
+        <aside class="gc-side">
+            <div class="card gr-card" id="grComments" data-group="{{ group.id }}" data-chart="{{ chart.id }}">
+                <div class="card-header"><h3 class="card-title">Discussion</h3></div>
+                <p class="gr-sub" id="grcViewing"></p>
+                <div id="grcList"></div>
+                <div class="gr-form" id="grcForm">
+                    <textarea id="grcInput" class="gr-input" maxlength="2000" rows="2" placeholder="Write a comment. Use @username to mention a member."></textarea>
+                    <button type="button" class="btn btn-primary" id="grcPost">Post</button>
+                </div>
+                <p class="gr-sub" id="grcMsg" role="status"></p>
+            </div>
+        </aside>
     </div>
 </div>
 {{ payload|json_script:"grChartData" }}
@@ -43,6 +51,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_pages.css' %}">
 {% endblock %}
 
 {% block extra_js %}

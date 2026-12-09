@@ -915,3 +915,36 @@ body.page-app.page-create-chart .customise-body .opt-look-row .btn { width: auto
 
 .preview-actions .anim-btn { display: none; }
 .preview-actions:has(#downloadBtn[style*="block"]) .anim-btn { display: inline-flex; }
+
+/* ---------- Phase 30: preview header buttons (GIF / Video / Download) same size, centred ---------- */
+body.page-app .chart-preview-card .preview-actions {
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+body.page-app .chart-preview-card .preview-actions .btn {
+    height: 36px;
+    padding: 0 0.95rem;
+    line-height: 34px;          /* centres text even when JS sets display:block on Download */
+    font-size: 0.88rem;
+    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+body.page-app .chart-preview-card .preview-actions .btn .icon {
+    width: 16px;
+    height: 16px;
+    margin: -2px 0.4rem 0 0;
+    vertical-align: middle;
+}
+
+body.page-app .chart-preview-card .preview-actions label { white-space: nowrap; }
+
+@media (max-width: 600px) {
+    body.page-app .chart-preview-card .card-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    body.page-app .chart-preview-card .preview-actions { justify-content: flex-start; }
+}

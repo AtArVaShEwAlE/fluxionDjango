@@ -5,19 +5,23 @@
 
 {% block head_meta %}{% if public %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
 
-{% block body_class %}page-app page-group-item page-group-report{% endblock %}
+{% block body_class %}page-app page-group-item page-group-report page-gpage{% endblock %}
 
 {% block content %}
 <div class="container">
-    <div class="page-header">
-        <h1>{{ report.title }}</h1>
-        <p>{{ report.chart_count }} chart{{ report.chart_count|pluralize }}{% if not public %} &middot; {% if source == 'shared' %}shared{% else %}made{% endif %} by {{ by }} &middot; group {{ group.name }}{% endif %}</p>
-        <div class="gi-actions">
-            <label class="gi-check"><input type="checkbox" id="exportWhiteBg" checked> White background</label>
-            <button type="button" class="btn btn-primary" id="giPdfBtn">Download PDF</button>
-            {% if not public %}<button type="button" class="btn btn-secondary" id="giLinkBtn" data-url="{{ request.build_absolute_uri }}">Copy group link</button>{% endif %}
-            {% if can_edit %}<a href="{% url 'group_build_edit' group.id 'report' item.id %}" class="btn btn-secondary">Edit</a>{% endif %}
-            {% if not public %}<a href="{% url 'group_detail' group.id %}" class="btn btn-secondary">Back to group</a>{% endif %}
+    <div class="page-header gi-top">
+        {% if not public %}<a href="{% url 'group_detail' group.id %}" class="gi-back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> {{ group.name }}</a>{% endif %}
+        <div class="gi-titlebar">
+            <div class="gi-titles">
+                <h1>{{ report.title }}</h1>
+                <p>{{ report.chart_count }} chart{{ report.chart_count|pluralize }}{% if not public %} &middot; {% if source == 'shared' %}shared{% else %}made{% endif %} by {{ by }}{% endif %}</p>
+            </div>
+            <div class="gi-actions">
+                <label class="gi-check"><input type="checkbox" id="exportWhiteBg" checked> White background</label>
+                {% if not public %}<button type="button" class="btn btn-secondary" id="giLinkBtn" data-url="{{ request.build_absolute_uri }}">Copy group link</button>{% endif %}
+                {% if can_edit %}<a href="{% url 'group_build_edit' group.id 'report' item.id %}" class="btn btn-secondary">Edit</a>{% endif %}
+                <button type="button" class="btn btn-primary" id="giPdfBtn">Download PDF</button>
+            </div>
         </div>
         {% if not public %}<p class="gi-note">Only members of this group can open this page. The link does not work for anyone else.</p>{% endif %}
     </div>
@@ -43,6 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/group_items.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_pages.css' %}">
 {% endblock %}
 
 {% block extra_js %}

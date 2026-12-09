@@ -3,13 +3,18 @@
 
 {% block title %}{% if build_json.start.id %}Edit{% else %}Make{% endif %} {{ kind }} - {{ group.name }} - Fluxion{% endblock %}
 
-{% block body_class %}page-app page-group-build{% endblock %}
+{% block body_class %}page-app page-group-build page-gpage{% endblock %}
 
 {% block content %}
 <div class="container">
-    <div class="page-header">
-        <h1>{% if build_json.start.id %}Edit{% else %}Make{% endif %} a {{ kind }}</h1>
-        <p>Group {{ group.name }}. You can only use charts that members shared to this group. Everyone in the group can open it.</p>
+    <div class="page-header gi-top">
+        <a href="{% url 'group_detail' group.id %}" class="gi-back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> {{ group.name }}</a>
+        <div class="gi-titlebar">
+            <div class="gi-titles">
+                <h1>{% if build_json.start.id %}Edit{% else %}Make{% endif %} a {{ kind }}</h1>
+                <p>Pick from charts members shared to this group. Everyone in the group can open it.</p>
+            </div>
+        </div>
     </div>
     <div class="gb-wrap">
         <input type="text" id="gbTitle" class="gb-title" maxlength="255" placeholder="Title" aria-label="Title">
@@ -40,6 +45,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/group_items.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_pages.css' %}">
 {% endblock %}
 
 {% block extra_js %}
