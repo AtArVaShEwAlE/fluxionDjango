@@ -3,18 +3,18 @@
 
 {% block title %}Groups - Fluxion{% endblock %}
 
-{% block body_class %}page-app page-groups{% endblock %}
+{% block body_class %}page-app page-groups page-groups-list{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="page-header">
         <h1>Groups</h1>
-        <p>Work on charts and boards together</p>
+        <p>Share charts, reports and boards with your team</p>
     </div>
 
     {% if pending %}
-    <div class="card gr-card">
-        <div class="card-header"><h3 class="card-title">Invitations</h3></div>
+    <div class="card gr-card gl-invites">
+        <div class="card-header"><h3 class="card-title">Invitations <span class="gl-count">{{ pending|length }}</span></h3></div>
         {% for inv in pending %}
         <div class="gr-row" data-invite="{{ inv.id }}">
             <div class="gr-row-main">
@@ -30,38 +30,58 @@
     </div>
     {% endif %}
 
-    <div class="card gr-card">
-        <div class="card-header"><h3 class="card-title">New group</h3></div>
-        <div class="gr-form">
-            <input type="text" id="grName" class="gr-input" maxlength="80" placeholder="Group name, e.g. Sales team">
-            <input type="text" id="grDesc" class="gr-input" maxlength="200" placeholder="What is it for? (optional)">
-            <button type="button" class="btn btn-primary" id="grCreate" {% if owned_count >= max_owned %}disabled{% endif %}>Create group</button>
-        </div>
-        {% if owned_count >= max_owned %}<p class="gr-sub">You own {{ max_owned }} groups, the limit.</p>{% endif %}
-    </div>
+    <div class="gl-layout">
+        <section class="gl-main">
+            {% if memberships %}
+            <div class="gl-toolbar">
+                <input type="search" id="glSearch" class="gr-input gl-search" placeholder="Search groups..." aria-label="Search groups">
+                <span class="gr-sub" id="glCount">{{ memberships|length }} group{{ memberships|length|pluralize }}</span>
+            </div>
+            <div class="gl-list" id="glList">
+                {% for m in memberships %}
+                <a class="gl-item" href="{% url 'group_detail' m.group_id %}" data-name="{{ m.group.name|lower }}">
+                    <span class="gl-avatar" style="--h: {{ m.group_id }};" aria-hidden="true">{{ m.group.name|slice:":2"|upper }}</span>
+                    <span class="gl-body">
+                        <span class="gl-top">
+                            <span class="gl-name">{{ m.group.name }}</span>
+                            {% if m.unread %}<span class="gl-unread">{{ m.unread }} new</span>{% endif %}
+                        </span>
+                        <span class="gl-desc">{% if m.group.description %}{{ m.group.description }}{% else %}No description{% endif %}</span>
+                        <span class="gl-meta">
+                            <span class="gr-role gr-role-{{ m.role }}">{{ m.get_role_display }}</span>
+                            <span class="gr-sub">{{ m.member_count }} member{{ m.member_count|pluralize }}</span>
+                        </span>
+                    </span>
+                    <svg class="gl-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+                {% endfor %}
+                <p class="gr-sub gl-none" id="glNone" hidden>No group matches your search.</p>
+            </div>
+            {% else %}
+            <div class="card">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>No groups yet</h3>
+                    <p>Create a group on the right, or open an invite link someone sent you.</p>
+                </div>
+            </div>
+            {% endif %}
+        </section>
 
-    {% if memberships %}
-    <div class="gr-grid">
-        {% for m in memberships %}
-        <a class="gr-group" href="{% url 'group_detail' m.group_id %}">
-            <span class="gr-group-name">{{ m.group.name }}</span>
-            {% if m.group.description %}<span class="gr-group-desc">{{ m.group.description }}</span>{% endif %}
-            <span class="gr-group-meta">
-                <span class="gr-role gr-role-{{ m.role }}">{{ m.get_role_display }}</span>
-                <span class="gr-sub">{{ m.member_count }} member{{ m.member_count|pluralize }}</span>
-                {% if m.unread %}<span class="gr-badge" style="background:#1F9D6E;color:#fff;border-radius:999px;padding:0 .55rem;font-size:.75rem;font-weight:600;">{{ m.unread }} new</span>{% endif %}
-            </span>
-        </a>
-        {% endfor %}
+        <aside class="gl-side">
+            <div class="card gr-card">
+                <div class="card-header"><h3 class="card-title">New group</h3></div>
+                <div class="gr-form gl-form">
+                    <input type="text" id="grName" class="gr-input" maxlength="80" placeholder="Group name, e.g. Sales team">
+                    <input type="text" id="grDesc" class="gr-input" maxlength="200" placeholder="What is it for? (optional)">
+                    <button type="button" class="btn btn-primary" id="grCreate" {% if owned_count >= max_owned %}disabled{% endif %}>Create group</button>
+                </div>
+                {% if owned_count >= max_owned %}<p class="gr-sub">You own {{ max_owned }} groups, the limit.</p>{% endif %}
+            </div>
+        </aside>
     </div>
-    {% else %}
-    <div class="card">
-        <div class="empty-state">
-            <h3>No groups yet</h3>
-            <p>Create a group above, or open an invite link someone sent you.</p>
-        </div>
-    </div>
-    {% endif %}
 </div>
 {% endblock %}
 
@@ -70,8 +90,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_shell.css' %}">
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/groups.js' %}"></script>
+<script src="{% static 'js/group_ui.js' %}"></script>
 {% endblock %}

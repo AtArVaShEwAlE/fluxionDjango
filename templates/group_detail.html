@@ -3,18 +3,35 @@
 
 {% block title %}{{ group.name }} - Fluxion{% endblock %}
 
-{% block body_class %}page-app page-groups{% endblock %}
+{% block body_class %}page-app page-groups page-group-detail{% endblock %}
 
 {% block content %}
 <div class="container" data-gid="{{ group.id }}">
-    <div class="page-header">
-        <h1>{{ group.name }}</h1>
-        {% if group.description %}<p>{{ group.description }}</p>{% endif %}
-        <p class="gr-sub">Your role: <span class="gr-role gr-role-{{ my_role }}">{{ my_role|capfirst }}</span>
-            &middot; <a href="{% url 'groups' %}" class="gr-back">All groups</a></p>
-    </div>
+    <header class="gd-head">
+        <a href="{% url 'groups' %}" class="gd-back" aria-label="All groups">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+        <span class="gl-avatar gd-avatar" style="--h: {{ group.id }};" aria-hidden="true">{{ group.name|slice:":2"|upper }}</span>
+        <div class="gd-title">
+            <h1>{{ group.name }}</h1>
+            <p class="gr-sub">{{ members|length }} member{{ members|length|pluralize }}{% if group.description %} &middot; {{ group.description }}{% endif %}</p>
+        </div>
+        <span class="gr-role gr-role-{{ my_role }}">{{ my_role|capfirst }}</span>
+    </header>
 
-    <div class="card gr-card">
+    <nav class="gd-tabs" id="gdTabs" role="tablist" aria-label="Group sections">
+        <button type="button" class="gd-tab" role="tab" data-tab="members">Members <span class="gd-n">{{ members|length }}</span></button>
+        <button type="button" class="gd-tab" role="tab" data-tab="charts">Shared charts <span class="gd-n">{{ shares|length }}</span></button>
+        {% for sec in item_sections %}
+        <button type="button" class="gd-tab" role="tab" data-tab="{{ sec.kind }}s">{{ sec.label }} <span class="gd-n">{{ sec.rows|length }}</span></button>
+        {% endfor %}
+        <button type="button" class="gd-tab" role="tab" data-tab="activity">Activity</button>
+        {% if can_invite %}<button type="button" class="gd-tab" role="tab" data-tab="invite">Invite people</button>{% endif %}
+        {% if can_edit %}<button type="button" class="gd-tab" role="tab" data-tab="details">Group details</button>{% endif %}
+        {% if is_owner %}<button type="button" class="gd-tab gd-tab-danger" role="tab" data-tab="danger">Danger zone</button>{% endif %}
+    </nav>
+
+    <section class="card gr-card gd-panel" data-panel="members" role="tabpanel">
         <div class="card-header"><h3 class="card-title">Members ({{ members|length }})</h3></div>
         {% for m in members %}
         <div class="gr-row" data-user="{{ m.user_id }}">
@@ -38,9 +55,9 @@
         {% if not is_owner %}
         <div class="gr-foot"><button type="button" class="btn btn-secondary btn-sm" data-act="leave">Leave group</button></div>
         {% endif %}
-    </div>
+    </section>
 
-    <div class="card gr-card">
+    <section class="card gr-card gd-panel" data-panel="charts" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">Shared charts ({{ shares|length }})</h3></div>
         {% for sh in shares %}
         <div class="gr-row" data-share="{{ sh.id }}" data-chart="{{ sh.chart_id }}">
@@ -59,17 +76,10 @@
         {% empty %}
         <p class="gr-sub">Nothing shared yet. Open My Charts, open a chart and choose Share to group.</p>
         {% endfor %}
-    </div>
-
-    <div class="card gr-card" id="grActivity" data-group="{{ group.id }}">
-        <div class="card-header"><h3 class="card-title">Activity <span class="gr-sub" id="grActivityNew"></span></h3></div>
-        <p class="gr-sub" id="grOnline"></p>
-        <div id="grFeed"></div>
-        <div class="gr-foot"><button type="button" class="btn btn-secondary btn-sm" id="grFeedMore" hidden>Show older</button></div>
-    </div>
+    </section>
 
     {% for sec in item_sections %}
-    <div class="card gr-card">
+    <section class="card gr-card gd-panel" data-panel="{{ sec.kind }}s" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">{{ sec.label }} ({{ sec.rows|length }})</h3></div>
         {% for it in sec.rows %}
         <div class="gr-row" data-item="{{ it.id }}" data-kind="{{ it.kind }}">
@@ -90,11 +100,18 @@
         {% if can_build %}
         <div class="gr-foot"><a href="{% url 'group_build' group.id sec.kind %}" class="btn btn-primary btn-sm">Make a {{ sec.kind }} from shared charts</a></div>
         {% endif %}
-    </div>
+    </section>
     {% endfor %}
 
+    <section class="card gr-card gd-panel" id="grActivity" data-group="{{ group.id }}" data-panel="activity" role="tabpanel" hidden>
+        <div class="card-header"><h3 class="card-title">Activity <span class="gr-sub" id="grActivityNew"></span></h3></div>
+        <p class="gr-sub" id="grOnline"></p>
+        <div id="grFeed"></div>
+        <div class="gr-foot"><button type="button" class="btn btn-secondary btn-sm" id="grFeedMore" hidden>Show older</button></div>
+    </section>
+
     {% if can_invite %}
-    <div class="card gr-card">
+    <section class="card gr-card gd-panel" data-panel="invite" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">Invite people</h3></div>
         <p class="gr-sub">Links last 7 days and work for up to 10 people. Anyone with a link can join, so share it carefully.</p>
         <div class="gr-form">
@@ -131,26 +148,26 @@
             <div class="gr-row-acts">{% if inv.can_revoke %}<button type="button" class="btn btn-danger btn-sm" data-act="revoke">Cancel</button>{% endif %}</div>
         </div>
         {% endfor %}
-    </div>
+    </section>
     {% endif %}
 
     {% if can_edit %}
-    <div class="card gr-card">
+    <section class="card gr-card gd-panel" data-panel="details" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">Group details</h3></div>
         <div class="gr-form">
             <input type="text" id="grEditName" class="gr-input" maxlength="80" value="{{ group.name }}" aria-label="Group name">
             <input type="text" id="grEditDesc" class="gr-input" maxlength="200" value="{{ group.description }}" placeholder="Description" aria-label="Description">
             <button type="button" class="btn btn-secondary" id="grRename">Save</button>
         </div>
-    </div>
+    </section>
     {% endif %}
 
     {% if is_owner %}
-    <div class="card gr-card gr-danger">
+    <section class="card gr-card gr-danger gd-panel" data-panel="danger" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">Danger zone</h3></div>
         <p class="gr-sub">Deleting the group removes its members and invites.</p>
         <button type="button" class="btn btn-danger" data-act="delete-group">Delete group</button>
-    </div>
+    </section>
     {% endif %}
 </div>
 {% endblock %}
@@ -160,9 +177,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_shell.css' %}">
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/groups.js' %}"></script>
 <script src="{% static 'js/group_live.js' %}"></script>
+<script src="{% static 'js/group_ui.js' %}"></script>
 {% endblock %}
