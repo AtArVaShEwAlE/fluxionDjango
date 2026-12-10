@@ -71,3 +71,20 @@ body.page-group-detail #grFeed strong, body.page-group-detail #grFeed b { color:
 body.page-group-detail #grFeed time, body.page-group-detail #grFeed .gr-sub, body.page-group-detail #grFeed small { margin-left: auto; font-size: .78rem; color: var(--pa-ink-faint); white-space: nowrap; }
 body.page-group-detail #grActivity .gr-foot { text-align: center; border-top: none; }
 body.page-group-detail #grActivityNew:not(:empty) { margin-left: .4rem; padding: 0 .5rem; border-radius: 999px; background: var(--pa-accent); color: #fff; font-weight: 700; }
+
+/* ---------- group rail (Phase 30) ---------- */
+body.page-group-detail .container { max-width: 1400px; display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+body.page-group-detail .container > * { grid-column: 2; min-width: 0; }
+body.page-group-detail .container > .gd-rail { grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 84px; margin-top: 1.25rem; padding: .5rem; max-height: calc(100vh - 110px); overflow-y: auto; background: var(--pa-surface); border: 1px solid var(--pa-border); border-radius: 14px; }
+body.page-group-detail .gd-rail-head { display: flex; align-items: center; justify-content: space-between; padding: .5rem .6rem .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pa-ink-faint); }
+body.page-group-detail .gd-rail-head a { font-size: .75rem; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--pa-accent-dark); text-decoration: none; }
+body.page-group-detail .gd-rail-item { display: flex; align-items: center; gap: .65rem; padding: .5rem .6rem; border-radius: 10px; text-decoration: none; color: var(--pa-ink); }
+body.page-group-detail .gd-rail-item:hover { background: var(--pa-bg-soft); }
+body.page-group-detail .gd-rail-item.active { background: var(--pa-accent-soft); }
+body.page-group-detail .gd-rail-item .gl-avatar { width: 34px; height: 34px; font-size: .75rem; }
+body.page-group-detail .gd-rail-name { flex: 1; min-width: 0; font-size: .9rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.page-group-detail .gd-rail-item.active .gd-rail-name { color: var(--pa-accent-dark); }
+@media (max-width: 1000px) {
+    body.page-group-detail .container { display: block; }
+    body.page-group-detail .container > .gd-rail { display: none; }
+}

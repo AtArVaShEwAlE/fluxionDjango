@@ -113,6 +113,10 @@ def group_detail(request, group_id):
     ctx['item_sections'] = [{'kind': k, 'label': lab, 'rows': group_items.group_list(group, k, request.user, my_role)}
                             for k, lab in (('report', 'Reports'), ('board', 'Boards'))]
     ctx['can_build'] = my_role in group_items.BUILD_ROLES
+    mine_all = list(Membership.objects.filter(user=request.user).select_related('group').order_by('group__name'))
+    rail_unread = unread.totals(request.user, mine_all)
+    ctx['rail'] = [{'id': m.group_id, 'name': m.group.name, 'current': m.group_id == group.id,
+                    'unread': 0 if m.group_id == group.id else rail_unread.get(m.group_id, 0)} for m in mine_all]
     if ctx['can_invite']:
         for inv in _active_invites(group).select_related('invited_user'):
             if not inv.is_usable():
