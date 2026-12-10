@@ -1,0 +1,35 @@
+=== groups/models.py ===
+1) Find:
+    activity_seen_id = models.BigIntegerField(default=0)
+ADD directly below (same indent):
+    chat_seen_id = models.BigIntegerField(default=0)
+
+2) ADD at the very end of the file:
+
+class GroupMessage(models.Model):
+    """One chat message in a group (Phase 30). Group-wide chat, polled like presence."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='chat_messages')
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                               on_delete=models.SET_NULL, related_name='group_messages')
+    body = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['id']
+        indexes = [models.Index(fields=['group', 'id'])]
+
+    def __str__(self):
+        return f'message {self.pk} in group {self.group_id}'
+
+=== groups/urls.py ===
+1) Find:
+from . import chart_edit, discuss, group_items, public_items, sharing, unread, views
+REPLACE with:
+from . import chart_edit, chat, discuss, group_items, public_items, sharing, unread, views
+
+2) ADD directly below the line  path('groups-unread-total', ...)  :
+    # Phase 30: group chat
+    path('group-messages/<int:group_id>', chat.messages_list, name='group_messages'),
+    path('group-message-send/<int:group_id>', chat.message_send, name='group_message_send'),
+    path('group-chat-delete/<int:group_id>/<int:message_id>', chat.message_delete, name='group_chat_delete'),
+    path('group-chat-seen/<int:group_id>', chat.chat_seen, name='group_chat_seen'),

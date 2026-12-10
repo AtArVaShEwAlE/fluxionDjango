@@ -5,20 +5,23 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 
 from . import services
-from .models import (ChartComment, ChartReadState, ChartShare, CommentMention, GroupActivity, GroupReadState,
-                     Membership)
+from .models import (ChartComment, ChartReadState, ChartShare, CommentMention, GroupActivity, GroupMessage,
+                     GroupReadState, Membership)
 
 def _err(message, status=400):
     return JsonResponse({'success': False, 'error': message}, status=status)
 
 
 def counts(user, mine):
-    """{'activity': n, 'charts': {chart_id: {'comments': n, 'mentions': n}}}."""
+    """{'activity': n, 'chat': n, 'charts': {chart_id: {'comments': n, 'mentions': n}}}."""
     gid = mine.group_id
     state = GroupReadState.objects.filter(group_id=gid, user=user).first()
     seen = state.activity_seen_id if state else 0
     activity = (GroupActivity.objects.filter(group_id=gid, id__gt=seen, created_at__gte=mine.joined_at)
                 .exclude(actor=user).count())
+    chat_seen = state.chat_seen_id if state else 0
+    chat = (GroupMessage.objects.filter(group_id=gid, id__gt=chat_seen, created_at__gte=mine.joined_at)
+            .exclude(author=user).count())
     shared = set(ChartShare.objects.filter(group_id=gid).values_list('chart_id', flat=True))
     seen_by_chart = dict(ChartReadState.objects.filter(group_id=gid, user=user).values_list('chart_id', 'seen_comment_id'))
     charts = {}
@@ -31,7 +34,7 @@ def counts(user, mine):
                      .values_list('comment__chart_id', flat=True)):
         if chart_id in shared:
             charts.setdefault(chart_id, {'comments': 0, 'mentions': 0})['mentions'] += 1
-    return {'activity': activity, 'charts': charts}
+    return {'activity': activity, 'chat': chat, 'charts': charts}
 
 
 def totals(user, memberships):
@@ -39,7 +42,7 @@ def totals(user, memberships):
     out = {}
     for m in memberships:
         c = counts(user, m)
-        out[m.group_id] = c['activity'] + sum(v['comments'] for v in c['charts'].values())
+        out[m.group_id] = c['activity'] + c['chat'] + sum(v['comments'] for v in c['charts'].values())
     return out
 
 
@@ -50,7 +53,7 @@ def group_unread(request, group_id):
     if mine is None:
         return _err('Not found', 404)
     c = counts(request.user, mine)
-    return JsonResponse({'success': True, 'activity': c['activity'],
+    return JsonResponse({'success': True, 'activity': c['activity'], 'chat': c['chat'],
                          'charts': {str(k): v for k, v in c['charts'].items()},
                          'mentions': sum(v['mentions'] for v in c['charts'].values())})
 

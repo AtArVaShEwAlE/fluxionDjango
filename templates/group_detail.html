@@ -20,6 +20,7 @@
     </header>
 
     <nav class="gd-tabs" id="gdTabs" role="tablist" aria-label="Group sections">
+        <button type="button" class="gd-tab" role="tab" data-tab="chat">Chat <span class="gd-n gd-n-chat"></span></button>
         <button type="button" class="gd-tab" role="tab" data-tab="members">Members <span class="gd-n">{{ members|length }}</span></button>
         <button type="button" class="gd-tab" role="tab" data-tab="charts">Shared charts <span class="gd-n">{{ shares|length }}</span></button>
         {% for sec in item_sections %}
@@ -31,7 +32,23 @@
         {% if is_owner %}<button type="button" class="gd-tab gd-tab-danger" role="tab" data-tab="danger">Danger zone</button>{% endif %}
     </nav>
 
-    <section class="card gr-card gd-panel" data-panel="members" role="tabpanel">
+    <section class="card gr-card gd-panel gc-panel" data-panel="chat" role="tabpanel">
+        <div class="gc-thread" id="gcThread">
+            <div class="gc-top"><button type="button" class="btn btn-secondary btn-sm" id="gcMore" hidden>Load earlier messages</button></div>
+            <div class="gc-msgs" id="gcMsgs" aria-live="polite"><p class="gc-empty">Loading...</p></div>
+        </div>
+        {% if my_role != 'viewer' %}
+        <div class="gc-composer">
+            <textarea id="gcInput" class="gr-input" rows="1" maxlength="2000" placeholder="Message {{ group.name }}  (Enter to send, Shift+Enter for a new line)" aria-label="Message"></textarea>
+            <button type="button" class="btn btn-primary" id="gcSend">Send</button>
+        </div>
+        <p class="gr-sub gc-err" id="gcErr" role="status"></p>
+        {% else %}
+        <p class="gr-sub gc-viewer">Viewers can read the chat but cannot post.</p>
+        {% endif %}
+    </section>
+
+    <section class="card gr-card gd-panel" data-panel="members" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">Members ({{ members|length }})</h3></div>
         {% for m in members %}
         <div class="gr-row" data-user="{{ m.user_id }}">
@@ -178,10 +195,12 @@
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
 <link rel="stylesheet" href="{% static 'css/group_shell.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_chat.css' %}">
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/groups.js' %}"></script>
 <script src="{% static 'js/group_live.js' %}"></script>
 <script src="{% static 'js/group_ui.js' %}"></script>
+<script src="{% static 'js/group_chat.js' %}"></script>
 {% endblock %}
