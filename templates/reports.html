@@ -94,11 +94,15 @@
         <div class="modal-body" id="reportModalBody">
             <!-- Chart canvases are injected here, one per chart in the report -->
         </div>
-        <div class="modal-footer">
-            <button class="btn btn-secondary" onclick="closeReportModal()">Close</button>
-            <button class="btn btn-primary" id="shareReportBtn">Share</button>
-            <button class="btn btn-secondary" id="unshareReportBtn" style="display: none;">Unshare</button>
-            <button class="btn btn-secondary" id="embedReportBtn">Embed</button>
+        <div class="modal-footer mf">
+            <div class="mf-group mf-share">
+                <button class="btn btn-primary" id="shareReportBtn">Share</button>
+                <button class="btn btn-secondary" id="unshareReportBtn" style="display: none;">Unshare</button>
+                <button class="btn btn-secondary" id="embedReportBtn">Embed</button>
+            </div>
+            <div class="mf-group mf-main">
+                <button class="btn btn-secondary" onclick="closeReportModal()">Close</button>
+            </div>
         </div>
     </div>
 </div>

@@ -541,3 +541,26 @@ body.page-auth .btn-secondary:hover {
         padding: 0.9rem 1.25rem;
     }
 }
+
+/* ---------- Phase 30: auth polish ---------- */
+.au-panel { position: relative; overflow: hidden; background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0) 0 0 / 24px 24px, linear-gradient(160deg, #10201A 0%, #1A362C 100%); }
+.au-panel::after { content: ''; position: absolute; right: -120px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(110, 231, 183, 0.2), transparent 70%); pointer-events: none; }
+.au-panel > * { position: relative; z-index: 1; }
+.au-panel-mid h2 { font-size: 2.4rem; }
+.au-panel-bars div { transform-origin: bottom; animation: au-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.au-panel-bars div:nth-child(2) { animation-delay: 0.08s; }
+.au-panel-bars div:nth-child(3) { animation-delay: 0.16s; }
+.au-panel-bars div:nth-child(4) { animation-delay: 0.24s; }
+@keyframes au-grow { from { transform: scaleY(0.1); opacity: 0.4; } to { transform: scaleY(1); opacity: 1; } }
+
+.auth-card { box-shadow: 0 24px 60px rgba(16, 32, 26, 0.08); }
+.form-control { height: 46px; padding: 0 0.95rem; }
+.form-submit-group .btn { height: 48px; font-size: 1rem; border-radius: 10px; }
+
+.au-pw { position: relative; }
+.au-pw .form-control { padding-right: 2.8rem; }
+.au-pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 34px; height: 34px; border: none; border-radius: 8px; background: none; color: #8B968F; cursor: pointer; }
+.au-pw-toggle:hover { background: var(--au-bg-soft); color: var(--au-ink); }
+.au-pw-toggle svg { width: 18px; height: 18px; }
+
+@media (prefers-reduced-motion: reduce) { .au-panel-bars div { animation: none; } }

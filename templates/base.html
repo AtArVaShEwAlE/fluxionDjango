@@ -19,6 +19,7 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/mobile-nav.css' %}">
     <link rel="stylesheet" href="{% static 'css/mobile-app.css' %}">
@@ -104,11 +105,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <p>&copy; {% now "Y" %} Fluxion. Built step by step.</p>
-        </div>
-    </footer>
+    {% include 'partials/footer.html' %}
 
     <!-- Scripts -->
     <script src="{% static 'js/base.js' %}?v=2"></script>

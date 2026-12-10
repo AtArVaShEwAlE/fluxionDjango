@@ -1,0 +1,48 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="sf-wrap">
+        <div class="sf-brand">
+            <a href="{% url 'landing' %}" class="sf-logo">
+                <img src="{% static 'img/greenlogo.png' %}" alt="" width="32" height="32">
+                <span>Fluxion</span>
+            </a>
+            <p>Turn spreadsheets into charts, reports and live boards. Share a link instead of a file.</p>
+        </div>
+        <nav class="sf-col" aria-label="Product">
+            <h4>Product</h4>
+            {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'create_chart' %}">Create Chart</a>
+            <a href="{% url 'charts' %}">My Charts</a>
+            <a href="{% url 'reports' %}">Reports</a>
+            <a href="{% url 'boards' %}">Boards</a>
+            <a href="{% url 'groups' %}">Groups</a>
+            <a href="{% url 'live_data' %}">Live Charts</a>
+            {% else %}
+            <a href="{% url 'landing' %}#features">Features</a>
+            <a href="{% url 'landing' %}#how-it-works">How it works</a>
+            <a href="{% url 'faq' %}">FAQ</a>
+            {% endif %}
+        </nav>
+        <nav class="sf-col" aria-label="Company">
+            <h4>Company</h4>
+            <a href="{% url 'landing' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+            <a href="{% url 'faq' %}">FAQ</a>
+        </nav>
+        <nav class="sf-col" aria-label="Account">
+            <h4>Account</h4>
+            {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Profile</a>
+            <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+            {% endif %}
+        </nav>
+    </div>
+    <div class="sf-bottom">
+        <span>&copy; {% now "Y" %} Fluxion. Built step by step.</span>
+    </div>
+</footer>

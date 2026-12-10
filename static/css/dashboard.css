@@ -563,3 +563,34 @@ body.page-app.page-dashboard .data-table-container { overflow-x: auto; }
 body.page-app.page-dashboard .data-table { table-layout: auto; width: 100%; min-width: max-content; }
 body.page-app.page-dashboard .data-table th { white-space: nowrap; min-width: 120px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
 body.page-app.page-dashboard .data-table td { max-width: 260px; }
+
+/* ---------- Phase 30: dashboard polish ---------- */
+body.page-app.page-dashboard .upload-card-compact { padding: 1rem; margin-bottom: 1.5rem; }
+body.page-app.page-dashboard .upload-area-compact { padding: 1.75rem 2rem; text-align: left; background: linear-gradient(180deg, #ffffff 0%, var(--pa-bg-soft) 100%); border: 2px dashed var(--pa-border-strong); border-radius: 14px; }
+body.page-app.page-dashboard .upload-area-compact:hover { border-color: var(--pa-accent); background: var(--pa-accent-soft); }
+body.page-app.page-dashboard .upload-content-compact { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico title chips" "ico sub chips"; column-gap: 1.25rem; row-gap: .15rem; align-items: center; justify-items: start; }
+body.page-app.page-dashboard .upload-icon-compact { grid-area: ico; width: 68px; height: 68px; }
+body.page-app.page-dashboard .upload-icon-compact .icon { width: 30px; height: 30px; }
+body.page-app.page-dashboard .upload-content-compact h4 { grid-area: title; font-size: 1.25rem; align-self: end; }
+body.page-app.page-dashboard .upload-content-compact p { grid-area: sub; align-self: start; }
+body.page-app.page-dashboard .file-types { grid-area: chips; margin: 0; justify-content: flex-end; }
+
+body.page-app.page-dashboard .dataset-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; background: none; border: none; }
+body.page-app.page-dashboard .dataset-stats .stat-item { padding: 1rem; min-width: 0; background: var(--pa-bg-soft); border: 1px solid var(--pa-border); border-radius: 12px; }
+
+body.page-app.page-dashboard .table-wrapper { padding: 0; background: #ffffff; border-radius: 12px; }
+body.page-app.page-dashboard .datasets-table thead { background: var(--pa-bg-soft); border-bottom: none; }
+body.page-app.page-dashboard .datasets-table th { padding: .8rem 1rem; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--pa-ink-faint); border-bottom: 1px solid var(--pa-border); }
+body.page-app.page-dashboard .datasets-table td { padding: 1rem; vertical-align: middle; }
+body.page-app.page-dashboard .datasets-table tbody tr:hover { background: var(--pa-bg-soft); }
+body.page-app.page-dashboard .datasets-table th:last-child { text-align: right; }
+body.page-app.page-dashboard td.dataset-actions { display: table-cell; text-align: right; white-space: nowrap; }
+body.page-app.page-dashboard td.dataset-actions .btn-icon + .btn-icon { margin-left: .4rem; }
+body.page-app.page-dashboard .dataset-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 768px) {
+    body.page-app.page-dashboard .upload-area-compact { padding: 1.25rem; text-align: center; }
+    body.page-app.page-dashboard .upload-content-compact { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ico" "title" "sub" "chips"; justify-items: center; row-gap: .5rem; }
+    body.page-app.page-dashboard .file-types { justify-content: center; }
+    body.page-app.page-dashboard .dataset-stats { gap: .6rem; }
+}

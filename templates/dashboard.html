@@ -3,14 +3,20 @@
 
 {% block title %}Dashboard - Fluxion{% endblock %}
 
-{% block body_class %}page-app page-dashboard{% endblock %}
+{% block body_class %}page-app page-dashboard page-library{% endblock %}
 
 {% block content %}
 <div class="container">
     <!-- Page Header -->
-    <div class="page-header">
-        <h1>Dashboard</h1>
-        <p>Upload and manage your datasets</p>
+    <div class="lib-head">
+        <div class="lib-head-l">
+            <h1>Dashboard</h1>
+            <p>Upload a file, check the columns, then turn it into charts.</p>
+        </div>
+        <div class="lib-head-r">
+            <span class="lib-count">{{ recent_activity|length }} recent dataset{{ recent_activity|length|pluralize }}</span>
+            <a href="{% url 'create_chart' %}" class="btn btn-primary"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> New chart</a>
+        </div>
     </div>
 
     <!-- Compact Upload Section -->
@@ -143,9 +149,9 @@
                                 <td>{{ activity.columns }}</td>
                                 <td class="dataset-time">{{ activity.time }}</td>
                                 <td class="dataset-actions">
-                                    <button type="button" class="btn-icon js-use-dataset"
+                                    <button type="button" class="btn-icon has-label js-use-dataset"
                                             data-id="{{ activity.id }}" title="Create chart from this dataset">
-                                        <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>
+                                        <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg><span class="act-label">Chart</span>
                                     </button>
                                     <button type="button" class="btn-icon btn-icon-danger js-delete-dataset"
                                             data-id="{{ activity.id }}" data-name="{{ activity.name }}"
@@ -176,6 +182,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/library.css' %}">
 {% endblock %}
 
 {% block extra_js %}
