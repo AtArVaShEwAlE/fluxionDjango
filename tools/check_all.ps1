@@ -14,5 +14,7 @@ python tools\test_group_edit.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_group_live.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_group_extras.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_group_more.py 2>$null | Select-String 'FAIL|checks,'
+python tools\test_chat.py 2>$null | Select-String 'FAIL|checks,'
+python tools\test_live_canvas.py 2>$null | Select-String 'FAIL|checks,'
 Select-String -Path templates\*.html,templates\*\*.html -Pattern 'width="28"height|<pathd|<circlecx|<rectx|<polygonp|%\}/\*\*'
 git status --short
