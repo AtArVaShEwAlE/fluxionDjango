@@ -35,6 +35,15 @@ def to_finite_number(value):
         return None
     return number if math.isfinite(number) else None
 
+def to_row_number(value):
+    """Row number from the browser: whole number >= 1, else None (= open end)."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number >= 1 else None
 
 class StreamConsumer(AsyncJsonWebsocketConsumer):
     """One instance per browser connection. Messages both ways: {"event": str, "data": dict}."""
@@ -174,7 +183,9 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
         if not await self.valid_session(session_id):
             return
         x_column, y_column = data.get('x_column'), data.get('y_column')
-        rows, error = await self.get_dataset_rows(data.get('dataset_id'), x_column, y_column)
+        rows, error = await self.get_dataset_rows(
+            data.get('dataset_id'), x_column, y_column,
+            to_row_number(data.get('row_from')), to_row_number(data.get('row_to')))
         if rows is None:
             await self.emit('error', {'message': error})
             return
@@ -222,7 +233,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
     # ---------- background streams ----------
 
     @database_sync_to_async
-    def get_dataset_rows(self, dataset_id, x_column, y_column):
+    def get_dataset_rows(self, dataset_id, x_column, y_column, row_from=None, row_to=None):
         """(x, y) pairs from the full cached dataset, up to MAX_STREAM_ROWS.
         Returns (pairs, None) or (None, error message).
         Runs in a worker thread, so pandas never blocks the event loop."""
@@ -240,6 +251,11 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
             if not isinstance(col, str) or col not in df.columns:
                 return None, f'Unknown column: {col}'
 
+        if row_from and row_to and row_to < row_from:
+            return None, 'Rows: "to" must be at least "from"'
+        df = df.iloc[(row_from or 1) - 1:row_to]      # 1-based, inclusive; row_index below counts from this slice
+        if df.empty:
+            return None, 'No rows in that range'
         xs = df[x_column].head(MAX_STREAM_ROWS)
         ys = pd.to_numeric(df[y_column].head(MAX_STREAM_ROWS), errors='coerce')
         pairs = []
@@ -261,6 +277,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
                 'value': random.randint(10, 100),
                 'label': f'Point {count}',
             }
+            await self.broadcast(session_id, 'stream_finished', {'session_id': session_id})
             await self.broadcast(session_id, 'new_data_point', {'data': point, 'session_id': session_id})
             await asyncio.sleep(interval_ms / 1000)
 
@@ -271,6 +288,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
                          'label': x_value, 'row_index': index}
                 await self.broadcast(session_id, 'new_data_point', {'data': point, 'session_id': session_id})
                 await asyncio.sleep(interval_ms / 1000)
+            await self.broadcast(session_id, 'stream_finished', {'session_id': session_id})
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -310,3 +328,4 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
                                      {'message': f'API streaming stopped: {exc}', 'session_id': session_id})
                 return
             await asyncio.sleep(interval_ms / 1000)
+        await self.broadcast(session_id, 'stream_finished', {'session_id': session_id})
