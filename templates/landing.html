@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
 <link rel="stylesheet" href="{% static 'css/landing-v2.css' %}">
 <link rel="stylesheet" href="{% static 'css/landing-sections.css' %}">
+<link rel="stylesheet" href="{% static 'css/landing-interactive.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -137,83 +138,90 @@
             <h2>From a raw file to a finished dashboard</h2>
             <p class="ln-section-sub">Everything below is in the app today, and every feature ships in the free plan.</p>
         </div>
+        <div class="lx-filters" role="group" aria-label="Filter features" data-lx data-lx-delay="60">
+            <button type="button" class="lx-filter active" data-filter="all" aria-pressed="true">All <span>16</span></button>
+            <button type="button" class="lx-filter" data-filter="build" aria-pressed="false">Build charts</button>
+            <button type="button" class="lx-filter" data-filter="share" aria-pressed="false">Share &amp; export</button>
+            <button type="button" class="lx-filter" data-filter="team" aria-pressed="false">Teamwork</button>
+            <button type="button" class="lx-filter" data-filter="live" aria-pressed="false">Live data</button>
+        </div>
         <div class="lx-grid">
-            <article class="lx-card" data-lx data-lx-delay="0">
+            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="0">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg></div>
                 <h3>Drag-and-drop upload</h3>
                 <p>Drop a CSV, XLSX or XLS file up to 16 MB. Columns, data types and a row preview appear straight away, with a per-column overview so you can spot gaps before you chart.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="80">
+            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="80">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 12h8"/><path d="M10 18h4"/></svg></div>
                 <h3>Clean columns first</h3>
                 <p>Rename messy headers or drop columns you don't need. Dropped columns stay out of every future chart built from that dataset.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="160">
+            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="160">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
                 <h3>30 chart types</h3>
                 <p>Bar, line, pie and scatter, up to Gantt, gauge, pivot tables, heatmaps, box plots, Sankey, sunburst and Marimekko. Eight groups, and you can switch type without re-uploading.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="0">
+            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="0">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/></svg></div>
                 <h3>Make it look right</h3>
                 <p>The Customise panel covers titles, legend position, axis titles, gridlines, font size, your own series colours and smooth or straight lines.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="80">
+            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="80">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
                 <h3>Save, search, edit</h3>
                 <p>Every chart lives in My Charts. Search by title, sort by date, and reopen any chart later to change columns, type or colours.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="160">
+            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="160">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
                 <h3>Reports</h3>
                 <p>Bundle several saved charts into one report behind a single shareable link. Good for a weekly summary or a client update.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="0">
+            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="0">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></div>
                 <h3>Boards</h3>
                 <p>Arrange charts in one grid with small, medium or large tiles. Refresh on demand or on a timer, then download the board as PNG or PDF.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="80">
+            <article class="lx-card" data-cat="live" data-tag="Live" data-lx data-lx-delay="80">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
                 <h3>Live Charts</h3>
                 <p>Stream data into 17 chart types, including line, bar, gauge, table and box plot, from simulated data, one of your datasets or an API endpoint that returns JSON.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="160">
+            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="160">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></div>
                 <h3>Share and embed</h3>
                 <p>One public link per chart, report or board. Unshare any time, embed charts and reports with an iframe, and export charts as PNG or PDF with a white or transparent background.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="0">
+            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="0">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
                 <h3>Groups with roles</h3>
                 <p>Create a group for your team and invite people with a link or by username. Give each person a role: owner, admin, member or viewer, and change it any time.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="80">
+            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="80">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
                 <h3>Group chat</h3>
                 <p>Every group has its own chat. Mention teammates with @username, see unread badges on the Groups page and in the menu, and follow an activity feed of everything shared.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="160">
+            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="160">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></div>
                 <h3>Share with permissions</h3>
                 <p>Share a chart to a group as view only, make-a-copy or can-edit. Members discuss each chart in its own comment thread, right beside it.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="0">
+            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="0">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div>
                 <h3>Edit history and restore</h3>
                 <p>When a teammate edits a shared chart, every version is saved. Open the history, compare, and restore an older version in one click.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="80">
+            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="80">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></div>
                 <h3>Filters and slicers</h3>
                 <p>Save up to three filters inside a chart, and add slicers to a board so viewers can narrow every chart at once without touching your data file.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="160">
+            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="160">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 6 4-6 4Z"/></svg></div>
                 <h3>Animated export</h3>
                 <p>Give charts an entrance animation, pick a colour scheme or a look preset, then export as PNG, PDF, GIF or video with a white or transparent background.</p>
             </article>
-            <article class="lx-card" data-lx data-lx-delay="0">
+            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="0">
                 <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
                 <h3>Team reports and boards</h3>
                 <p>Build a report or a board from the charts your group shared. Everyone in the group can open and download it, and you can add a public link when you need one.</p>
@@ -332,6 +340,76 @@
     </div>
 </section>
 
+<!-- ============ Groups ============ -->
+<section class="lx-section lg-sec" id="groups">
+    <div class="lx-wrap lg-grid">
+        <div class="lg-copy" data-lx>
+            <span class="lg-eyebrow">Teamwork</span>
+            <h2>Your team, your charts, one place</h2>
+            <p class="lg-lead">Make a group, invite people, and share charts, reports and boards the way you share files in a chat. Everyone sees the same numbers, and you decide who can change what.</p>
+            <ul class="lg-points">
+                <li><span class="lg-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Roles you control</b><span>Owner, admin, member or viewer. Invite by link or by username.</span></div></li>
+                <li><span class="lg-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Chat and comments</b><span>A group chat, a comment thread on every chart, @mentions and unread badges.</span></div></li>
+                <li><span class="lg-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><b>Permission per chart</b><span>Share as view only, make-a-copy or can-edit. Your data file stays yours.</span></div></li>
+                <li><span class="lg-pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><div><b>History you can undo</b><span>Every edit is saved. Restore an older version in one click.</span></div></li>
+            </ul>
+            <div class="lg-cta">
+                <a href="{% if user.is_authenticated %}{% url 'groups' %}{% else %}{% url 'signup' %}{% endif %}" class="ln-btn ln-btn-primary">{% if user.is_authenticated %}Open your groups{% else %}Create a group{% endif %}</a>
+            </div>
+        </div>
+
+        <div class="lg-demo" data-lx data-lx-delay="120" role="img" aria-label="Preview of a group page with chat, shared charts, activity and members">
+            <div class="lg-win">
+                <div class="lg-bar"><span class="lg-dots"><i></i><i></i><i></i></span><span class="lg-url">fluxion / groups / Sales team</span></div>
+                <div class="lg-body">
+                    <aside class="lg-rail" aria-hidden="true">
+                        <span class="lg-rail-h">Groups</span>
+                        <span class="lg-ri active"><i style="--h:2">ST</i><b>Sales team</b></span>
+                        <span class="lg-ri"><i style="--h:5">MK</i><b>Marketing</b><em>3</em></span>
+                        <span class="lg-ri"><i style="--h:8">DE</i><b>Data team</b></span>
+                    </aside>
+                    <div class="lg-main">
+                        <div class="lg-head"><i class="lg-av" style="--h:2" aria-hidden="true">ST</i><div><b>Sales team</b><small>5 members &middot; you are Admin</small></div></div>
+                        <div class="lg-tabs" role="tablist">
+                            <button type="button" class="lg-tab active" role="tab" data-lg-tab="chat">Chat</button>
+                            <button type="button" class="lg-tab" role="tab" data-lg-tab="charts">Shared charts <span>3</span></button>
+                            <button type="button" class="lg-tab" role="tab" data-lg-tab="activity">Activity</button>
+                            <button type="button" class="lg-tab" role="tab" data-lg-tab="members">Members</button>
+                        </div>
+                        <div class="lg-panels">
+                            <div class="lg-panel active" data-lg-panel="chat">
+                                <div class="lg-msg" style="--d:0"><i style="--h:5">MA</i><div class="lg-bub"><b>Maya</b>Q3 revenue chart is shared. Can someone check the region split?</div></div>
+                                <div class="lg-msg" style="--d:1"><i style="--h:8">DE</i><div class="lg-bub"><b>Dev</b>On it. @Maya the west region looks off by 4%.</div></div>
+                                <div class="lg-msg mine" style="--d:2"><div class="lg-bub">Fixed the filter and restored v2. Refresh the chart.</div></div>
+                                <div class="lg-compose"><span>Message Sales team</span><em>Send</em></div>
+                            </div>
+                            <div class="lg-panel" data-lg-panel="charts">
+                                <div class="lg-row" style="--d:0"><span class="lg-chip-ico"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg></span><div><b>Revenue by quarter</b><small>Bar &middot; shared by Maya</small></div><em class="lg-perm edit">Can edit</em></div>
+                                <div class="lg-row" style="--d:1"><span class="lg-chip-ico"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><div><b>Churn by plan</b><small>Line &middot; shared by Dev</small></div><em class="lg-perm">View only</em></div>
+                                <div class="lg-row" style="--d:2"><span class="lg-chip-ico"><svg viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg></span><div><b>Region mix</b><small>Pie &middot; shared by you</small></div><em class="lg-perm copy">Can copy</em></div>
+                            </div>
+                            <div class="lg-panel" data-lg-panel="activity">
+                                <ul class="lg-tl">
+                                    <li style="--d:0"><b>Maya</b> shared chart &ldquo;Revenue by quarter&rdquo;<small>2 min ago</small></li>
+                                    <li style="--d:1"><b>Dev</b> commented on &ldquo;Churn by plan&rdquo;<small>9 min ago</small></li>
+                                    <li style="--d:2"><b>You</b> restored an older version of &ldquo;Region mix&rdquo;<small>1 h ago</small></li>
+                                    <li style="--d:3"><b>Ana</b> joined the group<small>Yesterday</small></li>
+                                </ul>
+                            </div>
+                            <div class="lg-panel" data-lg-panel="members">
+                                <div class="lg-row" style="--d:0"><i class="lg-av sm" style="--h:5">MA</i><div><b>Maya</b><small>Created the group</small></div><em class="lg-perm edit">Owner</em></div>
+                                <div class="lg-row" style="--d:1"><i class="lg-av sm" style="--h:2">YO</i><div><b>You</b><small>Can invite and edit</small></div><em class="lg-perm edit">Admin</em></div>
+                                <div class="lg-row" style="--d:2"><i class="lg-av sm" style="--h:8">DE</i><div><b>Dev</b><small>Can share and chat</small></div><em class="lg-perm">Member</em></div>
+                                <div class="lg-row" style="--d:3"><i class="lg-av sm" style="--h:11">AN</i><div><b>Ana</b><small>Read only</small></div><em class="lg-perm copy">Viewer</em></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ============ Chart types marquee ============ -->
 <section class="lx-marquee-sec" aria-label="Chart types: bar, horizontal bar, line, area, pie, doughnut, scatter, radar, stacked bar, combo, histogram, stacked area, dual-axis line, bubble, waterfall, funnel, pareto, bullet, density, gantt, gauge, sparkline, table, pivot table, heatmap, box plot, sankey, sunburst, marimekko, key influencers">
     <div class="lx-marquee" aria-hidden="true">
@@ -376,4 +454,5 @@
 
 {% block extra_js %}
 <script src="{% static 'js/landing.js' %}"></script>
+<script src="{% static 'js/landing_interactive.js' %}"></script>
 {% endblock %}
