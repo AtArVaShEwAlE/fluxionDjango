@@ -13,6 +13,8 @@ from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from datasets.models import Dataset
 from datasets.services import load_dataframe
 
+from .models import LiveSource
+from .runner import build_dataset_rows, run_source
 from .services import extract_json_value, fetch_json, is_allowed_api_url
 
 logger = logging.getLogger(__name__)
@@ -22,7 +24,7 @@ API_STREAM_SECONDS = 180
 API_MAX_REQUESTS = 60
 MIN_INTERVAL_MS = 100
 MAX_INTERVAL_MS = 60_000
-MAX_STREAMS = 5
+MAX_STREAMS = 8      # old live page uses 1-2, a canvas up to 6 sources
 MAX_STREAM_ROWS = 5000 
 
 def to_finite_number(value):
@@ -35,6 +37,7 @@ def to_finite_number(value):
         return None
     return number if math.isfinite(number) else None
 
+
 def to_row_number(value):
     """Row number from the browser: whole number >= 1, else None (= open end)."""
     if value is None or isinstance(value, bool):
@@ -44,6 +47,7 @@ def to_row_number(value):
     except (TypeError, ValueError):
         return None
     return number if number >= 1 else None
+
 
 class StreamConsumer(AsyncJsonWebsocketConsumer):
     """One instance per browser connection. Messages both ways: {"event": str, "data": dict}."""
@@ -56,6 +60,8 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
         'stream_from_api': 'on_stream_from_api',
         'test_api_endpoint': 'on_test_api',
         'stop_stream': 'on_stop_stream',
+        'start_source': 'on_start_source',      # Phase 31B: saved LiveSource (canvas)
+        'stop_source': 'on_stop_source',
     }
 
     def __init__(self, *args, **kwargs):
@@ -230,6 +236,78 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
             task.cancel()        # Flask only *announced* the stop; this really stops it
         await self.emit('stream_stopped', {'session_id': session_id})
 
+    # ---------- Phase 31B: saved sources (canvas) ----------
+
+    @staticmethod
+    def source_session(source_id):
+        return f'src_{source_id}'
+
+    async def source_problem(self, source_id, message):
+        await self.emit('source_error', {'source_id': source_id, 'message': message})
+
+    @database_sync_to_async
+    def get_source_cfg(self, source_id):
+        """Own source only. Returns (cfg, None) or (None, error message)."""
+        source = (LiveSource.objects.filter(pk=source_id, owner=self.user)
+                  .select_related('dataset').first())
+        if source is None:
+            return None, 'Source not found'
+        if source.kind == 'dataset' and source.dataset is None:
+            return None, 'The dataset of this source was deleted'
+        return {
+            'id': source.id, 'kind': source.kind, 'url': source.url, 'label_path': source.label_path,
+            'fields': source.value_fields, 'poll_seconds': source.poll_seconds, 'dataset': source.dataset,
+        }, None
+
+    async def on_start_source(self, data):
+        source_id = data.get('source_id')
+        if isinstance(source_id, bool) or not isinstance(source_id, int):
+            await self.source_problem(None, 'source_id must be a whole number')
+            return
+        cfg, error = await self.get_source_cfg(source_id)
+        if cfg is None:
+            await self.source_problem(source_id, error)
+            return
+        dataset = cfg.pop('dataset')
+        rows = None
+        if cfg['kind'] == 'api':
+            if not await asyncio.to_thread(is_allowed_api_url, cfg['url']):
+                await self.source_problem(source_id, 'API URL is not allowed')
+                return
+        elif cfg['kind'] == 'dataset':
+            try:
+                rows = await asyncio.to_thread(build_dataset_rows, dataset, cfg['label_path'], cfg['fields'])
+            except ValueError as exc:
+                await self.source_problem(source_id, str(exc))
+                return
+            except Exception:
+                logger.exception('Could not load dataset for source %s', source_id)
+                await self.source_problem(source_id, 'Dataset file could not be loaded')
+                return
+
+        session = self.source_session(source_id)
+
+        async def emit_to_group(event, payload):
+            await self.broadcast(session, event, payload)
+
+        if await self.launch(session, lambda: run_source(cfg, emit_to_group, rows)):
+            await self.emit('source_started', {'source_id': source_id})
+
+    async def on_stop_source(self, data):
+        source_id = data.get('source_id')
+        if isinstance(source_id, bool) or not isinstance(source_id, int):
+            await self.source_problem(None, 'source_id must be a whole number')
+            return
+        session = self.source_session(source_id)
+        task = self.tasks.pop(session, None)
+        if task:
+            task.cancel()
+        group = self.group_name(session)
+        if group in self.joined:
+            await self.channel_layer.group_discard(group, self.channel_name)
+            self.joined.discard(group)
+        await self.emit('source_stopped', {'source_id': source_id})
+
     # ---------- background streams ----------
 
     @database_sync_to_async
@@ -277,9 +355,9 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
                 'value': random.randint(10, 100),
                 'label': f'Point {count}',
             }
-            await self.broadcast(session_id, 'stream_finished', {'session_id': session_id})
             await self.broadcast(session_id, 'new_data_point', {'data': point, 'session_id': session_id})
             await asyncio.sleep(interval_ms / 1000)
+        await self.broadcast(session_id, 'stream_finished', {'session_id': session_id})
 
     async def stream_rows(self, session_id, rows, interval_ms):
         try:
