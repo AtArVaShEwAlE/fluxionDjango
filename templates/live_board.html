@@ -6,12 +6,9 @@
 {% block content %}
 <div class="container lb-page">
     {% csrf_token %}
-    <div class="page-header">
-        <h1>Live Board</h1>
-        <p>Several live charts on one canvas. Save sources once, put them on panels, press Start.</p>
-    </div>
+    <div class="lb-head"><h1>Live Board</h1></div>
 
-    <div class="lb-layout">
+    <div class="lb-layout" id="lbLayout">
         <aside class="lb-side">
 
             <!-- Board -->
@@ -146,6 +143,7 @@
 
         <section class="lb-main">
             <div class="lb-toolbar">
+                <button type="button" class="btn btn-secondary btn-sm" id="lbSideToggle">Hide settings</button>
                 <div class="status-indicator">
                     <span class="status-dot" id="lbDot"></span>
                     <span id="lbStatus">Disconnected</span>
@@ -155,9 +153,9 @@
                     <button type="button" class="btn btn-secondary btn-sm" id="lbStop" disabled>Stop</button>
                     <button type="button" class="btn btn-secondary btn-sm" id="lbClear">Clear charts</button>
                 </div>
+                <div class="lb-chips" id="lbChips"></div>
                 <span class="lb-dirty" id="lbDirty" hidden>Unsaved changes</span>
             </div>
-            <div class="lb-chips" id="lbChips"></div>
             <p class="lb-msg lb-bad" id="lbRunMsg" role="alert"></p>
             <div class="lb-empty" id="lbEmpty">No panels yet. Add a source, then add a panel.</div>
             <div class="lb-grid" id="lbGrid"></div>

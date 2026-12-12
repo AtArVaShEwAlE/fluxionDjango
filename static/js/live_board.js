@@ -550,6 +550,13 @@
         });
     }
 
+    function setSideHidden(hidden) {
+        $('lbLayout').classList.toggle('lb-side-hidden', hidden);
+        $('lbSideToggle').textContent = hidden ? 'Show settings' : 'Hide settings';
+        try { window.localStorage.setItem('lbSideHidden', hidden ? '1' : '0'); } catch (err) { /* storage blocked */ }
+        window.dispatchEvent(new window.Event('resize'));      // charts re-measure their new width
+    }
+
     // ---------- init ----------
     function init() {
         const groups = $('lbPType');
@@ -595,6 +602,8 @@
         });
         $('lbTitle').addEventListener('input', function (e) { state.canvas.title = e.target.value; setDirty(true); });
 
+        $('lbSideToggle').addEventListener('click', function () { setSideHidden(!$('lbLayout').classList.contains('lb-side-hidden')); });
+        try { if (window.localStorage.getItem('lbSideHidden') === '1') setSideHidden(true); } catch (err) { /* storage blocked */ }
         $('lbStart').addEventListener('click', startAll);
         $('lbStop').addEventListener('click', stopAll);
         $('lbClear').addEventListener('click', function () { state.controllers.forEach(function (c) { if (c) c.clear(); }); });
