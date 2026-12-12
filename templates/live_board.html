@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Live Board - Fluxion{% endblock %}
+{% block body_class %}page-app page-live-board{% endblock %}
+{% block content %}
+<div class="container lb-page">
+    {% csrf_token %}
+    <div class="page-header">
+        <h1>Live Board</h1>
+        <p>Several live charts on one canvas. Save sources once, put them on panels, press Start.</p>
+    </div>
+
+    <div class="lb-layout">
+        <aside class="lb-side">
+
+            <!-- Board -->
+            <div class="lb-card">
+                <h4 class="live-section-title"><span class="live-step">1</span>Board</h4>
+                <div class="control-group">
+                    <label class="control-label" for="lbCanvasSelect">Saved boards</label>
+                    <select id="lbCanvasSelect" class="form-select"></select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label" for="lbTitle">Title</label>
+                    <input type="text" id="lbTitle" class="form-control" maxlength="120" placeholder="My live board">
+                </div>
+                <div class="lb-row">
+                    <button type="button" class="btn btn-primary btn-sm" id="lbSave">Save board</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbNew">New</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbDelete">Delete</button>
+                </div>
+                <p class="lb-msg" id="lbBoardMsg" role="status"></p>
+            </div>
+
+            <!-- Sources -->
+            <div class="lb-card">
+                <h4 class="live-section-title"><span class="live-step">2</span>Sources</h4>
+                <ul class="lb-list" id="lbSourceList"></ul>
+                <button type="button" class="btn btn-secondary btn-sm" id="lbSourceAdd">Add source</button>
+
+                <div class="lb-form" id="lbSForm" hidden>
+                    <div class="control-group">
+                        <label class="control-label" for="lbSName">Name</label>
+                        <input type="text" id="lbSName" class="form-control" maxlength="80">
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label" for="lbSKind">Type</label>
+                        <select id="lbSKind" class="form-select">
+                            <option value="sim">Simulated data (demo)</option>
+                            <option value="api">API endpoint</option>
+                            <option value="dataset">My dataset</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label" for="lbSPoll">Seconds between points</label>
+                        <input type="number" id="lbSPoll" class="form-control" min="1" max="3600" step="1" value="3">
+                    </div>
+
+                    <div id="lbSApi" hidden>
+                        <div class="control-group">
+                            <label class="control-label" for="lbSUrl">API endpoint URL</label>
+                            <input type="text" id="lbSUrl" class="form-control" maxlength="500" placeholder="https://api.example.com/data">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="lbSLabel">Label path (JSON, optional)</label>
+                            <input type="text" id="lbSLabel" class="form-control" maxlength="200" placeholder="data.timestamp">
+                            <small class="form-help">If empty, the time of the reading is the label.</small>
+                        </div>
+                        <div class="lb-row">
+                            <button type="button" class="btn btn-secondary btn-sm" id="lbSTest">Test endpoint</button>
+                        </div>
+                        <pre class="lb-sample" id="lbSSample" hidden></pre>
+                    </div>
+
+                    <div id="lbSData" hidden>
+                        <div class="control-group">
+                            <label class="control-label" for="lbSDataset">Dataset</label>
+                            <select id="lbSDataset" class="form-select"></select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="lbSLabelCol">Label column</label>
+                            <select id="lbSLabelCol" class="form-select"></select>
+                        </div>
+                    </div>
+
+                    <div id="lbSFieldsWrap" hidden>
+                        <label class="control-label">Value fields</label>
+                        <div id="lbSFields"></div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="lbSFieldAdd">Add field</button>
+                        <small class="form-help" id="lbSFieldHelp"></small>
+                    </div>
+
+                    <div class="lb-row">
+                        <button type="button" class="btn btn-primary btn-sm" id="lbSSave">Save source</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="lbSCancel">Cancel</button>
+                    </div>
+                    <p class="lb-msg lb-bad" id="lbSMsg" role="alert"></p>
+                </div>
+            </div>
+
+            <!-- Panels -->
+            <div class="lb-card">
+                <h4 class="live-section-title"><span class="live-step">3</span>Panel</h4>
+                <div class="control-group">
+                    <label class="control-label" for="lbPSource">Source</label>
+                    <select id="lbPSource" class="form-select"></select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label" for="lbPField">Field</label>
+                    <select id="lbPField" class="form-select"></select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label" for="lbPType">Chart type</label>
+                    <select id="lbPType" class="form-select"></select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label" for="lbPScheme">Colour scheme</label>
+                    <select id="lbPScheme" class="form-select"></select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label" for="lbPTitle">Panel title (optional)</label>
+                    <input type="text" id="lbPTitle" class="form-control" maxlength="120">
+                </div>
+                <div class="lb-two">
+                    <div class="control-group">
+                        <label class="control-label" for="lbPW">Width</label>
+                        <select id="lbPW" class="form-select"></select>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label" for="lbPH">Height</label>
+                        <select id="lbPH" class="form-select"></select>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label" for="lbPMax">Points shown</label>
+                    <input type="number" id="lbPMax" class="form-control" min="5" max="100" step="1" value="20">
+                </div>
+                <div class="lb-row">
+                    <button type="button" class="btn btn-primary btn-sm" id="lbPAdd">Add panel</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbPCancel" hidden>Cancel edit</button>
+                </div>
+                <p class="lb-msg lb-bad" id="lbPMsg" role="alert"></p>
+            </div>
+        </aside>
+
+        <section class="lb-main">
+            <div class="lb-toolbar">
+                <div class="status-indicator">
+                    <span class="status-dot" id="lbDot"></span>
+                    <span id="lbStatus">Disconnected</span>
+                </div>
+                <div class="lb-row">
+                    <button type="button" class="btn btn-primary btn-sm" id="lbStart">Start</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbStop" disabled>Stop</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbClear">Clear charts</button>
+                </div>
+                <span class="lb-dirty" id="lbDirty" hidden>Unsaved changes</span>
+            </div>
+            <div class="lb-chips" id="lbChips"></div>
+            <p class="lb-msg lb-bad" id="lbRunMsg" role="alert"></p>
+            <div class="lb-empty" id="lbEmpty">No panels yet. Add a source, then add a panel.</div>
+            <div class="lb-grid" id="lbGrid"></div>
+        </section>
+    </div>
+</div>
+{{ datasets_json|json_script:"lbDatasets" }}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/live_data.css' %}">
+<link rel="stylesheet" href="{% static 'css/live_board.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+{% include 'partials/chart_scripts.html' %}
+<script src="{% static 'js/live_socket.js' %}"></script>
+<script src="{% static 'js/live_charts.js' %}"></script>
+<script src="{% static 'js/live_board.js' %}"></script>
+{% endblock %}

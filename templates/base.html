@@ -53,6 +53,7 @@
                 <li><a href="{% url 'boards' %}" class="{% if request.resolver_match.url_name == 'boards' %}active{% endif %}">Boards</a></li>
                 <li><a href="{% url 'groups' %}" class="{% if request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'group_detail' %}active{% endif %}">Groups<span data-nav-badge="groups" style="display:none;margin-left:.35rem;background:#1F9D6E;color:#fff;border-radius:999px;padding:0 .45rem;font-size:.7rem;font-weight:600;line-height:1.5;"></span></a></li>
                 <li><a href="{% url 'live_data' %}" class="{% if request.resolver_match.url_name == 'live_data' %}active{% endif %}">Live Charts</a></li>
+                <li><a href="{% url 'live_board' %}" class="{% if request.resolver_match.url_name == 'live_board' %}active{% endif %}">Live Board</a></li>
             </ul>
             {% endif %}
         </nav>        
