@@ -5,13 +5,9 @@
 {% block body_class %}page-app page-live-data{% endblock %}
 {% block content %}
 <div class="container live-page">
-    <!-- Page Header -->
-    <div class="page-header">
-        <h1>Live Data Visualization</h1>
-        <p>Stream data in real time. Only the new point is added, so you can follow what arrives.</p>
-    </div>
+    <div class="live-head"><h1>Live Data Visualization</h1></div>
 
-    <div class="live-layout">
+    <div class="live-layout" id="ldLayout">
     <aside class="live-side">
     <!-- Settings -->
     <div class="card live-controls-card">
@@ -210,6 +206,7 @@
     <!-- Live chart -->
     <div class="card live-chart-card">
         <div class="live-chart-head">
+            <button type="button" class="btn btn-secondary btn-sm" id="ldSideToggle">Hide settings</button>
             <div class="live-chart-title">
                 <h3 class="card-title">Live chart</h3>
                 <p class="live-status-line" id="liveStatusLine">Waiting for data...</p>
@@ -297,7 +294,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
-<link rel="stylesheet" href="{% static 'css/live_data.css' %}">
+<link rel="stylesheet" href="{% static 'css/live_data.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/file_viewer.css' %}">
 {% endblock %}
 
@@ -309,4 +306,18 @@
 <script src="{% static 'js/live_charts.js' %}"></script>
 <script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/live_data.js' %}"></script>
+<script>
+(function () {
+    var layout = document.getElementById('ldLayout'), button = document.getElementById('ldSideToggle');
+    if (!layout || !button) return;
+    function setHidden(hidden) {
+        layout.classList.toggle('ld-side-hidden', hidden);
+        button.textContent = hidden ? 'Show settings' : 'Hide settings';
+        try { localStorage.setItem('ldSideHidden', hidden ? '1' : '0'); } catch (e) { /* storage blocked */ }
+        window.dispatchEvent(new Event('resize'));      // chart re-measures its width
+    }
+    button.addEventListener('click', function () { setHidden(!layout.classList.contains('ld-side-hidden')); });
+    try { if (localStorage.getItem('ldSideHidden') === '1') setHidden(true); } catch (e) { /* storage blocked */ }
+})();
+</script>
 {% endblock %}

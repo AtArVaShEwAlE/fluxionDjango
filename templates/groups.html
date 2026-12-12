@@ -7,10 +7,7 @@
 
 {% block content %}
 <div class="container">
-    <div class="page-header">
-        <h1>Groups</h1>
-        <p>Share charts, reports and boards with your team</p>
-    </div>
+    <div class="gl-head"><h1>Groups</h1></div>
 
     {% if pending %}
     <div class="card gr-card gl-invites">
@@ -90,7 +87,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
-<link rel="stylesheet" href="{% static 'css/group_shell.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_shell.css' %}?v=3">
 {% endblock %}
 
 {% block extra_js %}

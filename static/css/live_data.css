@@ -675,3 +675,35 @@ body.page-app.page-live-data .live-main #liveChart {
     body.page-app.page-live-data .live-main .live-chart-card { height: auto; min-height: 0; }
     body.page-app.page-live-data .live-main .live-chart-container { flex: none; height: 60vh; min-height: 380px; }
 }
+
+
+/* ---------- Phase 31: full width like Create Chart (settings flat on the left edge, chart uses the rest) ---------- */
+body.page-live-data .main-content { padding-top: 0; padding-bottom: 0; }
+body.page-app.page-live-data .live-page { max-width: none; width: 100%; margin: 0; padding: 0; }
+
+body.page-app.page-live-data .live-head { text-align: center; padding: 0.9rem 1rem 0.7rem; border-bottom: 1px solid var(--pa-border); }
+body.page-app.page-live-data .live-head h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+
+body.page-app.page-live-data .live-layout { grid-template-columns: 360px minmax(0, 1fr); gap: 0; margin-bottom: 0; align-items: start; }
+body.page-app.page-live-data .live-layout.ld-side-hidden { grid-template-columns: minmax(0, 1fr); }
+body.page-app.page-live-data .live-layout.ld-side-hidden .live-side { display: none; }
+
+body.page-app.page-live-data .live-side { position: sticky; top: 70px; max-height: calc(100vh - 70px); overflow-y: auto;
+                                           background: #ffffff; border-right: 1px solid var(--pa-border); }
+body.page-app.page-live-data .live-side .live-controls-card { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+body.page-app.page-live-data .live-side .live-section:last-of-type { border-bottom: 0; }
+body.page-app.page-live-data .live-side .chart-guide { margin: 0; border-radius: 0; }
+
+body.page-app.page-live-data .live-main { position: static; padding: 0.75rem; background: var(--pa-bg-soft); min-height: calc(100vh - 70px); }
+body.page-app.page-live-data .live-main .live-chart-card { height: calc(100vh - 140px); min-height: 520px; border-radius: 10px; }
+body.page-app.page-live-data .live-main .live-chart-container { margin: 0.75rem; }
+body.page-app.page-live-data .live-chart-head { gap: 0.6rem 0.9rem; }
+
+body.page-app.page-live-data .data-flow-card { margin: 0; border-radius: 0; border-width: 1px 0 0; box-shadow: none; }
+
+@media (max-width: 1100px) {
+    body.page-app.page-live-data .live-layout { grid-template-columns: minmax(0, 1fr); }
+    body.page-app.page-live-data .live-side { position: static; max-height: none; overflow: visible; border-right: 0; border-top: 1px solid var(--pa-border); }
+    body.page-app.page-live-data .live-main { min-height: 0; padding: 0.5rem; }
+}
+
