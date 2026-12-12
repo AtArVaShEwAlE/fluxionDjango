@@ -1,62 +1,110 @@
-// Landing page (Phase 30): feature filter, card tilt, and the Groups demo tabs. Runs after landing.js, touches no old code.
+// Landing page (Phase 30): feature grid (reveal, filter, tilt) + Groups demo tabs. Runs after landing.js, touches no old code.
 (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // ---------- feature filter ----------
-    var grid = document.querySelector('#features .lx-grid');
-    var bar = document.querySelector('.lx-filters');
-    if (grid && bar) {
-        var cards = Array.prototype.slice.call(grid.querySelectorAll('.lx-card'));
-        var buttons = Array.prototype.slice.call(bar.querySelectorAll('.lx-filter'));
-        var busy = null;
+    // ---------- feature grid ----------
+    var grid = document.querySelector('#features .lf-grid');
+    var bar = document.querySelector('#features .lf-filters');
+    if (grid) {
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.lf-card'));
+        var current = 'all';
+        var timer = null;
+        document.documentElement.classList.add('lf-js');
 
+        function cols() {
+            var n = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+            return n > 0 ? n : 1;
+        }
+        function visible() { return cards.filter(function (c) { return !c.classList.contains('lf-off'); }); }
+        function reveal(c) {
+            var i = visible().indexOf(c);
+            c.style.setProperty('--i', i < 0 ? 0 : i % cols());
+            c.classList.add('lf-in');
+            setTimeout(function () { c.classList.add('lf-done'); }, 1000);
+        }
+
+        // reveal on scroll
+        if ('IntersectionObserver' in window && !reduce) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { reveal(en.target); io.unobserve(en.target); }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            cards.forEach(function (c) { io.observe(c); });
+        } else {
+            cards.forEach(function (c) { c.classList.add('lf-in', 'lf-done'); });
+        }
+
+        // filter
         function apply(cat) {
-            clearTimeout(busy);
+            clearTimeout(timer);
+            current = cat;
             var show = [], hide = [];
             cards.forEach(function (c) {
                 var ok = cat === 'all' || c.getAttribute('data-cat') === cat;
                 (ok ? show : hide).push(c);
             });
-            hide.forEach(function (c) { if (!c.classList.contains('lx-off')) c.classList.add('lx-leave'); });
-            busy = setTimeout(function () {
-                hide.forEach(function (c) { c.classList.remove('lx-leave'); c.classList.add('lx-off'); });
+            var leaving = hide.filter(function (c) { return !c.classList.contains('lf-off'); });
+            if (!reduce) leaving.forEach(function (c) { c.classList.add('lf-leave'); });
+            timer = setTimeout(function () {
+                hide.forEach(function (c) { c.classList.remove('lf-leave', 'lf-pop'); c.classList.add('lf-off'); });
+                show.forEach(function (c) { c.classList.remove('lf-off', 'lf-leave', 'lf-pop'); });
                 show.forEach(function (c, i) {
-                    c.classList.remove('lx-off', 'lx-leave', 'lx-pop');
-                    c.classList.add('lx-in');                 // already revealed: never stay hidden by the scroll reveal
-                    c.style.setProperty('--pi', i);
-                    void c.offsetWidth;                       // restart the pop animation
-                    if (!reduce) c.classList.add('lx-pop');
+                    c.style.setProperty('--i', i % cols());
+                    c.classList.add('lf-in', 'lf-done');          // revealed cards never go back to hidden
                 });
-            }, hide.some(function (c) { return !c.classList.contains('lx-off'); }) && !reduce ? 190 : 0);
+                if (!reduce) {
+                    void grid.offsetWidth;                          // restart the pop animation
+                    show.forEach(function (c) {
+                        c.classList.add('lf-pop');
+                        c.addEventListener('animationend', function done(e) {
+                            if (e.animationName !== 'lf-pop') return;
+                            c.classList.remove('lf-pop');
+                            c.removeEventListener('animationend', done);
+                        });
+                    });
+                }
+            }, (!reduce && leaving.length) ? 190 : 0);
+        }
+        if (bar) {
+            var buttons = Array.prototype.slice.call(bar.querySelectorAll('.lf-filter'));
+            bar.addEventListener('click', function (e) {
+                var b = e.target.closest('.lf-filter');
+                if (!b) return;
+                buttons.forEach(function (x) {
+                    var on = x === b;
+                    x.classList.toggle('active', on);
+                    x.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                apply(b.getAttribute('data-filter'));
+            });
         }
 
-        bar.addEventListener('click', function (e) {
-            var b = e.target.closest('.lx-filter');
-            if (!b) return;
-            buttons.forEach(function (x) {
-                var on = x === b;
-                x.classList.toggle('active', on);
-                x.setAttribute('aria-pressed', on ? 'true' : 'false');
-            });
-            apply(b.getAttribute('data-filter'));
-        });
-
-        // ---------- tilt + spotlight (pointer devices only) ----------
-        if (!reduce && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+        // tilt + spotlight: events on the still outer card, transform on the inner .lf-in
+        if (fine && !reduce) {
             cards.forEach(function (c) {
-                c.addEventListener('pointermove', function (e) {
+                var raf = 0, px = 0, py = 0;
+                function paint() {
+                    raf = 0;
                     var r = c.getBoundingClientRect();
-                    var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                    var x = Math.min(1, Math.max(0, (px - r.left) / r.width));
+                    var y = Math.min(1, Math.max(0, (py - r.top) / r.height));
                     c.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
                     c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-                    c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg');
-                    c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg');
-                    c.classList.add('is-tilt');
+                    c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg');
+                    c.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg');
+                }
+                c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') c.classList.add('is-hover'); });
+                c.addEventListener('pointermove', function (e) {
+                    if (e.pointerType !== 'mouse') return;
+                    px = e.clientX; py = e.clientY;
+                    if (!raf) raf = requestAnimationFrame(paint);
                 });
                 c.addEventListener('pointerleave', function () {
-                    c.classList.remove('is-tilt');
-                    c.style.removeProperty('--rx');
-                    c.style.removeProperty('--ry');
+                    c.classList.remove('is-hover');
+                    c.style.setProperty('--rx', '0deg');
+                    c.style.setProperty('--ry', '0deg');
                 });
             });
         }

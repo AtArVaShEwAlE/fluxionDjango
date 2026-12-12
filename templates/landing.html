@@ -132,210 +132,149 @@
 </section>
 
 <!-- ============ Features ============ -->
-<section class="lx-section lx-soft" id="features">
-    <div class="lx-wrap">
-        <div class="ln-section-head" data-lx>
+<section class="lf-sec" id="features">
+    <div class="lf-wrap">
+        <header class="lf-head">
+            <span class="lf-eyebrow">Features</span>
             <h2>From a raw file to a finished dashboard</h2>
-            <p class="ln-section-sub">Everything below is in the app today, and every feature ships in the free plan.</p>
+            <p>Everything below is in the app today, and every feature ships in the free plan.</p>
+        </header>
+        <div class="lf-filters" role="group" aria-label="Filter features">
+            <button type="button" class="lf-filter active" data-filter="all" aria-pressed="true">All <span>16</span></button>
+            <button type="button" class="lf-filter" data-filter="build" aria-pressed="false">Build charts <span>6</span></button>
+            <button type="button" class="lf-filter" data-filter="share" aria-pressed="false">Share &amp; export <span>4</span></button>
+            <button type="button" class="lf-filter" data-filter="team" aria-pressed="false">Teamwork <span>5</span></button>
+            <button type="button" class="lf-filter" data-filter="live" aria-pressed="false">Live data <span>1</span></button>
         </div>
-        <div class="lx-filters" role="group" aria-label="Filter features" data-lx data-lx-delay="60">
-            <button type="button" class="lx-filter active" data-filter="all" aria-pressed="true">All <span>16</span></button>
-            <button type="button" class="lx-filter" data-filter="build" aria-pressed="false">Build charts</button>
-            <button type="button" class="lx-filter" data-filter="share" aria-pressed="false">Share &amp; export</button>
-            <button type="button" class="lx-filter" data-filter="team" aria-pressed="false">Teamwork</button>
-            <button type="button" class="lx-filter" data-filter="live" aria-pressed="false">Live data</button>
-        </div>
-        <div class="lx-grid">
-            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="0">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg></div>
-                <h3>Drag-and-drop upload</h3>
-                <p>Drop a CSV, XLSX or XLS file up to 16 MB. Columns, data types and a row preview appear straight away, with a per-column overview so you can spot gaps before you chart.</p>
+        <div class="lf-grid">
+            <article class="lf-card" data-cat="build">
+                <div class="lf-in">
+                    <span class="lf-tag">Build</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg></div>
+                    <h3>Drag-and-drop upload</h3>
+                    <p>Drop a CSV, XLSX or XLS file up to 16 MB. Columns, data types and a row preview appear straight away, with a per-column overview so you can spot gaps before you chart.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="80">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 12h8"/><path d="M10 18h4"/></svg></div>
-                <h3>Clean columns first</h3>
-                <p>Rename messy headers or drop columns you don't need. Dropped columns stay out of every future chart built from that dataset.</p>
+            <article class="lf-card" data-cat="build">
+                <div class="lf-in">
+                    <span class="lf-tag">Build</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 12h8"/><path d="M10 18h4"/></svg></div>
+                    <h3>Clean columns first</h3>
+                    <p>Rename messy headers or drop columns you don't need. Dropped columns stay out of every future chart built from that dataset.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="160">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
-                <h3>30 chart types</h3>
-                <p>Bar, line, pie and scatter, up to Gantt, gauge, pivot tables, heatmaps, box plots, Sankey, sunburst and Marimekko. Eight groups, and you can switch type without re-uploading.</p>
+            <article class="lf-card" data-cat="build">
+                <div class="lf-in">
+                    <span class="lf-tag">Build</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
+                    <h3>30 chart types</h3>
+                    <p>Bar, line, pie and scatter, up to Gantt, gauge, pivot tables, heatmaps, box plots, Sankey, sunburst and Marimekko. Eight groups, and you can switch type without re-uploading.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="0">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/></svg></div>
-                <h3>Make it look right</h3>
-                <p>The Customise panel covers titles, legend position, axis titles, gridlines, font size, your own series colours and smooth or straight lines.</p>
+            <article class="lf-card" data-cat="build">
+                <div class="lf-in">
+                    <span class="lf-tag">Build</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/></svg></div>
+                    <h3>Make it look right</h3>
+                    <p>The Customise panel covers titles, legend position, axis titles, gridlines, font size, your own series colours and smooth or straight lines.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="80">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
-                <h3>Save, search, edit</h3>
-                <p>Every chart lives in My Charts. Search by title, sort by date, and reopen any chart later to change columns, type or colours.</p>
+            <article class="lf-card" data-cat="build">
+                <div class="lf-in">
+                    <span class="lf-tag">Build</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
+                    <h3>Save, search, edit</h3>
+                    <p>Every chart lives in My Charts. Search by title, sort by date, and reopen any chart later to change columns, type or colours.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="160">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
-                <h3>Reports</h3>
-                <p>Bundle several saved charts into one report behind a single shareable link. Good for a weekly summary or a client update.</p>
+            <article class="lf-card" data-cat="share">
+                <div class="lf-in">
+                    <span class="lf-tag">Share</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+                    <h3>Reports</h3>
+                    <p>Bundle several saved charts into one report behind a single shareable link. Good for a weekly summary or a client update.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="0">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></div>
-                <h3>Boards</h3>
-                <p>Arrange charts in one grid with small, medium or large tiles. Refresh on demand or on a timer, then download the board as PNG or PDF.</p>
+            <article class="lf-card" data-cat="share">
+                <div class="lf-in">
+                    <span class="lf-tag">Share</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></div>
+                    <h3>Boards</h3>
+                    <p>Arrange charts in one grid with small, medium or large tiles. Refresh on demand or on a timer, then download the board as PNG or PDF.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="live" data-tag="Live" data-lx data-lx-delay="80">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
-                <h3>Live Charts</h3>
-                <p>Stream data into 17 chart types, including line, bar, gauge, table and box plot, from simulated data, one of your datasets or an API endpoint that returns JSON.</p>
+            <article class="lf-card" data-cat="live">
+                <div class="lf-in">
+                    <span class="lf-tag">Live</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
+                    <h3>Live Charts</h3>
+                    <p>Stream data into 17 chart types, including line, bar, gauge, table and box plot, from simulated data, one of your datasets or an API endpoint that returns JSON.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="160">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></div>
-                <h3>Share and embed</h3>
-                <p>One public link per chart, report or board. Unshare any time, embed charts and reports with an iframe, and export charts as PNG or PDF with a white or transparent background.</p>
+            <article class="lf-card" data-cat="share">
+                <div class="lf-in">
+                    <span class="lf-tag">Share</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></div>
+                    <h3>Share and embed</h3>
+                    <p>One public link per chart, report or board. Unshare any time, embed charts and reports with an iframe, and export charts as PNG or PDF with a white or transparent background.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="0">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-                <h3>Groups with roles</h3>
-                <p>Create a group for your team and invite people with a link or by username. Give each person a role: owner, admin, member or viewer, and change it any time.</p>
+            <article class="lf-card" data-cat="team">
+                <div class="lf-in">
+                    <span class="lf-tag">Team</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <h3>Groups with roles</h3>
+                    <p>Create a group for your team and invite people with a link or by username. Give each person a role: owner, admin, member or viewer, and change it any time.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="80">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-                <h3>Group chat</h3>
-                <p>Every group has its own chat. Mention teammates with @username, see unread badges on the Groups page and in the menu, and follow an activity feed of everything shared.</p>
+            <article class="lf-card" data-cat="team">
+                <div class="lf-in">
+                    <span class="lf-tag">Team</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                    <h3>Group chat</h3>
+                    <p>Every group has its own chat. Mention teammates with @username, see unread badges on the Groups page and in the menu, and follow an activity feed of everything shared.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="160">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></div>
-                <h3>Share with permissions</h3>
-                <p>Share a chart to a group as view only, make-a-copy or can-edit. Members discuss each chart in its own comment thread, right beside it.</p>
+            <article class="lf-card" data-cat="team">
+                <div class="lf-in">
+                    <span class="lf-tag">Team</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></div>
+                    <h3>Share with permissions</h3>
+                    <p>Share a chart to a group as view only, make-a-copy or can-edit. Members discuss each chart in its own comment thread, right beside it.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="0">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div>
-                <h3>Edit history and restore</h3>
-                <p>When a teammate edits a shared chart, every version is saved. Open the history, compare, and restore an older version in one click.</p>
+            <article class="lf-card" data-cat="team">
+                <div class="lf-in">
+                    <span class="lf-tag">Team</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div>
+                    <h3>Edit history and restore</h3>
+                    <p>When a teammate edits a shared chart, every version is saved. Open the history, compare, and restore an older version in one click.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="build" data-tag="Build" data-lx data-lx-delay="80">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></div>
-                <h3>Filters and slicers</h3>
-                <p>Save up to three filters inside a chart, and add slicers to a board so viewers can narrow every chart at once without touching your data file.</p>
+            <article class="lf-card" data-cat="build">
+                <div class="lf-in">
+                    <span class="lf-tag">Build</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></div>
+                    <h3>Filters and slicers</h3>
+                    <p>Save up to three filters inside a chart, and add slicers to a board so viewers can narrow every chart at once without touching your data file.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="share" data-tag="Share" data-lx data-lx-delay="160">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 6 4-6 4Z"/></svg></div>
-                <h3>Animated export</h3>
-                <p>Give charts an entrance animation, pick a colour scheme or a look preset, then export as PNG, PDF, GIF or video with a white or transparent background.</p>
+            <article class="lf-card" data-cat="share">
+                <div class="lf-in">
+                    <span class="lf-tag">Share</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 6 4-6 4Z"/></svg></div>
+                    <h3>Animated export</h3>
+                    <p>Give charts an entrance animation, pick a colour scheme or a look preset, then export as PNG, PDF, GIF or video with a white or transparent background.</p>
+                </div>
             </article>
-            <article class="lx-card" data-cat="team" data-tag="Team" data-lx data-lx-delay="0">
-                <div class="lx-card-ico"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
-                <h3>Team reports and boards</h3>
-                <p>Build a report or a board from the charts your group shared. Everyone in the group can open and download it, and you can add a public link when you need one.</p>
+            <article class="lf-card" data-cat="team">
+                <div class="lf-in">
+                    <span class="lf-tag">Team</span>
+                    <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+                    <h3>Team reports and boards</h3>
+                    <p>Build a report or a board from the charts your group shared. Everyone in the group can open and download it, and you can add a public link when you need one.</p>
+                </div>
             </article>
-        </div>
-    </div>
-</section>
-
-<!-- ============ How it works ============ -->
-<section class="lx-section" id="how-it-works">
-    <div class="lx-wrap">
-        <div class="ln-section-head" data-lx>
-            <h2>From file to link in four steps</h2>
-            <p class="ln-section-sub">No account setup, no data modelling, no waiting on anyone. Most people finish all four on their first visit.</p>
-        </div>
-        <ol class="lx-steps" id="lxSteps" data-lx>
-            <li class="lx-step"><span class="lx-step-num">1</span><h3>Upload</h3><p>Drop a CSV or Excel file and preview the rows and columns right away.</p></li>
-            <li class="lx-step"><span class="lx-step-num">2</span><h3>Build</h3><p>Pick a chart type and columns, then adjust titles, colours and legends.</p></li>
-            <li class="lx-step"><span class="lx-step-num">3</span><h3>Save</h3><p>Keep the chart in My Charts and edit it whenever the data changes.</p></li>
-            <li class="lx-step"><span class="lx-step-num">4</span><h3>Share</h3><p>Send one link for a chart, a report or a board. Unshare whenever you like.</p></li>
-        </ol>
-    </div>
-</section>
-
-<!-- ============ Boards ============ -->
-<section class="lx-section lx-soft">
-    <div class="lx-wrap lx-split">
-        <div class="lx-split-copy" data-lx>
-            <h2>Dashboards that keep themselves fresh</h2>
-            <p>Pick saved charts, give each tile a size, put them in order and choose how often the board refreshes: manual, every 30 seconds, every minute or every 5 minutes.</p>
-            <ul class="lx-list">
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Small, medium and large tiles in a 12-column grid</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Refresh on demand or on a timer</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Download the whole board as PNG or PDF</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Share it with one public link</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Filter every chart on the board with up to 3 slicers</li>
-            </ul>
-        </div>
-        <div class="lx-board" id="lxBoard" data-lx data-lx-delay="120" aria-hidden="true">
-            <div class="lx-board-bar">
-                <span class="lx-board-title">Sales overview</span>
-                <span class="lx-board-status" id="lxBoardStatus"><span class="lx-spin"></span><span class="lx-board-status-text">Auto-refresh &middot; 30 s</span></span>
-            </div>
-            <div class="lx-board-grid">
-                <div class="lx-tile lx-tile-s"><span class="lx-tile-t">Revenue</span><div class="lx-mini"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div class="lx-tile lx-tile-s"><span class="lx-tile-t">Orders</span><div class="lx-mini"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div class="lx-tile lx-tile-s"><span class="lx-tile-t">Returns</span><div class="lx-mini"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div class="lx-tile lx-tile-m"><span class="lx-tile-t">By region</span><div class="lx-mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div class="lx-tile lx-tile-m"><span class="lx-tile-t">Top products</span><div class="lx-mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div class="lx-tile lx-tile-l"><span class="lx-tile-t">Monthly trend</span><div class="lx-mini lx-mini-wide"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============ Live ============ -->
-<section class="lx-section lx-live-sec">
-    <div class="lx-wrap lx-split lx-split-rev">
-        <div class="lx-live" data-lx aria-hidden="true">
-            <div class="lx-live-bar"><span class="lx-live-dot"></span><span>Streaming</span><span class="lx-live-val" id="lxLiveVal">--</span></div>
-            <svg class="lx-live-svg" viewBox="0 0 600 200" preserveAspectRatio="none" id="lxLiveSvg">
-                <defs><linearGradient id="lxLiveGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34C08D" stop-opacity=".45"/><stop offset="1" stop-color="#34C08D" stop-opacity="0"/></linearGradient></defs>
-                <g class="lx-live-grid"><line x1="0" x2="600" y1="50" y2="50"/><line x1="0" x2="600" y1="100" y2="100"/><line x1="0" x2="600" y1="150" y2="150"/></g>
-                <path id="lxLiveArea" class="lx-live-area" d=""/>
-                <path id="lxLiveLine" class="lx-live-line" d=""/>
-            </svg>
-            <div class="lx-live-foot"><span>Points: <strong id="lxLiveN">0</strong></span><span>Average: <strong id="lxLiveAvg">--</strong></span></div>
-        </div>
-        <div class="lx-split-copy" data-lx data-lx-delay="120">
-            <h2>Watch your data move in real time</h2>
-            <p>Start with built-in simulated data, stream a column from one of your own datasets, or poll an API endpoint that returns JSON. Choose from 17 chart types, including line, bar, gauge, table and box plot, then set the update interval, the number of points and the colour scheme.</p>
-            <ul class="lx-list">
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Update interval from 100 ms to 5 seconds</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pause, resume, clear and export an image</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Record a sharp video of the live chart, up to 3 minutes</li>
-                <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Point it at your own API with a JSON value path</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-<!-- ============ Share + privacy ============ -->
-<section class="lx-section">
-    <div class="lx-wrap">
-        <div class="ln-section-head" data-lx>
-            <h2>Share the chart, not your spreadsheet</h2>
-            <p class="ln-section-sub">People you share with see the finished chart. Your uploaded file and raw rows stay with you.</p>
-        </div>
-        <div class="lx-flow" data-lx data-lx-delay="100" aria-hidden="true">
-            <div class="lx-node"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><strong>Your dataset</strong><span>Private to your account</span></div>
-            <div class="lx-pipe"><span class="lx-packet"></span></div>
-            <div class="lx-node"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><strong>Your chart</strong><span>Summarised data only</span></div>
-            <div class="lx-pipe"><span class="lx-packet lx-packet-2"></span></div>
-            <div class="lx-node"><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg><strong>Public link</strong><span>View only, no login</span></div>
-        </div>
-        <ul class="lx-trio">
-            <li class="lx-trio-item" data-lx data-lx-delay="0"><strong>No raw rows leave</strong><span>Viewers get only what each chart needs. They can't download the uploaded file or change anything.</span></li>
-            <li class="lx-trio-item" data-lx data-lx-delay="80"><strong>Unshare in one click</strong><span>Switch a link off and it stops working straight away, along with any embeds.</span></li>
-            <li class="lx-trio-item" data-lx data-lx-delay="160"><strong>Embed anywhere</strong><span>Charts and reports come with an iframe snippet you can paste into any web page.</span></li>
-        </ul>
-    </div>
-</section>
-
-<!-- ============ Use cases ============ -->
-<section class="lx-section lx-soft">
-    <div class="lx-wrap">
-        <div class="ln-section-head" data-lx>
-            <h2>Whatever your spreadsheet is hiding</h2>
-        </div>
-        <div class="lx-uses">
-            <div class="lx-use" data-lx data-lx-delay="0"><h3>Weekly summaries</h3><p>Bundle the week's charts into one report and send a single link.</p></div>
-            <div class="lx-use" data-lx data-lx-delay="80"><h3>Client updates</h3><p>Share a clean public page instead of attaching a spreadsheet.</p></div>
-            <div class="lx-use" data-lx data-lx-delay="160"><h3>Team boards</h3><p>Put the numbers everyone checks on one board that refreshes itself.</p></div>
-            <div class="lx-use" data-lx data-lx-delay="240"><h3>Quick data checks</h3><p>Drop in a file, scan the column overview and chart whatever looks odd.</p></div>
         </div>
     </div>
 </section>
