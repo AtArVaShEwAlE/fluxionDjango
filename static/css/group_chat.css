@@ -38,3 +38,10 @@ body.page-group-detail .gc-viewer { margin: 0; padding: .9rem 1.5rem; border-top
     body.page-group-detail .gc-del { opacity: 1; }
     body.page-group-detail .gc-composer { padding: .6rem .75rem; }
 }
+
+/* Phase 31: chat fills the taller full-width layout */
+body.page-group-detail .gc-thread { height: calc(100vh - 320px); min-height: 380px; }
+@media (max-width: 600px) {
+    body.page-group-detail .gc-thread { height: calc(100vh - 340px); }
+}
+
