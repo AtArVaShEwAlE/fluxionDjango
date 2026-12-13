@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import activity, group_items, services, unread
+from . import activity, group_items, live_boards, services, unread
 from .models import (INVITE_ROLES, LINK_MAX_USES, MAX_DESC, MAX_NAME, MAX_OPEN_LINKS, MAX_OWNED,
                      RANK, ROLE_OWNER, ChartShare, Group, GroupInvite, Membership)
 
@@ -113,6 +113,7 @@ def group_detail(request, group_id):
     ctx['item_sections'] = [{'kind': k, 'label': lab, 'rows': group_items.group_list(group, k, request.user, my_role)}
                             for k, lab in (('report', 'Reports'), ('board', 'Boards'))]
     ctx['can_build'] = my_role in group_items.BUILD_ROLES
+    ctx['live_boards'] = live_boards.group_list(group, request.user, my_role)
     mine_all = list(Membership.objects.filter(user=request.user).select_related('group').order_by('group__name'))
     rail_unread = unread.totals(request.user, mine_all)
     ctx['rail'] = [{'id': m.group_id, 'name': m.group.name, 'current': m.group_id == group.id,

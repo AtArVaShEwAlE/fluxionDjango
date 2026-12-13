@@ -90,6 +90,8 @@ def drop_shares(group_id, user_id):
     Items made in the group stay (they belong to the group)."""
     GroupReport.objects.filter(group_id=group_id, created_by_id=user_id, report__isnull=False).delete()
     GroupBoard.objects.filter(group_id=group_id, created_by_id=user_id, board__isnull=False).delete()
+    from . import live_boards
+    live_boards.drop_shares(group_id, user_id)
 
 
 def can_manage(item, role, user):

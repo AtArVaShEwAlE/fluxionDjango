@@ -128,7 +128,26 @@
         <div class="gr-foot"><a href="{% url 'group_build' group.id sec.kind %}" class="btn btn-primary btn-sm">Make a {{ sec.kind }} from shared charts</a></div>
         {% endif %}
     </section>
+        <button type="button" class="gd-tab" role="tab" data-tab="liveboards">Live boards <span class="gd-n">{{ live_boards|length }}</span></button>
     {% endfor %}
+
+    <section class="card gr-card gd-panel" data-panel="liveboards" role="tabpanel" hidden>
+        <div class="card-header"><h3 class="card-title">Live boards ({{ live_boards|length }})</h3></div>
+        {% for lb in live_boards %}
+        <div class="gr-row">
+            <div class="gr-row-main">
+                <strong>{{ lb.title }}</strong>
+                <span class="gr-sub">{{ lb.count }} live chart{{ lb.count|pluralize }} &middot; shared by {{ lb.by }}</span>
+            </div>
+            <div class="gr-row-acts">
+                <a href="{% url 'group_live_board' group.id lb.id %}" class="btn btn-primary btn-sm">Watch live</a>
+                {% if lb.can_remove %}<button type="button" class="btn btn-danger btn-sm" data-live-remove="{{ lb.id }}">Remove</button>{% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="gr-sub">No live boards shared yet. Open Live Board, save a board and choose Share to group.</p>
+        {% endfor %}
+    </section>
 
     <section class="card gr-card gd-panel" id="grActivity" data-group="{{ group.id }}" data-panel="activity" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">Activity <span class="gr-sub" id="grActivityNew"></span></h3></div>
@@ -211,6 +230,7 @@
 {% block extra_js %}
 <script src="{% static 'js/groups.js' %}"></script>
 <script src="{% static 'js/group_live.js' %}"></script>
+<script src="{% static 'js/group_live_boards.js' %}"></script>
 <script src="{% static 'js/group_ui.js' %}"></script>
 <script src="{% static 'js/group_chat.js' %}"></script>
 {% endblock %}

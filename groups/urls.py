@@ -1,7 +1,6 @@
 from django.urls import path
 
-from . import chart_edit, chat, discuss, group_items, public_items, sharing, unread, views
-
+from . import chart_edit, chat, discuss, group_items, live_boards, public_items, sharing, unread, views
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
     path('create-group', views.create_group, name='create_group'),
@@ -68,5 +67,11 @@ urlpatterns = [
     path('public-group/report/<str:token>', public_items.public_report, name='public_group_report'),
     path('public-group/board/<str:token>', public_items.public_board, name='public_group_board'),
     path('public-group-data/<str:kind>/<str:token>/<int:chart_id>', public_items.public_data, name='public_group_data'),
+    # Phase 31D: live boards in groups
+    path('live-board-group-shares/<int:canvas_id>', live_boards.live_board_group_options, name='live_board_group_options'),
+    path('share-live-board-group/<int:canvas_id>', live_boards.share_live_board_group, name='share_live_board_group'),
+    path('unshare-live-board-group/<int:canvas_id>', live_boards.unshare_live_board_group, name='unshare_live_board_group'),
+    path('group-live-remove/<int:group_id>/<int:item_id>', live_boards.live_remove, name='group_live_remove'),
+    path('group/<int:group_id>/live/<int:item_id>', live_boards.group_live_board, name='group_live_board'),
 ]
 

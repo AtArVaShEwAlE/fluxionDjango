@@ -282,3 +282,18 @@ class GroupMessage(models.Model):
  
     def __str__(self):
         return f'message {self.pk} in group {self.group_id}'
+
+class GroupLiveBoard(models.Model):
+    """A saved Live Board shared to a group (Phase 31D). View only: members watch it run."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='group_live_boards')
+    canvas = models.ForeignKey('streaming.LiveCanvas', on_delete=models.CASCADE, related_name='group_shares')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name='group_live_boards_made')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'canvas'], name='uniq_group_live_board')]
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'live board {self.canvas_id} in group {self.group_id}'
