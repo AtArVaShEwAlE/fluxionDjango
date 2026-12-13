@@ -609,6 +609,14 @@
         $('lbClear').addEventListener('click', function () { state.controllers.forEach(function (c) { if (c) c.clear(); }); });
         window.addEventListener('beforeunload', function (e) { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
+        window.LiveBoard = {                       // read-only hook for live_board_export.js
+            controllers: function () { return state.controllers; },
+            title: function () { return state.canvas.title; },
+            panelCount: function () { return state.canvas.panels.length; },
+            running: function () { return state.running; },
+            hasData: function () { return state.controllers.some(function (c) { return c && c.hasData(); }); }
+        };
+
         wireSocket();
         refreshButtons();
         newBoard();

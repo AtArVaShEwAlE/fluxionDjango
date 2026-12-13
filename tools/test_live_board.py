@@ -39,6 +39,9 @@ try:
     body = r.content.decode()
     check('page ok', r.status_code, 200)
     check('has grid + builder ids', all(i in body for i in ('id="lbGrid"', 'id="lbSave"', 'id="lbPAdd"', 'id="lbSForm"')), True)
+    check('has export controls', all(i in body for i in ('id="lbExportFmt"', 'id="lbExportBtn"', 'id="lbExportMsg"')), True)
+    check('export formats offered', all(('value="%s"' % f) in body for f in ('png', 'jpeg', 'pdf', 'gif', 'video')), True)
+    check('loads export scripts', all(n in body for n in ('live_board_export.js', 'live_record.js', 'chart_anim_export.js')), True)
     check('has csrf token input', 'name="csrfmiddlewaretoken"' in body, True)
     check('loads board js + css', ('live_board.js' in body, 'live_board.css' in body, 'live_socket.js' in body, 'live_charts.js' in body), [(True, True, True, True)])
     check('own dataset listed', 'mine-sales.csv' in body, True)
@@ -47,7 +50,7 @@ try:
     check('markup in dataset name is escaped', ('</script><b>x' in body, 'a<b' in body), [(False, False)])
     check('page ok for user without datasets', (lambda c: (c.force_login(uc), c.get('/live-board').status_code)[1])(Client(**H)), 200)
     check('old live page still ok', a.get('/live-data').status_code, 200)
-    for rel in ('static/js/live_board.js', 'static/css/live_board.css'):
+    for rel in ('static/js/live_board.js', 'static/js/live_board_export.js', 'static/js/live_record.js', 'static/js/chart_anim_export.js', 'static/css/live_board.css'):
         check('file exists: ' + rel, os.path.exists(os.path.join(settings.BASE_DIR, rel)), True)
 finally:
     User.objects.filter(username__startswith='zz_test_lb').delete()
