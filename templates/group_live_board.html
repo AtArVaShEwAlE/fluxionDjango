@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ board_json.title }} - {{ group.name }} - Fluxion{% endblock %}
+
+{% block body_class %}page-app page-live-board page-group-live{% endblock %}
+
+{% block content %}
+<div class="container lb-page">
+    <div class="lb-head"><h1>{{ board_json.title }}</h1></div>
+
+    <div class="lb-layout lb-side-hidden" id="lbLayout">
+        <section class="lb-main">
+            <div class="lb-toolbar">
+                <a href="{% url 'group_detail' group.id %}#liveboards" class="btn btn-secondary btn-sm">Back to {{ group.name }}</a>
+                <div class="status-indicator">
+                    <span class="status-dot" id="lbDot"></span>
+                    <span id="lbStatus">Connecting...</span>
+                </div>
+                <div class="lb-row">
+                    <button type="button" class="btn btn-primary btn-sm" id="lbStart" disabled>Watch</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbStop" disabled>Pause</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbClear">Clear charts</button>
+                </div>
+                <div class="lb-row lb-export">
+                    <select id="lbExportFmt" class="form-select lb-sel" aria-label="Export format">
+                        <option value="png">PNG image</option>
+                        <option value="jpeg">JPEG image</option>
+                        <option value="pdf">PDF</option>
+                        <option value="gif">GIF (records live)</option>
+                        <option value="video">Video (records live)</option>
+                    </select>
+                    <select id="lbExportSecs" class="form-select lb-sel" aria-label="GIF length" hidden>
+                        <option value="5">5 s</option>
+                        <option value="10" selected>10 s</option>
+                        <option value="15">15 s</option>
+                    </select>
+                    <label class="lb-check" id="lbWhiteWrap"><input type="checkbox" id="lbWhite" checked> White background</label>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbExportBtn">Export</button>
+                </div>
+                <div class="lb-chips" id="lbChips"></div>
+            </div>
+            <p class="lb-msg" id="lbWho">Shared by {{ by }}. View only. Everyone watching sees the same live data, and only one request per source is made however many people watch.</p>
+            <p class="lb-msg lb-bad" id="lbRunMsg" role="alert"></p>
+            <p class="lb-msg" id="lbExportMsg" role="status"></p>
+            <div class="lb-empty" id="lbEmpty" hidden>This board has no panels.</div>
+            <div class="lb-grid" id="lbGrid"></div>
+        </section>
+    </div>
+</div>
+{{ board_json|json_script:"glbData" }}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/live_data.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/live_board.css' %}?v=3">
+{% endblock %}
+
+{% block extra_js %}
+{% include 'partials/chart_scripts.html' %}
+<script src="{% static 'js/live_socket.js' %}"></script>
+<script src="{% static 'js/live_charts.js' %}"></script>
+<script src="{% static 'js/group_live_board.js' %}"></script>
+<script src="{% static 'js/live_record.js' %}"></script>
+<script src="{% static 'js/chart_anim_export.js' %}"></script>
+<script src="{% static 'js/live_board_export.js' %}"></script>
+{% endblock %}

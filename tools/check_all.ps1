@@ -20,5 +20,7 @@ python tools\test_live_fetch.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_live_runner.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_live_consumer.py 2>$null | Select-String 'FAIL|checks,'
 python tools\test_live_board.py 2>$null | Select-String 'FAIL|checks,'
+python tools\test_live_hub.py 2>$null | Select-String 'FAIL|checks,'
+python tools\test_live_share.py 2>$null | Select-String 'FAIL|checks,'
 Select-String -Path templates\*.html,templates\*\*.html -Pattern 'width="28"height|<pathd|<circlecx|<rectx|<polygonp|%\}/\*\*'
 git status --short

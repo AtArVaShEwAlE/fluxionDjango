@@ -612,6 +612,7 @@
         window.LiveBoard = {                       // read-only hook for live_board_export.js
             controllers: function () { return state.controllers; },
             title: function () { return state.canvas.title; },
+            canvasId: function () { return state.canvas.id; },
             panelCount: function () { return state.canvas.panels.length; },
             running: function () { return state.running; },
             hasData: function () { return state.controllers.some(function (c) { return c && c.hasData(); }); }

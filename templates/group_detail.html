@@ -35,6 +35,7 @@
         <button type="button" class="gd-tab" role="tab" data-tab="charts">Shared charts <span class="gd-n">{{ shares|length }}</span></button>
         {% for sec in item_sections %}
         <button type="button" class="gd-tab" role="tab" data-tab="{{ sec.kind }}s">{{ sec.label }} <span class="gd-n">{{ sec.rows|length }}</span></button>
+        <button type="button" class="gd-tab" role="tab" data-tab="liveboards">Live boards <span class="gd-n">{{ live_boards|length }}</span></button>
         {% endfor %}
         <button type="button" class="gd-tab" role="tab" data-tab="activity">Activity</button>
         {% if can_invite %}<button type="button" class="gd-tab" role="tab" data-tab="invite">Invite people</button>{% endif %}
@@ -128,7 +129,6 @@
         <div class="gr-foot"><a href="{% url 'group_build' group.id sec.kind %}" class="btn btn-primary btn-sm">Make a {{ sec.kind }} from shared charts</a></div>
         {% endif %}
     </section>
-        <button type="button" class="gd-tab" role="tab" data-tab="liveboards">Live boards <span class="gd-n">{{ live_boards|length }}</span></button>
     {% endfor %}
 
     <section class="card gr-card gd-panel" data-panel="liveboards" role="tabpanel" hidden>

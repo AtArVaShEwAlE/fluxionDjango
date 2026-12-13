@@ -13,6 +13,7 @@ from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from datasets.models import Dataset
 from datasets.services import load_dataframe
 
+from .hub import hub
 from .models import LiveSource
 from .runner import build_dataset_rows, run_source
 from .services import extract_json_value, fetch_json, is_allowed_api_url
@@ -62,12 +63,15 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
         'stop_stream': 'on_stop_stream',
         'start_source': 'on_start_source',      # Phase 31B: saved LiveSource (canvas)
         'stop_source': 'on_stop_source',
+        'watch_board': 'on_watch_board',        # Phase 31D: a group member watches a shared live board
+        'unwatch_board': 'on_unwatch_board',
     }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.tasks = {}      # session_id -> running asyncio.Task
         self.joined = set()  # channel-layer group names this connection joined
+        self.watching = set()  # source ids this connection watches through the shared hub (31D)
 
     # ---------- connection lifecycle ----------
 
@@ -81,6 +85,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
         await self.emit('connection_response', {'status': 'connected'})
 
     async def disconnect(self, code):
+        await self.stop_watching()
         for task in list(self.tasks.values()):
             task.cancel()
         self.tasks.clear()
@@ -307,6 +312,80 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
             await self.channel_layer.group_discard(group, self.channel_name)
             self.joined.discard(group)
         await self.emit('source_stopped', {'source_id': source_id})
+
+    # ---------- Phase 31D: watch a live board shared to a group ----------
+
+    @database_sync_to_async
+    def get_watch_plan(self, group_id, item_id):
+        """Members only. {source_id: cfg} for every source of the shared board, or (None, error)."""
+        from groups import services
+        from groups.models import GroupLiveBoard
+        if services.get_membership(self.user, group_id) is None:
+            return None, 'Board not found'
+        item = GroupLiveBoard.objects.filter(pk=item_id, group_id=group_id).select_related('canvas').first()
+        if item is None:
+            return None, 'Board not found'
+        plan = {}
+        for panel in item.canvas.panels.select_related('source__dataset'):
+            source = panel.source
+            if source.id in plan:
+                continue
+            plan[source.id] = {
+                'id': source.id, 'kind': source.kind, 'url': source.url, 'label_path': source.label_path,
+                'fields': source.value_fields, 'poll_seconds': source.poll_seconds, 'dataset': source.dataset,
+            }
+        return plan, None
+
+    async def stop_watching(self):
+        for source_id in list(self.watching):
+            hub.unsubscribe(source_id, self)
+            group = hub.group(source_id)
+            if group in self.joined:
+                await self.channel_layer.group_discard(group, self.channel_name)
+                self.joined.discard(group)
+        self.watching.clear()
+
+    async def on_watch_board(self, data):
+        group_id, item_id = data.get('group_id'), data.get('item_id')
+        if any(isinstance(v, bool) or not isinstance(v, int) for v in (group_id, item_id)):
+            await self.emit('board_error', {'message': 'group_id and item_id must be whole numbers'})
+            return
+        await self.stop_watching()                       # one board per connection
+        plan, error = await self.get_watch_plan(group_id, item_id)
+        if plan is None:
+            await self.emit('board_error', {'message': error})
+            return
+        started = []
+        for source_id, cfg in plan.items():
+            dataset = cfg.pop('dataset')
+            rows = None
+            if not hub.running(source_id):               # the first viewer prepares the data
+                if cfg['kind'] == 'api' and not await asyncio.to_thread(is_allowed_api_url, cfg['url']):
+                    await self.source_problem(source_id, 'API URL is not allowed')
+                    continue
+                if cfg['kind'] == 'dataset':
+                    try:
+                        rows = await asyncio.to_thread(build_dataset_rows, dataset, cfg['label_path'], cfg['fields'])
+                    except ValueError as exc:
+                        await self.source_problem(source_id, str(exc))
+                        continue
+                    except Exception:
+                        logger.exception('Could not load dataset for shared source %s', source_id)
+                        await self.source_problem(source_id, 'Dataset file could not be loaded')
+                        continue
+            group = hub.group(source_id)
+            await self.channel_layer.group_add(group, self.channel_name)
+            self.joined.add(group)
+            hub.subscribe(source_id, self, cfg, rows, self.channel_layer)
+            self.watching.add(source_id)
+            for point in hub.recent(source_id):          # recent history for a late viewer
+                await self.emit('source_point', {'source_id': source_id, 'data': point['data'], 'seq': point['seq']})
+            started.append(source_id)
+        await self.emit('board_watching', {'item_id': item_id, 'sources': started})
+
+    async def on_unwatch_board(self, data):
+        await self.stop_watching()
+        await self.emit('board_unwatched', {})
 
     # ---------- background streams ----------
 

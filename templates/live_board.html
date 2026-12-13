@@ -26,6 +26,7 @@
                     <button type="button" class="btn btn-primary btn-sm" id="lbSave">Save board</button>
                     <button type="button" class="btn btn-secondary btn-sm" id="lbNew">New</button>
                     <button type="button" class="btn btn-secondary btn-sm" id="lbDelete">Delete</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="lbShare">Share to group</button>
                 </div>
                 <p class="lb-msg" id="lbBoardMsg" role="status"></p>
             </div>
@@ -194,8 +195,9 @@
 {% include 'partials/chart_scripts.html' %}
 <script src="{% static 'js/live_socket.js' %}"></script>
 <script src="{% static 'js/live_charts.js' %}"></script>
-<script src="{% static 'js/live_board.js' %}?v=3"></script>
+<script src="{% static 'js/live_board.js' %}?v=4"></script>
 <script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/chart_anim_export.js' %}"></script>
 <script src="{% static 'js/live_board_export.js' %}"></script>
+<script src="{% static 'js/live_board_share.js' %}"></script>
 {% endblock %}
