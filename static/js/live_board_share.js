@@ -1,7 +1,6 @@
 // "Share to group" for a saved live board (Phase 31D). View only: members watch it run.
 (function () {
-    const button = document.getElementById('lbShare');
-    if (!button) return;
+    const button = document.getElementById('lbShare');          // Live Board page
     const meta = document.querySelector('meta[name="csrf-token"]');
     const csrf = meta ? meta.content : '';
     let styled = false;
@@ -113,9 +112,18 @@
         }
     }
 
-    button.addEventListener('click', function () {
-        const id = window.LiveBoard && window.LiveBoard.canvasId();
-        if (id === null || id === undefined) { alert('Save the board first, then share it.'); return; }
-        open(id, window.LiveBoard.title() || 'Live board');
+    if (button) {
+        button.addEventListener('click', function () {
+            const id = window.LiveBoard && window.LiveBoard.canvasId();
+            if (id === null || id === undefined) { alert('Save the board first, then share it.'); return; }
+            open(id, window.LiveBoard.title() || 'Live board');
+        });
+    }
+
+    document.addEventListener('click', function (e) {              // Boards page cards
+        const card = e.target.closest('[data-live-share]');
+        if (!card) return;
+        e.preventDefault();
+        open(Number(card.getAttribute('data-id')), card.getAttribute('data-title') || 'Live board');
     });
 })();

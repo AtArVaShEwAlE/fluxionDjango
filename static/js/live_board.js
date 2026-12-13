@@ -482,6 +482,16 @@
         renderChips();
     }
 
+    // from the Boards page "Run": start as soon as the socket is up (the connect handler starts every source)
+    function autoRun() {
+        if (!usedSourceIds().length) return;
+        if (socket.connected) { startAll(); return; }
+        state.running = true;
+        state.runs = {};
+        setStatus('streaming', 'Starting...');
+        refreshButtons();
+    }
+
     function allFinished() {
         const ids = usedSourceIds();
         return ids.length > 0 && ids.every(function (sid) { return state.runs[sid] && state.runs[sid].state === 'finished'; });
@@ -624,7 +634,11 @@
         Promise.all([loadSources(), loadCanvasList()]).then(function () {
             const wanted = Number(new URLSearchParams(window.location.search).get('canvas'));
             const first = state.canvases.find(function (c) { return c.id === wanted; }) || state.canvases[0];
-            if (first) return openBoard(first.id);
+            if (first) {
+                return openBoard(first.id).then(function () {
+                    if (new URLSearchParams(window.location.search).get('run') === '1' && first.id === wanted) autoRun();
+                });
+            }
         }).catch(function (err) { say('lbBoardMsg', err.message, true); });
     }
 

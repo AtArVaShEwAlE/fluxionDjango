@@ -22,7 +22,7 @@ function deleteBoard(btn, boardId) {
                 card.style.transform = 'scale(0)';
                 setTimeout(() => {
                     card.remove();
-                    if (document.querySelectorAll('.report-card').length === 0) {
+                    if (document.querySelectorAll('#boardsGrid .report-card').length === 0) {
                         window.location.reload();
                     }
                 }, 300);
@@ -93,7 +93,7 @@ async function renderBoardThumb(card) {
 
 function initBoardThumbs() {
     if (!window.FluxionThumbs) return;
-    document.querySelectorAll('.report-card').forEach(function (card) {
+    document.querySelectorAll('#boardsGrid .report-card').forEach(function (card) {
         FluxionThumbs.whenVisible(card, function () { renderBoardThumb(card); });
     });
 }
