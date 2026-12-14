@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import chart_edit, chat, discuss, group_items, live_boards, public_items, sharing, unread, views
+from . import chart_edit, chat, discuss, group_items, live_boards, public_items, sharing, unread, views, media
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
     path('create-group', views.create_group, name='create_group'),
@@ -73,5 +73,11 @@ urlpatterns = [
     path('unshare-live-board-group/<int:canvas_id>', live_boards.unshare_live_board_group, name='unshare_live_board_group'),
     path('group-live-remove/<int:group_id>/<int:item_id>', live_boards.live_remove, name='group_live_remove'),
     path('group/<int:group_id>/live/<int:item_id>', live_boards.group_live_board, name='group_live_board'),
+    # group media
+    path('group-media/<int:group_id>', media.group_media_list, name='group_media_list'),
+    path('group-media-upload/<int:group_id>', media.group_media_upload, name='group_media_upload'),
+    path('group-media-file/<int:group_id>/<int:item_id>', media.group_media_file, name='group_media_file'),
+    path('group-media-delete/<int:group_id>/<int:item_id>', media.group_media_delete, name='group_media_delete'),
 ]
+
 
