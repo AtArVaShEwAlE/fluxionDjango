@@ -14,7 +14,7 @@ from django.utils import timezone
 from django.utils.http import content_disposition_header
 from django.views.decorators.http import require_GET, require_POST
 
-from . import services
+from . import activity, services
 from .models import GroupMedia
 
 UPLOAD_ROLES = ('owner', 'admin', 'member')       # viewers can look, not upload
@@ -156,6 +156,7 @@ def group_media_upload(request, group_id):
         except OSError:
             pass
         raise
+    activity.log(mine.group, request.user, 'media_uploaded', item.original_name)
     return JsonResponse({'success': True, 'item': _row(item, request.user, mine.role), 'usage': _usage(group_id)})
 
 
@@ -175,7 +176,9 @@ def group_media_delete(request, group_id, item_id):
         return _err('Not found', 404)
     if item.uploaded_by_id != request.user.id and mine.role not in MANAGE_ROLES:
         return _err('You cannot delete that', 403)
+    name = item.original_name
     item.delete()                      # the file goes with it (post_delete in models.py)
+    activity.log(group_id, request.user, 'media_deleted', name)
     return JsonResponse({'success': True, 'usage': _usage(group_id)})
 
 

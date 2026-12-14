@@ -27,6 +27,11 @@ VERBS = {
     'role_changed': 'made {label} {extra}',
     'public_on': 'turned on a public link for {extra} “{label}”',
     'public_off': 'turned off the public link for {extra} “{label}”',
+    'live_shared': 'shared live board “{label}”',
+    'live_unshared': 'stopped sharing live board “{label}”',
+    'live_removed': 'removed live board “{label}”',
+    'media_uploaded': 'uploaded file “{label}”',
+    'media_deleted': 'deleted file “{label}”',
 }
 
 

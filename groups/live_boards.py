@@ -10,7 +10,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from streaming.models import LiveCanvas
 
-from . import services
+from . import activity, services
 from .models import GroupLiveBoard, Membership
 
 SHARE_ROLES = ('owner', 'admin', 'member')     # viewers cannot share
@@ -101,6 +101,8 @@ def share_live_board_group(request, canvas_id):
             group=mine.group, canvas=canvas, defaults={'created_by': request.user})
     except IntegrityError:
         created = False
+    if created:
+        activity.log(mine.group, request.user, 'live_shared', canvas.title)
     return JsonResponse({'success': True, 'created': created})
 
 
@@ -113,9 +115,11 @@ def unshare_live_board_group(request, canvas_id):
     data, error = _body(request)
     if error:
         return error
-    deleted, _ = GroupLiveBoard.objects.filter(group_id=_int(data.get('group_id')), canvas=canvas).delete()
+    group_id = _int(data.get('group_id'))
+    deleted, _ = GroupLiveBoard.objects.filter(group_id=group_id, canvas=canvas).delete()
     if not deleted:
         return _err('Not found', 404)
+    activity.log(group_id, request.user, 'live_unshared', canvas.title)
     return JsonResponse({'success': True})
 
 
@@ -139,7 +143,9 @@ def live_remove(request, group_id, item_id):
         return _err('Not found', 404)
     if item.created_by_id != request.user.id and mine.role not in MANAGE_ROLES:
         return _err('You cannot remove that', 403)
+    title = item.canvas.title
     item.delete()
+    activity.log(group_id, request.user, 'live_removed', title)
     return JsonResponse({'success': True})
 
 
