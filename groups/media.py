@@ -1,6 +1,7 @@
 """Group media (files members upload from their device). Private: only members can open or list a group's files.
 The file type is decided from the file's first bytes, never from its name or the browser's claim, and
 anything that is not a known-safe image / video / PDF is served as a download, so an uploaded .html or .svg can never run."""
+import json
 import os
 import re
 import uuid
@@ -180,6 +181,30 @@ def group_media_delete(request, group_id, item_id):
     item.delete()                      # the file goes with it (post_delete in models.py)
     activity.log(group_id, request.user, 'media_deleted', name)
     return JsonResponse({'success': True, 'usage': _usage(group_id)})
+
+
+@login_required
+@require_POST
+def group_media_rename(request, group_id, item_id):
+    mine, item = _item(request, group_id, item_id)
+    if item is None:
+        return _err('Not found', 404)
+    if item.uploaded_by_id != request.user.id and mine.role not in MANAGE_ROLES:
+        return _err('You cannot rename that', 403)
+    try:
+        data = json.loads(request.body or '{}')
+    except ValueError:
+        return _err('Invalid JSON')
+    raw = data.get('name') if isinstance(data, dict) else None
+    if not isinstance(raw, str) or not raw.strip():
+        return _err('Type a name')
+    name = clean_name(raw)
+    old = item.original_name
+    if name != old:
+        item.original_name = name
+        item.save(update_fields=['original_name'])
+        activity.log(group_id, request.user, 'media_renamed', old, name)
+    return JsonResponse({'success': True, 'item': _row(item, request.user, mine.role)})
 
 
 def _ranged(path, start, length):

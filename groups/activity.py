@@ -32,6 +32,7 @@ VERBS = {
     'live_removed': 'removed live board “{label}”',
     'media_uploaded': 'uploaded file “{label}”',
     'media_deleted': 'deleted file “{label}”',
+    'media_renamed': 'renamed file “{label}” to “{extra}”',
 }
 
 

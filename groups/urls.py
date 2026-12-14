@@ -78,6 +78,7 @@ urlpatterns = [
     path('group-media-upload/<int:group_id>', media.group_media_upload, name='group_media_upload'),
     path('group-media-file/<int:group_id>/<int:item_id>', media.group_media_file, name='group_media_file'),
     path('group-media-delete/<int:group_id>/<int:item_id>', media.group_media_delete, name='group_media_delete'),
+    path('group-media-rename/<int:group_id>/<int:item_id>', media.group_media_rename, name='group_media_rename'),
 ]
 
 
