@@ -45,6 +45,25 @@
         });
     }
 
+    // same packing as the builder (live_board.js layout): lowest free spot, leftmost on a tie, no holes under short panels
+    function packBoard() {
+        const grid = $('lbGrid');
+        grid.classList.add('lb-packed');
+        const floor = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        board.panels.forEach(function (p, index) {
+            let bestX = 0, bestY = Infinity;
+            for (let x = 0; x + p.w <= 12; x++) {
+                let top = 0;
+                for (let c = x; c < x + p.w; c++) top = Math.max(top, floor[c]);
+                if (top < bestY) { bestY = top; bestX = x; }
+            }
+            for (let c = bestX; c < bestX + p.w; c++) floor[c] = bestY + p.h;
+            const card = grid.children[index];
+            card.style.gridColumn = (bestX + 1) + ' / span ' + p.w;
+            card.style.gridRow = (bestY + 1) + ' / span ' + p.h;
+        });
+    }
+
     function renderGrid() {
         const grid = $('lbGrid');
         $('lbEmpty').hidden = board.panels.length > 0;
@@ -54,7 +73,6 @@
             const card = h('div', { class: 'lb-panel' },
                 h('div', { class: 'lb-panel-head' }, h('span', { class: 'lb-panel-title', text: title })),
                 h('div', { class: 'lb-canvas-wrap' }, canvas));
-            card.style.gridColumn = 'span ' + p.w;
             card.style.setProperty('--h', String(p.h));
             grid.append(card);
             const ctl = window.LiveCharts.create(canvas);
@@ -64,6 +82,7 @@
             ctl.setSpeed(500);
             state.controllers[index] = ctl;
         });
+        packBoard();
         renderChips();
     }
 
