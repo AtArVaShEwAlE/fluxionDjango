@@ -99,7 +99,7 @@ try:
     check('viewer upload 403', up('c', 'a.png', PNG).status_code, 403)
     check('no file 400', C['b'].post(UP, {}).status_code, 400)
     check('empty file 400', up('b', 'empty.png', b'').status_code, 400)
-    check('nothing stored by refusals', GroupMedia.objects.count(), 0)
+    check('nothing stored by refusals', GroupMedia.objects.filter(group=group).count(), 0)
     made = {}
     for key, name, data, kind, mime in [
         ('png', 'photo.png', PNG, 'image', 'image/png'), ('jpg', 'photo.jpg', JPG, 'image', 'image/jpeg'),
@@ -223,8 +223,13 @@ try:
     GroupMedia.objects.filter(stored_name__startswith='rate').delete()
 
     # ---- cleanup paths ----
+    r = None
+    import gc
+    gc.collect()     # Windows cannot delete a file that a leftover test response still holds open
     folder = media.folder(gid)
     check('files exist before group delete', len(os.listdir(folder)) > 0, True)
+    stored = set(GroupMedia.objects.filter(group_id=gid).values_list('stored_name', flat=True))
+    check('no stray files before group delete', sorted(set(os.listdir(folder)) - stored), [[]])
     uid = U['b'].id
     U['b'].delete()
     check('uploader deleted: files stay, shown as former member', {i['by'] for i in js(C['a'].get(LIST))['items'] if i['name'] == 'ok.png'}, [{'a former member'}])

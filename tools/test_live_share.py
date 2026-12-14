@@ -97,7 +97,7 @@ try:
     check('share: outsider into group 404', post(C['d'], SH(canvas_f.id), {'group_id': g1.id}).status_code, 404)
     cv = LiveCanvas.objects.create(owner=U['c'], title='viewer board')
     check('share: viewer refused 403', post(C['c'], SH(cv.id), {'group_id': g1.id}).status_code, 403)
-    check('nothing created by refusals', GroupLiveBoard.objects.count(), 0)
+    check('nothing created by refusals', GroupLiveBoard.objects.filter(group__in=[g1, g2]).count(), 0)
     r = post(C['a'], SH(canvas.id), {'group_id': g1.id})
     check('share ok', (r.status_code, js(r).get('created')), [(200, True)])
     r = post(C['a'], SH(canvas.id), {'group_id': g1.id})
