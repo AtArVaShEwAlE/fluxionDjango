@@ -90,13 +90,20 @@
     }
 
     // ---------- layout: flow panels left to right on a 12-column grid ----------
+    // Packs panels in array order: each one goes to the spot with the lowest top edge (leftmost on a tie),
+    // so a short panel never leaves a hole under it when its neighbour is tall. No overlap. y is in row units.
     function layout(panels) {
-        let x = 0, y = 0, rowHeight = 0;
+        const floor = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];      // bottom edge of each of the 12 columns
         panels.forEach(function (p) {
-            if (x + p.w > 12) { x = 0; y += rowHeight; rowHeight = 0; }
-            p.x = x; p.y = y;
-            x += p.w;
-            rowHeight = Math.max(rowHeight, p.h);
+            let bestX = 0, bestY = Infinity;
+            for (let x = 0; x + p.w <= 12; x++) {
+                let top = 0;
+                for (let c = x; c < x + p.w; c++) top = Math.max(top, floor[c]);
+                if (top < bestY) { bestY = top; bestX = x; }
+            }
+            p.x = bestX;
+            p.y = bestY;
+            for (let c = bestX; c < bestX + p.w; c++) floor[c] = bestY + p.h;
         });
     }
 
@@ -172,10 +179,12 @@
 
     // push w / h of every panel to its card (same order as the array)
     function applyGeometry() {
+        gridEl().classList.add('lb-packed');
         const cards = gridEl().children;
         state.canvas.panels.forEach(function (p, i) {
             if (!cards[i]) return;
-            cards[i].style.gridColumn = 'span ' + p.w;
+            cards[i].style.gridColumn = (p.x + 1) + ' / span ' + p.w;
+            cards[i].style.gridRow = (p.y + 1) + ' / span ' + p.h;
             cards[i].style.setProperty('--h', String(p.h));
         });
     }
@@ -253,7 +262,8 @@
             const grid = gridEl();
             const gap = parseFloat(window.getComputedStyle(grid).columnGap) || 12;
             const colStep = (grid.getBoundingClientRect().width - 11 * gap) / 12 + gap;   // one column + one gap
-            const rowStep = card.getBoundingClientRect().height / p.h;                    // one row unit in px
+            const rowGap = parseFloat(window.getComputedStyle(grid).rowGap) || 12;
+            const rowStep = (card.getBoundingClientRect().height + rowGap) / p.h;         // one row unit + one gap in px
             const x0 = e.clientX, y0 = e.clientY, w0 = p.w, h0 = p.h;
             card.classList.add('lb-resizing');
             function move(ev) {

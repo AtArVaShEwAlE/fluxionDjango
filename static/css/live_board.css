@@ -79,3 +79,8 @@ body.page-app.page-live-board .lb-page { max-width: none; width: 100%; margin: 0
     background: linear-gradient(135deg, transparent 0 48%, var(--pa-accent) 48% 58%, transparent 58% 70%, var(--pa-accent) 70% 80%, transparent 80%); }
 .lb-panel.lb-resizing { outline: 2px solid var(--pa-accent); outline-offset: -2px; }
 @media (max-width: 1000px) { .lb-resize { display: none; } }
+
+/* builder grid: panels sit on explicit rows (set by layout() in live_board.js), so no holes under short panels */
+.lb-grid.lb-packed { grid-auto-rows: var(--u); }
+.lb-grid.lb-packed .lb-panel { height: auto; }
+@media (max-width: 1000px) { .lb-grid.lb-packed .lb-panel { grid-row: auto / span var(--h) !important; } }
