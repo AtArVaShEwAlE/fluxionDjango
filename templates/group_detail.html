@@ -36,6 +36,7 @@
         {% for sec in item_sections %}
         <button type="button" class="gd-tab" role="tab" data-tab="{{ sec.kind }}s">{{ sec.label }} <span class="gd-n">{{ sec.rows|length }}</span></button>
         <button type="button" class="gd-tab" role="tab" data-tab="liveboards">Live boards <span class="gd-n">{{ live_boards|length }}</span></button>
+        <button type="button" class="gd-tab" role="tab" data-tab="media">Media <span class="gd-n gd-n-media"></span></button>
         {% endfor %}
         <button type="button" class="gd-tab" role="tab" data-tab="activity">Activity</button>
         {% if can_invite %}<button type="button" class="gd-tab" role="tab" data-tab="invite">Invite people</button>{% endif %}
@@ -149,6 +150,31 @@
         {% endfor %}
     </section>
 
+    <section class="card gr-card gd-panel gm-panel" data-panel="media" role="tabpanel" hidden>
+        <div class="card-header"><h3 class="card-title">Media <span class="gr-sub" id="gmUsage"></span></h3></div>
+        <div class="gm-drop" id="gmDrop" hidden>
+            <p>Drop files here or <button type="button" class="btn btn-secondary btn-sm" id="gmPick">Choose files</button></p>
+            <small class="gr-sub">Images, GIFs, videos, PDFs and other files from this device. Everyone in the group can open them.</small>
+            <input type="file" id="gmFile" multiple hidden>
+            <div class="gm-queue" id="gmQueue"></div>
+        </div>
+        <p class="gr-sub gm-viewer" id="gmViewer" hidden>Viewers can open and download files but cannot upload.</p>
+        <div class="gm-tools" id="gmTools" hidden>
+            <div class="gm-chips" id="gmChips"></div>
+            <input type="search" id="gmSearch" class="gr-input" placeholder="Search files..." aria-label="Search files">
+            <select id="gmSort" class="gr-select" aria-label="Sort files">
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="name">Name A-Z</option>
+                <option value="size">Largest first</option>
+            </select>
+        </div>
+        <div class="gm-grid" id="gmGrid"></div>
+        <p class="gr-sub" id="gmEmpty" hidden>No files yet. Add the first one.</p>
+        <p class="gr-sub" id="gmNone" hidden>No file matches.</p>
+        <p class="gr-sub" id="gmMsg" role="status"></p>
+    </section>
+
     <section class="card gr-card gd-panel" id="grActivity" data-group="{{ group.id }}" data-panel="activity" role="tabpanel" hidden>
         <div class="card-header"><h3 class="card-title">Activity <span class="gr-sub" id="grActivityNew"></span></h3></div>
         <p class="gr-sub" id="grOnline"></p>
@@ -225,6 +251,7 @@
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
 <link rel="stylesheet" href="{% static 'css/group_shell.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/group_chat.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/group_media.css' %}">
 {% endblock %}
 
 {% block extra_js %}
@@ -233,4 +260,5 @@
 <script src="{% static 'js/group_live_boards.js' %}"></script>
 <script src="{% static 'js/group_ui.js' %}"></script>
 <script src="{% static 'js/group_chat.js' %}"></script>
+<script src="{% static 'js/group_media.js' %}"></script>
 {% endblock %}
