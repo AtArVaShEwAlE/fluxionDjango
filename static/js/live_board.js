@@ -14,6 +14,7 @@
     const WIDTHS = [[3, 'Quarter'], [4, 'Third'], [6, 'Half'], [8, 'Two thirds'], [12, 'Full width']];
     const HEIGHTS = [[3, 'Short'], [4, 'Medium'], [5, 'Tall'], [6, 'Taller']];
     const MAX_FIELDS = 8;
+    const MIN_W = 2, MIN_H = 2, MAX_H = 12;      // resize limits (server allows 1..12 columns, 1..12 rows)
     const KIND_LABELS = { sim: 'demo', api: 'API', dataset: 'dataset' };
 
     const DATASETS = JSON.parse($('lbDatasets').textContent || '[]');
@@ -136,34 +137,146 @@
     }
 
     // ---------- grid of panels ----------
+    function panelTitle(p) {
+        const src = sourceById(p.source_id);
+        return p.title || ((src ? src.name : 'Missing source') + ' / ' + p.field);
+    }
+
+    function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+    function gridEl() { return $('lbGrid'); }
+
+    function makeCard(p) {
+        // buttons look the panel up by object, not by index, because drag changes the order
+        return h('div', { class: 'lb-panel' },
+            h('div', { class: 'lb-panel-head' },
+                h('button', { type: 'button', class: 'lb-grip', text: '::', title: 'Drag to move' }),
+                h('span', { class: 'lb-panel-title', text: panelTitle(p) }),
+                h('button', { type: 'button', text: 'Edit', onclick: function () { editPanel(state.canvas.panels.indexOf(p)); } }),
+                h('button', { type: 'button', text: 'Remove', onclick: function () { removePanel(state.canvas.panels.indexOf(p)); } })),
+            h('div', { class: 'lb-canvas-wrap' }, h('canvas')),
+            h('span', { class: 'lb-resize', title: 'Drag to resize' }));
+    }
+
+    // card must already be inside the grid (Chart.js measures it)
+    function mountCard(card, p) {
+        bindMove(card.querySelector('.lb-grip'), card, p);
+        bindResize(card.querySelector('.lb-resize'), card, p);
+        const ctl = window.LiveCharts.create(card.querySelector('canvas'));
+        ctl.setType(p.chart_type);
+        ctl.setScheme(p.scheme);
+        ctl.setMax(p.max_points);
+        ctl.setSpeed(500);
+        return ctl;
+    }
+
+    // push w / h of every panel to its card (same order as the array)
+    function applyGeometry() {
+        const cards = gridEl().children;
+        state.canvas.panels.forEach(function (p, i) {
+            if (!cards[i]) return;
+            cards[i].style.gridColumn = 'span ' + p.w;
+            cards[i].style.setProperty('--h', String(p.h));
+        });
+    }
+
     function renderGrid() {
         state.controllers.forEach(function (ctl) { if (ctl) ctl.clear(); });
         state.controllers = [];
-        const grid = $('lbGrid');
+        const grid = gridEl();
         grid.textContent = '';
         const panels = state.canvas.panels;
         $('lbEmpty').hidden = panels.length > 0;
         panels.forEach(function (p, index) {
-            const src = sourceById(p.source_id);
-            const title = p.title || ((src ? src.name : 'Missing source') + ' / ' + p.field);
-            const canvas = h('canvas');
-            const card = h('div', { class: 'lb-panel' },
-                h('div', { class: 'lb-panel-head' },
-                    h('span', { class: 'lb-panel-title', text: title }),
-                    h('button', { type: 'button', text: 'Edit', onclick: function () { editPanel(index); } }),
-                    h('button', { type: 'button', text: 'Remove', onclick: function () { removePanel(index); } })),
-                h('div', { class: 'lb-canvas-wrap' }, canvas));
-            card.style.gridColumn = 'span ' + p.w;
-            card.style.setProperty('--h', String(p.h));
+            const card = makeCard(p);
             grid.append(card);
-            const ctl = window.LiveCharts.create(canvas);
-            ctl.setType(p.chart_type);
-            ctl.setScheme(p.scheme);
-            ctl.setMax(p.max_points);
-            ctl.setSpeed(500);
-            state.controllers[index] = ctl;
+            state.controllers[index] = mountCard(card, p);
         });
+        applyGeometry();
         renderChips();
+    }
+
+    // move panel `from` to slot `to`: array, controllers and card move together, charts keep their points
+    function movePanel(from, to) {
+        const panels = state.canvas.panels;
+        if (from === to || from < 0 || to < 0 || from >= panels.length || to >= panels.length) return;
+        const editing = state.editPanel === -1 ? null : panels[state.editPanel];
+        const cards = [].slice.call(gridEl().children);
+        gridEl().insertBefore(cards[from], from < to ? cards[to].nextSibling : cards[to]);
+        panels.splice(to, 0, panels.splice(from, 1)[0]);
+        state.controllers.splice(to, 0, state.controllers.splice(from, 1)[0]);
+        state.editPanel = editing ? panels.indexOf(editing) : -1;
+        layout(panels);
+        applyGeometry();
+        setDirty(true);
+        window.dispatchEvent(new window.Event('resize'));
+    }
+
+    function bindMove(grip, card, p) {
+        grip.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            e.preventDefault();
+            if (grip.setPointerCapture) grip.setPointerCapture(e.pointerId);
+            let target = null;
+            card.classList.add('lb-dragging');
+            function mark(next) {
+                if (next === target) return;
+                if (target) target.classList.remove('lb-drop');
+                target = next;
+                if (target) target.classList.add('lb-drop');
+            }
+            function over(ev) {
+                const el = document.elementFromPoint(ev.clientX, ev.clientY);
+                const hit = el && el.closest ? el.closest('.lb-panel') : null;
+                mark(hit && hit !== card && hit.parentNode === gridEl() ? hit : null);
+            }
+            function finish(ev) {
+                grip.removeEventListener('pointermove', over);
+                grip.removeEventListener('pointerup', finish);
+                grip.removeEventListener('pointercancel', finish);
+                card.classList.remove('lb-dragging');
+                const dropOn = ev.type === 'pointerup' ? target : null;
+                mark(null);
+                if (dropOn) movePanel(state.canvas.panels.indexOf(p), [].indexOf.call(gridEl().children, dropOn));
+            }
+            grip.addEventListener('pointermove', over);
+            grip.addEventListener('pointerup', finish);
+            grip.addEventListener('pointercancel', finish);
+        });
+    }
+
+    function bindResize(handle, card, p) {
+        handle.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            e.preventDefault();
+            if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+            const grid = gridEl();
+            const gap = parseFloat(window.getComputedStyle(grid).columnGap) || 12;
+            const colStep = (grid.getBoundingClientRect().width - 11 * gap) / 12 + gap;   // one column + one gap
+            const rowStep = card.getBoundingClientRect().height / p.h;                    // one row unit in px
+            const x0 = e.clientX, y0 = e.clientY, w0 = p.w, h0 = p.h;
+            card.classList.add('lb-resizing');
+            function move(ev) {
+                const w = clamp(Math.round(w0 + (ev.clientX - x0) / colStep), MIN_W, 12);
+                const rows = clamp(Math.round(h0 + (ev.clientY - y0) / rowStep), MIN_H, MAX_H);
+                if (w === p.w && rows === p.h) return;
+                p.w = w;
+                p.h = rows;
+                layout(state.canvas.panels);
+                applyGeometry();
+                setDirty(true);
+            }
+            function finish() {
+                handle.removeEventListener('pointermove', move);
+                handle.removeEventListener('pointerup', finish);
+                handle.removeEventListener('pointercancel', finish);
+                card.classList.remove('lb-resizing');
+                window.dispatchEvent(new window.Event('resize'));
+            }
+            handle.addEventListener('pointermove', move);
+            handle.addEventListener('pointerup', finish);
+            handle.addEventListener('pointercancel', finish);
+        });
     }
 
     // ---------- sources list + form ----------
@@ -312,7 +425,13 @@
         say('lbPMsg', '');
     }
 
+    function ensureOption(select, value, unit) {
+        const v = String(value);
+        if (![].some.call(select.options, function (o) { return o.value === v; })) select.append(h('option', { value: v, text: v + ' ' + unit }));
+    }
+
     function editPanel(index) {
+        if (index < 0) return;
         const p = state.canvas.panels[index];
         state.editPanel = index;
         $('lbPSource').value = String(p.source_id);
@@ -320,6 +439,8 @@
         $('lbPType').value = p.chart_type;
         $('lbPScheme').value = p.scheme;
         $('lbPTitle').value = p.title;
+        ensureOption($('lbPW'), p.w, 'columns');
+        ensureOption($('lbPH'), p.h, 'rows');
         $('lbPW').value = String(p.w);
         $('lbPH').value = String(p.h);
         $('lbPMax').value = p.max_points;
@@ -329,11 +450,18 @@
     }
 
     function removePanel(index) {
-        state.canvas.panels.splice(index, 1);
+        if (index < 0) return;
+        const panels = state.canvas.panels;
+        if (state.controllers[index]) state.controllers[index].clear();
+        state.controllers.splice(index, 1);
+        gridEl().children[index].remove();
+        panels.splice(index, 1);
         if (state.editPanel === index) resetPanelForm();
         else if (state.editPanel > index) state.editPanel -= 1;
-        layout(state.canvas.panels);
-        renderGrid();
+        layout(panels);
+        applyGeometry();
+        $('lbEmpty').hidden = panels.length > 0;
+        renderChips();
         setDirty(true);
     }
 
@@ -355,12 +483,41 @@
             say('lbPMsg', 'A board can use at most 6 different sources.', true);
             return;
         }
-        if (state.editPanel === -1) state.canvas.panels.push(panel);
-        else state.canvas.panels[state.editPanel] = panel;
-        resetPanelForm();
-        layout(state.canvas.panels);
-        renderGrid();
+        const editing = state.editPanel !== -1;
+        const index = editing ? state.editPanel : state.canvas.panels.length;
+        const old = editing ? state.canvas.panels[index] : null;
+        const grid = gridEl();
+        if (!editing) {                                   // add: only the new card is built, other charts keep their points
+            state.canvas.panels.push(panel);
+            resetPanelForm();
+            layout(state.canvas.panels);
+            const card = makeCard(panel);
+            grid.append(card);
+            state.controllers[index] = mountCard(card, panel);
+            $('lbEmpty').hidden = true;
+        } else if (old.source_id === panel.source_id && old.field === panel.field
+                   && old.chart_type === panel.chart_type && old.max_points === panel.max_points) {
+            old.title = panel.title;                      // look only: same chart object, points stay
+            old.scheme = panel.scheme;
+            old.w = panel.w;
+            old.h = panel.h;
+            resetPanelForm();
+            layout(state.canvas.panels);
+            grid.children[index].querySelector('.lb-panel-title').textContent = panelTitle(old);
+            state.controllers[index].setScheme(old.scheme);
+        } else {                                          // data changed: rebuild this one panel only
+            if (state.controllers[index]) state.controllers[index].clear();
+            state.canvas.panels[index] = panel;
+            resetPanelForm();
+            layout(state.canvas.panels);
+            const card = makeCard(panel);
+            grid.replaceChild(card, grid.children[index]);
+            state.controllers[index] = mountCard(card, panel);
+        }
+        applyGeometry();
+        renderChips();
         setDirty(true);
+        window.dispatchEvent(new window.Event('resize'));
         if (state.running) ensureStarted();
     }
 

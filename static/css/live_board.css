@@ -66,3 +66,16 @@ body.page-app.page-live-board .lb-page { max-width: none; width: 100%; margin: 0
 .lb-check { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--pa-ink-soft); cursor: pointer; white-space: nowrap; }
 .lb-check[hidden], .lb-export [hidden] { display: none !important; }
 
+
+/* drag to move + drag corner to resize (Phase 32) */
+.lb-panel { position: relative; }
+.lb-panel-head .lb-grip { cursor: grab; touch-action: none; font-weight: 700; letter-spacing: 1px; padding: 0.1rem 0.45rem; }
+.lb-panel.lb-dragging { opacity: 0.55; outline: 2px dashed var(--pa-accent); outline-offset: -2px; }
+.lb-panel.lb-dragging .lb-grip { cursor: grabbing; }
+.lb-panel.lb-drop { outline: 2px solid var(--pa-accent); outline-offset: -2px; }
+.lb-resize { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; z-index: 2;
+             background: linear-gradient(135deg, transparent 0 48%, var(--pa-border) 48% 58%, transparent 58% 70%, var(--pa-border) 70% 80%, transparent 80%); }
+.lb-resize:hover, .lb-panel.lb-resizing .lb-resize {
+    background: linear-gradient(135deg, transparent 0 48%, var(--pa-accent) 48% 58%, transparent 58% 70%, var(--pa-accent) 70% 80%, transparent 80%); }
+.lb-panel.lb-resizing { outline: 2px solid var(--pa-accent); outline-offset: -2px; }
+@media (max-width: 1000px) { .lb-resize { display: none; } }
