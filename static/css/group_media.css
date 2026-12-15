@@ -51,3 +51,10 @@ body.page-group-detail .gm-preview[data-gm-open] { cursor: zoom-in; }
     .gm-lb-stage { padding: 0 0.5rem 4.5rem; }
     .gm-lb-nav { top: auto; bottom: 1rem; transform: none; }
 }
+
+/* folders (Phase 32) */
+body.page-group-detail .gm-folders { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .9rem; padding-bottom: .9rem; border-bottom: 1px solid var(--pa-border); }
+body.page-group-detail .gm-folders[hidden] { display: none; }
+body.page-group-detail .gm-flabel { margin-right: .2rem; font-weight: 700; }
+body.page-group-detail .gm-folders .gm-chip { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.page-group-detail .gm-move { height: 30px; max-width: 100%; font-size: .8rem; }

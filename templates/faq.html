@@ -32,7 +32,7 @@
             <button type="button" class="fq-chip" data-cat="types" aria-pressed="false">Chart types</button>
         </div>
         <div class="fq-actions">
-            <span id="faqCount" aria-live="polite">16 questions</span>
+            <span id="faqCount" aria-live="polite">23 questions</span>
             <button type="button" class="fq-link" id="faqExpand">Expand all</button>
             <button type="button" class="fq-link" id="faqCollapse">Collapse all</button>
         </div>
@@ -148,6 +148,48 @@
             <summary>What happens if I delete a chart that is in a report or board?</summary>
             <div class="faq-answer">
                 <p>The report or board keeps working and simply skips the deleted chart. Deleting a report or board never deletes the charts inside it.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="charts">
+            <summary>What is a Live Board and how do I build one?</summary>
+            <div class="faq-answer">
+                <p>A Live Board shows many live charts on one page. Open Live Board in the menu. Add up to 6 sources and up to 12 panels to a board. Drag a panel by its handle to move it. Drag the bottom-right corner to resize it. Panels pack together with no gaps. Each account can have up to 20 sources and 30 boards. On a narrow screen, panels stack in one column and cannot be resized.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="charts">
+            <summary>How do I export a Live Board?</summary>
+            <div class="faq-answer">
+                <p>Use the export buttons on the board. You can save the whole board as PNG, JPEG or PDF. A GIF can run up to 15 seconds. Video goes up to 1920x1080. The export looks like the board on your screen, with every panel in place. The single-chart Live page saves an image or a video only.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="sharing">
+            <summary>Can I share a Live Board with my group?</summary>
+            <div class="faq-answer">
+                <p>Yes. Share a saved live board to a group. Members open it from the group's Live boards tab and watch it update. They can view it but not change it. You can stop sharing at any time. The group's Activity tab records when a live board is shared, unshared or removed.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="sharing">
+            <summary>Does a shared live board fetch my data once for each viewer?</summary>
+            <div class="faq-answer">
+                <p>No. Fluxion runs one shared poller for each source. It fetches the data once and sends it to everyone who is watching. Ten viewers cause the same requests as one.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="sharing">
+            <summary>How do I add files to a group's Media tab?</summary>
+            <div class="faq-answer">
+                <p>Open a group and choose the Media tab. Upload images, GIFs, videos or PDFs, up to 50 MB per file. A group can hold 500 MB and 200 files. Click an image, GIF or video to open it full screen. Use the arrows to move between files and Esc to close. You can also download or rename a file from the viewer. PDFs open in a new tab. Members with the viewer role cannot upload.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="sharing">
+            <summary>Can I sort group Media into folders?</summary>
+            <div class="faq-answer">
+                <p>Yes. Folders are flat, so you cannot put a folder inside a folder. A group can have up to 30. Create one in the Media tab, then upload into the open folder or use Move to on any file card. Deleting a folder never deletes files. They move back to All files. Members with the viewer role cannot create folders. The folder's creator, an admin or the owner can rename or delete it.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="data">
+            <summary>Who can see files in group Media?</summary>
+            <div class="faq-answer">
+                <p>Only members of that group. The files are private and have no public link. Fluxion finds the real file type from the file itself, not from its name. The person who uploaded a file, an admin or the owner can delete or rename it. Fluxion does not scan files for viruses, so open only files you trust.</p>
             </div>
         </details>
     </div>

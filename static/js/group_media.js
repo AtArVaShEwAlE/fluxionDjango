@@ -1,4 +1,4 @@
-// Group Media tab: upload files from this device, browse, open, download, delete. Text goes in with textContent only.
+// Group Media tab: upload files from this device, browse, open, download, rename, delete, folders. Text goes in with textContent only.
 (function () {
     'use strict';
     const panel = document.querySelector('[data-panel="media"]');
@@ -11,7 +11,7 @@
 
     const VIEWABLE = ['image', 'gif', 'video'];      // shown in the full-screen viewer; PDFs open in a new tab
     const KINDS = [['all', 'All'], ['image', 'Images'], ['gif', 'GIFs'], ['video', 'Videos'], ['pdf', 'PDFs'], ['other', 'Other']];
-    const state = { items: [], usage: null, canUpload: false, filter: 'all', loaded: false };
+    const state = { items: [], folders: [], folder: 'all', usage: null, canUpload: false, filter: 'all', loaded: false };   // folder: 'all' | 'none' | folder id
 
     function h(tag, props) {
         const node = document.createElement(tag);
@@ -71,6 +71,8 @@
     function visible() {
         const q = $('gmSearch').value.trim().toLowerCase();
         const list = state.items.filter(function (it) {
+            if (state.folder === 'none' && it.folder_id != null) return false;
+            if (typeof state.folder === 'number' && it.folder_id !== state.folder) return false;
             return (state.filter === 'all' || it.kind === state.filter) && it.name.toLowerCase().indexOf(q) !== -1;
         });
         const sort = $('gmSort').value;
@@ -89,12 +91,116 @@
         return h('div', { class: 'gm-icon gm-icon-' + it.kind, text: it.kind === 'pdf' ? 'PDF' : ext(it.name) });
     }
 
+    // ---------- folders (flat, one level) ----------
+    function folderName(id) {
+        const f = state.folders.find(function (x) { return x.id === id; });
+        return f ? f.name : '';
+    }
+
+    function currentFolder() {
+        return typeof state.folder === 'number' ? state.folders.find(function (x) { return x.id === state.folder; }) : null;
+    }
+
+    function renderFolders() {
+        const bar = $('gmFolders');
+        bar.hidden = !(state.folders.length || state.canUpload);
+        bar.textContent = '';
+        if (bar.hidden) return;
+        const unfiled = state.items.filter(function (it) { return it.folder_id == null; }).length;
+        function chip(key, label, n) {
+            return h('button', { type: 'button', class: 'gm-chip' + (state.folder === key ? ' active' : ''), 'data-gm-folder': String(key), text: label + ' ' + n });
+        }
+        bar.append(h('span', { class: 'gr-sub gm-flabel', text: 'Folders' }), chip('all', 'All files', state.items.length));
+        if (state.folders.length && unfiled !== state.items.length) bar.append(chip('none', 'No folder', unfiled));
+        state.folders.forEach(function (f) {
+            bar.append(chip(f.id, f.name, state.items.filter(function (it) { return it.folder_id === f.id; }).length));
+        });
+        if (state.canUpload) bar.append(h('button', { type: 'button', class: 'btn btn-secondary btn-sm', id: 'gmNewFolder', text: 'New folder' }));
+        const open = currentFolder();
+        if (open && open.can_manage) {
+            bar.append(h('button', { type: 'button', class: 'btn btn-secondary btn-sm', 'data-gm-frename': '1', text: 'Rename folder' }),
+                       h('button', { type: 'button', class: 'btn btn-danger btn-sm', 'data-gm-fdelete': '1', text: 'Delete folder' }));
+        }
+    }
+
+    function sortFolders() {
+        state.folders.sort(function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+    }
+
+    async function newFolder() {
+        const name = window.prompt('Folder name:');
+        if (name === null || !name.trim()) return;
+        try {
+            const data = await api('/group-media-folder-create/' + gid, 'POST', { name: name });
+            state.folders.push(data.folder);
+            sortFolders();
+            state.folder = data.folder.id;                    // open it, so the next upload lands inside
+            render();
+            say('Folder made.');
+        } catch (err) {
+            say(err.message, true);
+        }
+    }
+
+    async function renameFolder() {
+        const f = currentFolder();
+        if (!f) return;
+        const name = window.prompt('New name for this folder:', f.name);
+        if (name === null || !name.trim() || name.trim() === f.name) return;
+        try {
+            const data = await api('/group-media-folder-rename/' + gid + '/' + f.id, 'POST', { name: name });
+            Object.assign(f, data.folder);
+            sortFolders();
+            render();
+            say('Folder renamed.');
+        } catch (err) {
+            say(err.message, true);
+        }
+    }
+
+    async function deleteFolder() {
+        const f = currentFolder();
+        if (!f) return;
+        const n = state.items.filter(function (it) { return it.folder_id === f.id; }).length;
+        if (!window.confirm('Delete folder "' + f.name + '"?' + (n ? ' Its ' + n + ' file' + (n === 1 ? '' : 's') + ' will stay in the group, under "No folder".' : ''))) return;
+        try {
+            await api('/group-media-folder-delete/' + gid + '/' + f.id, 'POST', {});
+            state.items.forEach(function (it) { if (it.folder_id === f.id) it.folder_id = null; });
+            state.folders = state.folders.filter(function (x) { return x.id !== f.id; });
+            state.folder = 'all';
+            render();
+            say('Folder deleted.');
+        } catch (err) {
+            say(err.message, true);
+        }
+    }
+
+    async function moveFile(id, folderId) {
+        const it = state.items.find(function (x) { return x.id === id; });
+        if (!it) return;
+        try {
+            const data = await api('/group-media-move/' + gid + '/' + id, 'POST', { folder_id: folderId });
+            Object.assign(it, data.item);
+            say('Moved.');
+        } catch (err) {
+            say(err.message, true);
+        }
+        render();                                              // also puts the select back if the move failed
+    }
+
     function card(it) {
         const open = h('a', { class: 'btn btn-secondary btn-sm', href: it.url, target: '_blank', rel: 'noopener', text: it.inline ? 'Open' : 'View info' });
         if (VIEWABLE.indexOf(it.kind) !== -1) open.setAttribute('data-gm-open', String(it.id));   // image, GIF, video open in the viewer
         const parts = [];
         if (it.inline) parts.push(open);
         parts.push(h('a', { class: 'btn btn-secondary btn-sm', href: it.url + '?download=1', download: it.name, text: 'Download' }));
+        if (it.can_delete && state.folders.length) {
+            const pick = h('select', { class: 'gr-select gm-move', 'aria-label': 'Move to folder for ' + it.name, 'data-gm-move': String(it.id) },
+                h('option', { value: '', text: 'No folder' }),
+                state.folders.map(function (f) { return h('option', { value: String(f.id), text: f.name }); }));
+            pick.value = it.folder_id == null ? '' : String(it.folder_id);
+            parts.push(pick);
+        }
         if (it.can_delete) parts.push(h('button', { type: 'button', class: 'btn btn-secondary btn-sm', 'data-gm-rename': String(it.id), text: 'Rename' }));
         if (it.can_delete) parts.push(h('button', { type: 'button', class: 'btn btn-danger btn-sm', 'data-gm-delete': String(it.id), text: 'Delete' }));
         const pv = h('div', { class: 'gm-preview' }, preview(it));
@@ -103,12 +209,13 @@
             pv,
             h('div', { class: 'gm-info' },
                 h('div', { class: 'gm-name', title: it.name, text: it.name }),
-                h('div', { class: 'gr-sub', text: bytes(it.size) + ' · ' + it.by + ' · ' + when(it.at) }),
+                h('div', { class: 'gr-sub', text: bytes(it.size) + ' · ' + it.by + ' · ' + when(it.at) + (folderName(it.folder_id) ? ' · in ' + folderName(it.folder_id) : '') }),
                 h('div', { class: 'gm-acts' }, parts)));
         return node;
     }
 
     function render() {
+        renderFolders();
         const chips = $('gmChips');
         chips.textContent = '';
         KINDS.forEach(function (k) {
@@ -129,6 +236,8 @@
         try {
             const data = await api('/group-media/' + gid);
             state.items = data.items;
+            state.folders = data.folders || [];
+            if (typeof state.folder === 'number' && !currentFolder()) state.folder = 'all';
             state.canUpload = data.can_upload;
             state.loaded = true;
             setUsage(data.usage);
@@ -145,6 +254,7 @@
         return new Promise(function (resolve) {
             const form = new FormData();
             form.append('file', file);
+            if (typeof state.folder === 'number') form.append('folder_id', String(state.folder));   // the open folder
             const xhr = new XMLHttpRequest();
             xhr.open('POST', '/group-media-upload/' + gid);
             xhr.setRequestHeader('X-CSRFToken', csrf);
@@ -316,6 +426,22 @@
         $('gmChips').addEventListener('click', function (e) {
             const chip = e.target.closest('.gm-chip');
             if (chip) { state.filter = chip.getAttribute('data-kind'); render(); }
+        });
+        $('gmFolders').addEventListener('click', function (e) {
+            const chip = e.target.closest('[data-gm-folder]');
+            if (chip) {
+                const key = chip.getAttribute('data-gm-folder');
+                state.folder = key === 'all' || key === 'none' ? key : Number(key);
+                render();
+                return;
+            }
+            if (e.target.closest('#gmNewFolder')) newFolder();
+            else if (e.target.closest('[data-gm-frename]')) renameFolder();
+            else if (e.target.closest('[data-gm-fdelete]')) deleteFolder();
+        });
+        $('gmGrid').addEventListener('change', function (e) {
+            const pick = e.target.closest('[data-gm-move]');
+            if (pick) moveFile(Number(pick.getAttribute('data-gm-move')), pick.value === '' ? null : Number(pick.value));
         });
         $('gmSearch').addEventListener('input', render);
         $('gmSort').addEventListener('change', render);
