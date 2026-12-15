@@ -178,12 +178,68 @@
                 });
                 row.appendChild(del);
             }
-            row.appendChild(el('small', '', c.by + ' · ' + ago(c.at)));
-            row.appendChild(el('p', '', c.body));
+            const when = el('small', '', c.by + ' · ' + ago(c.at) + (c.edited_at ? ' · edited' : ''));
+            row.appendChild(when);
+            const text = el('p', '', c.body);
+            row.appendChild(text);
+            if (c.can_edit) {
+                const edit = el('button', '', 'Edit');
+                edit.type = 'button';
+                edit.style.color = '#1F9D6E';
+                edit.style.marginRight = '0.6rem';
+                edit.addEventListener('click', function () { startEdit(c, row, text, when, edit); });
+                row.insertBefore(edit, when);
+            }
             row.setAttribute('data-id', c.id);
             list.appendChild(row);
             last = Math.max(last, c.id);
         }
+        function startEdit(c, row, text, when, editBtn) {
+            const box = document.createElement('textarea');
+            box.maxLength = 2000;
+            box.value = c.body;
+            box.style.cssText = 'width:100%;min-height:56px;border:1px solid #CBD6D1;border-radius:9px;padding:.5rem;font:inherit;resize:vertical;margin-top:.25rem;box-sizing:border-box';
+            const bar = el('div');
+            bar.style.cssText = 'display:flex;gap:.5rem;margin-top:.4rem';
+            const btnCss = 'float:none;color:#10201A;border:1px solid #CBD6D1;background:#fff;border-radius:9px;padding:0 .9rem;height:30px;font-size:.85rem;cursor:pointer;margin:0';
+            const save = el('button', '', 'Save');
+            save.type = 'button';
+            save.style.cssText = btnCss;
+            const cancel = el('button', '', 'Cancel');
+            cancel.type = 'button';
+            cancel.style.cssText = btnCss;
+            bar.append(save, cancel);
+            text.style.display = 'none';
+            editBtn.style.display = 'none';
+            row.append(box, bar);
+            box.focus();
+            function close() {
+                box.remove();
+                bar.remove();
+                text.style.display = '';
+                editBtn.style.display = '';
+            }
+            cancel.addEventListener('click', close);
+            save.addEventListener('click', async function () {
+                const body = box.value.trim();
+                if (!body) { msg.textContent = 'Write something first'; return; }
+                if (body === c.body) { close(); return; }
+                save.disabled = true;
+                msg.textContent = '';
+                try {
+                    const data = await send('/group-comment-edit/' + gid + '/' + c.id, 'POST', { body: body });
+                    c.body = data.comment.body;
+                    c.edited_at = data.comment.edited_at;
+                    text.textContent = c.body;
+                    when.textContent = c.by + ' · ' + ago(c.at) + ' · edited';
+                    close();
+                } catch (e) {
+                    msg.textContent = e.message;
+                    save.disabled = false;
+                }
+            });
+        }
+
         async function poll(first) {
             try {
                 const data = await send('/group-comments/' + gid + '/' + chartId + '?after=' + last, 'GET');

@@ -105,7 +105,8 @@ def comment_add(request, group_id, chart_id):
         CommentMention.objects.bulk_create([CommentMention(comment=c, user_id=u) for u in hit], ignore_conflicts=True)
     return JsonResponse({'success': True, 'comment': _comment_dict(c, mine)})
 
-
+@login_required
+@require_POST
 def comment_edit(request, group_id, comment_id):
     """Only the author edits, and only while still allowed to post. Admins can delete but not rewrite."""
     mine = services.get_membership(request.user, group_id)
