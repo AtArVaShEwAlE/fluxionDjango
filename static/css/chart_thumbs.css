@@ -1,0 +1,27 @@
+/* Real chart pictures (Phase 33). Sits on top of the drawn type picture; if it fails to load, the drawn one stays. */
+.chart-thumb.has-real,
+.report-tile.has-real {
+    position: relative;
+    overflow: hidden;
+}
+
+.thumb-real {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #FFFFFF;
+    display: block;
+}
+
+.gr-thumb {
+    flex: none;
+    width: 72px;
+    height: 45px;
+    margin-right: 0.75rem;
+    object-fit: contain;
+    background: #FFFFFF;
+    border: 1px solid #E3E9E6;
+    border-radius: 6px;
+}
