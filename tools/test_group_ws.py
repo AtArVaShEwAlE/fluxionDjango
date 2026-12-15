@@ -1,0 +1,171 @@
+"""Phase 33 B3: group websocket (push). Real DB, Django test Client, WebsocketCommunicator (InMemory layer).
+Run: python tools\\test_group_ws.py"""
+import asyncio
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+import django
+django.setup()
+
+from channels.db import database_sync_to_async as dbs
+from channels.routing import URLRouter
+from channels.testing import WebsocketCommunicator
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import AnonymousUser
+from django.test import Client
+from django.utils import timezone
+from unittest import mock
+
+import groups.routing
+from groups import push
+from groups.models import Group, GroupMessage, GroupPresence, Membership
+
+User = get_user_model()
+APP = URLRouter(groups.routing.websocket_urlpatterns)
+RESULTS = {'n': 0, 'fail': 0}
+
+
+def check(label, got, expected):
+    RESULTS['n'] += 1
+    ok = got == expected
+    if not ok:
+        RESULTS['fail'] += 1
+    print(('ok   ' if ok else 'FAIL ') + label + ('' if ok else f'  got={got!r} expected={expected!r}'))
+
+
+async def open_socket(gid, user):
+    comm = WebsocketCommunicator(APP, f'/ws/group/{gid}/')
+    comm.scope['user'] = user
+    connected, _ = await comm.connect()
+    return comm, connected
+
+
+async def next_event(comm, timeout=1.0):
+    return await comm.receive_json_from(timeout=timeout)
+
+
+async def expect_none(comm, timeout=0.3):
+    """True if nothing arrives. receive_nothing keeps the app alive (a timeout in receive_from kills it)."""
+    return await comm.receive_nothing(timeout)
+
+
+async def post(client, url, body=None):
+    return await dbs(client.post)(url, data=json.dumps(body or {}), content_type='application/json')
+
+
+async def main():
+    mk = dbs(User.objects.create_user)
+    owner = await mk(username='zz_test_owner', password='pw')
+    member = await mk(username='zz_test_member', password='pw')
+    viewer = await mk(username='zz_test_viewer', password='pw')
+    outsider = await mk(username='zz_test_outsider', password='pw')
+    group = await dbs(Group.objects.create)(name='zz_test_group')
+    for u, r in ((owner, 'owner'), (member, 'member'), (viewer, 'viewer')):
+        await dbs(Membership.objects.create)(group=group, user=u, role=r)
+    gid = group.id
+    c_owner, c_viewer, c_anon = Client(), Client(), Client()
+    await dbs(c_owner.force_login)(owner)
+    await dbs(c_viewer.force_login)(viewer)
+    socks = []
+    try:
+        # --- connect rules ---
+        comm, ok = await open_socket(gid, AnonymousUser())
+        check('anon is refused', ok, False)
+        comm, ok = await open_socket(gid, outsider)
+        check('outsider is refused', ok, False)
+        comm, ok = await open_socket(99999, owner)
+        check('unknown group is refused', ok, False)
+        s_member, ok = await open_socket(gid, member)
+        socks.append(s_member)
+        check('member connects', ok, True)
+        check('member gets ready with own username', await next_event(s_member),
+              {'event': 'ready', 'data': {'username': 'zz_test_member'}})
+        s_viewer, ok = await open_socket(gid, viewer)
+        socks.append(s_viewer)
+        check('viewer connects (read only)', ok, True)
+        await next_event(s_viewer)
+
+        # --- chat push ---
+        r = await post(c_owner, f'/group-message-send/{gid}', {'body': 'hello'})
+        mid = json.loads(r.content)['message']['id']
+        check('owner send = 200', r.status_code, 200)
+        check('member receives chat.message with id only', await next_event(s_member),
+              {'event': 'chat.message', 'data': {'id': mid}})
+        check('viewer receives chat.message too', await next_event(s_viewer),
+              {'event': 'chat.message', 'data': {'id': mid}})
+        r = await post(c_viewer, f'/group-message-send/{gid}', {'body': 'nope'})
+        check('viewer send = 403', r.status_code, 403)
+        check('viewer send pushes nothing', await expect_none(s_member), True)
+        r = await post(c_owner, f'/group-chat-delete/{gid}/{mid}')
+        check('owner delete = 200', r.status_code, 200)
+        check('member receives chat.deleted', await next_event(s_member),
+              {'event': 'chat.deleted', 'data': {'id': mid}})
+        await next_event(s_viewer)
+
+        # --- push must never break a request ---
+        with mock.patch('groups.push.get_channel_layer', side_effect=RuntimeError('layer down')):
+            r = await post(c_owner, f'/group-message-send/{gid}', {'body': 'still works'})
+        check('send works when push raises', r.status_code, 200)
+        check('message saved when push raises', await dbs(GroupMessage.objects.filter(body='still works').count)(), 1)
+        check('no push while layer is down', await expect_none(s_member), True)
+
+        # --- presence push ---
+        r = await post(c_owner, f'/group-presence/{gid}', {})
+        check('beat = 200', r.status_code, 200)
+        ev = await next_event(s_member)
+        check('first beat pushes presence.changed', ev['event'], 'presence.changed')
+        check('viewers list has owner, no "you" key', ev['data']['viewers'], [{'username': 'zz_test_owner', 'chart_id': None}])
+        await next_event(s_viewer)
+        await post(c_owner, f'/group-presence/{gid}', {})
+        check('same beat again pushes nothing', await expect_none(s_member), True)
+        s_owner, ok = await open_socket(gid, owner)
+        socks.append(s_owner)
+        await next_event(s_owner)
+        check('owner socket connects', ok, True)
+        r = await post(c_owner, f'/group-presence/{gid}', {'leave': True})
+        ev = await next_event(s_member)
+        check('leave pushes presence.changed', (ev['event'], ev['data']['viewers']), ('presence.changed', []))
+        await next_event(s_viewer)
+        await post(c_owner, f'/group-presence/{gid}', {})
+        await next_event(s_member)
+        await next_event(s_viewer)
+        await next_event(s_owner)
+        # tab closes -> row gone and everyone told
+        await s_owner.disconnect()
+        socks.remove(s_owner)
+        ev = await next_event(s_member)
+        check('owner socket closes -> presence.changed without owner', (ev or {}).get('data', {}).get('viewers'), [])
+        await next_event(s_viewer)   # viewer also got that presence.changed: drain it
+        check('owner presence row deleted', await dbs(GroupPresence.objects.filter(group_id=gid, user=owner).count)(), 0)
+
+        # --- anon + wrong method ---
+        r = await dbs(c_anon.post)(f'/group-message-send/{gid}', data='{}', content_type='application/json')
+        check('anon send = 302', r.status_code, 302)
+        r = await dbs(c_anon.post)(f'/group-presence/{gid}', data='{}', content_type='application/json')
+        check('anon presence = 302', r.status_code, 302)
+        r = await dbs(c_anon.post)(f'/group-chat-delete/{gid}/1', data='{}', content_type='application/json')
+        check('anon delete = 302', r.status_code, 302)
+        r = await dbs(c_owner.get)(f'/group-message-send/{gid}')
+        check('GET send = 405', r.status_code, 405)
+        r = await dbs(c_owner.get)(f'/group-presence/{gid}')
+        check('GET presence = 405', r.status_code, 405)
+        r = await dbs(c_owner.get)(f'/group-chat-delete/{gid}/1')
+        check('GET delete = 405', r.status_code, 405)
+        # socket takes no commands
+        await s_member.send_json_to({'event': 'chat.message', 'data': {'id': 1}})
+        check('socket ignores client messages', await expect_none(s_viewer), True)
+    finally:
+        for s in socks:
+            try:
+                await s.disconnect()
+            except Exception:
+                pass
+        await dbs(Group.objects.filter(name='zz_test_group').delete)()
+        await dbs(User.objects.filter(username__startswith='zz_test_').delete)()
+
+
+asyncio.run(main())
+print(f"{RESULTS['n']} checks, {RESULTS['fail']} FAIL")
