@@ -13,7 +13,7 @@ from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import activity, services
+from . import activity, push, services
 from .models import ChartComment, ChartShare, CommentMention, GroupActivity, GroupPresence, Membership
 
 MAX_COMMENT = 2000
@@ -180,14 +180,21 @@ def presence(request, group_id):
     data, error = _body(request)
     if error:
         return error
+    old = GroupPresence.objects.filter(group_id=group_id, user=request.user).first()
+    was_on = old is not None and old.last_seen >= timezone.now() - timedelta(seconds=PRESENCE_TTL)
+    changed = False   # B3: push only when who-is-where changes, not on every heartbeat
     if data.get('leave') is True:
         GroupPresence.objects.filter(group_id=group_id, user=request.user).delete()
+        changed = old is not None
     else:
         chart_id = _int(data.get('chart_id'))
         if chart_id is not None and not ChartShare.objects.filter(group_id=group_id, chart_id=chart_id).exists():
             chart_id = None   # only charts shared to this group are a place to be
         GroupPresence.objects.update_or_create(group_id=group_id, user=request.user,
                                                defaults={'chart_id': chart_id, 'last_seen': timezone.now()})
+        changed = (not was_on) or old.chart_id != chart_id
+    if changed:
+        push.notify_presence(group_id)
     cutoff = timezone.now() - timedelta(seconds=PRESENCE_TTL)
     rows = GroupPresence.objects.filter(group_id=group_id, last_seen__gte=cutoff).select_related('user').order_by('user__username')
     return JsonResponse({'success': True, 'viewers': [

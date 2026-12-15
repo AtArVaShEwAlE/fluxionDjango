@@ -8,7 +8,7 @@ from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import services
+from . import push, services
 from .models import GroupMessage, GroupReadState
 
 MAX_LEN = 2000
@@ -88,6 +88,7 @@ def message_send(request, group_id):
         old = list(GroupMessage.objects.filter(group_id=group_id).order_by('-id').values_list('id', flat=True)[KEEP:])
         GroupMessage.objects.filter(pk__in=old).delete()
     GroupReadState.objects.update_or_create(group_id=group_id, user=request.user, defaults={'chat_seen_id': m.id})
+    push.notify(group_id, 'chat.message', {'id': m.id})   # B3: tell open sockets. They fetch with ?after=
     return JsonResponse({'success': True, 'message': _dict(m, mine)})
 
 
@@ -103,6 +104,7 @@ def message_delete(request, group_id, message_id):
     if m.author_id != request.user.id and mine.role not in ('owner', 'admin'):
         return _err('You cannot delete that message', 403)
     m.delete()
+    push.notify(group_id, 'chat.deleted', {'id': message_id})
     return JsonResponse({'success': True})
 
 

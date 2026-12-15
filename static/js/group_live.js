@@ -327,6 +327,22 @@
         } catch (error) { alert(error.message); }
     });
 
+    // ---------- Phase 33 B3: group socket (push) ----------
+    // One socket for the page. group_chat.js reuses it through window.fluxGroupSocket.
+    let myName = '';
+    if (window.LiveSocket) {
+        const sock = new LiveSocket('/ws/group/' + gid + '/');
+        window.fluxGroupSocket = sock;
+        sock.on('ready', function (d) { myName = (d && d.username) || ''; });
+        sock.on('presence.changed', function (d) {
+            viewers = ((d && d.viewers) || []).map(function (v) {
+                return { username: v.username, chart_id: v.chart_id, you: v.username === myName };
+            });
+            drawOnline();
+        });
+        sock.on('connect', beat);   // after a reconnect: write own heartbeat, refresh the list
+    }
+
     // ---------- start ----------
     loadFeed();
     beat();

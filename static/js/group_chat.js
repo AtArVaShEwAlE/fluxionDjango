@@ -21,6 +21,8 @@
     var hasMore = false;
     var unread = 0;
     var polling = false;
+    var again = false;       // a push came while a poll was running: poll once more
+    var live = false;        // socket up = slow poll
     var seenSent = 0;
 
     function api(url, method, body) {
@@ -178,7 +180,8 @@
     }
 
     function poll() {
-        if (polling || document.hidden || !known) return;
+        if (polling) { again = true; return; }
+        if (document.hidden || !known) return;
         polling = true;
         api('/group-messages/' + gid + '?after=' + lastId()).then(function (d) {
             var wasBottom = nearBottom();
@@ -192,7 +195,10 @@
             } else if (theirs) {
                 setBadge(unread + theirs);
             }
-        }).catch(function () { /* next tick retries */ }).then(function () { polling = false; });
+        }).catch(function () { /* next tick retries */ }).then(function () {
+            polling = false;
+            if (again) { again = false; poll(); }
+        });
     }
 
     if (more) {
@@ -243,6 +249,22 @@
     // start: initial unread count for the tab badge, then the thread
     api('/group-unread/' + gid).then(function (d) { if (!active()) setBadge(d.chat || 0); }).catch(function () {});
     loadFirst();
-    setInterval(poll, 5000);
+    // Phase 33 B3: push from the group socket (made in group_live.js). Socket up = poll every 60 s. Down = every 5 s.
+    setInterval(function () { if (!live) poll(); }, 5000);
+    setInterval(function () { if (live) poll(); }, 60000);
+    var sock = window.fluxGroupSocket;
+    if (sock) {
+        live = !!sock.connected;
+        sock.on('connect', function () { live = true; poll(); });   // poll once: catch what we missed while down
+        sock.on('disconnect', function () { live = false; });
+        sock.on('connect_error', function () { live = false; });
+        sock.on('chat.message', function () { poll(); });
+        sock.on('chat.deleted', function (d) {
+            if (!d || !known[d.id]) return;
+            all = all.filter(function (m) { return m.id !== d.id; });
+            delete known[d.id];
+            render();
+        });
+    }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
 })();
