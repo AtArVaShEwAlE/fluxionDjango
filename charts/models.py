@@ -4,9 +4,14 @@ from django.conf import settings
 from django.db import models
 from .board_models import Dashboard  # noqa: F401  (registers the model)
 from .registry import CHOICES
-
+from . import thumbs  # noqa: F401  (connects the cleanup that removes preview pictures)
 class Chart(models.Model):
     CHART_TYPES = CHOICES
+
+    @property
+    def has_thumb(self):
+        """True when a real preview picture was saved (charts/thumbs.py)."""
+        return thumbs.exists(self.pk)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                               related_name='charts')
     dataset = models.ForeignKey('datasets.Dataset', on_delete=models.CASCADE,

@@ -338,12 +338,28 @@ window.FluxionThumbs = (function () {
         el.classList.add('has-art');
     }
 
-    function tile(type, span) {
+    // A real picture saved with the chart (css/chart_thumbs.css). Laid over the drawn one only after it has loaded,
+    // so a missing or broken picture never leaves a hole.
+    function addReal(el, src) {
+        if (!el || !src) return;
+        const img = new Image();
+        img.className = 'thumb-real';
+        img.alt = '';
+        img.decoding = 'async';
+        img.onload = function () {
+            el.appendChild(img);
+            el.classList.add('has-real');
+        };
+        img.src = src;
+    }
+
+    function tile(type, span, real) {
         const el = document.createElement('span');
         el.className = 'report-tile';
         el.style.background = setFor(type).bg;
         if (span) el.style.gridColumn = 'span ' + span;
         el.innerHTML = '<span class="thumb-art">' + svg(type) + '</span>';
+        if (real) addReal(el, real);
         return el;
     }
 
@@ -364,10 +380,10 @@ window.FluxionThumbs = (function () {
             if (used + span > 12) { rows++; used = 0; }
             if (rows > 2) break;
             used += span;
-            shown.push({ type: items[i].type, span: span });
+            shown.push({ type: items[i].type, span: span, thumb: items[i].thumb });
         }
         grid.className = 'report-thumb-grid is-board';
-        shown.forEach(it => grid.appendChild(tile(it.type, it.span)));
+        shown.forEach(it => grid.appendChild(tile(it.type, it.span, it.thumb)));
         showMore(moreEl, items.length - shown.length);
     }
 
@@ -388,5 +404,5 @@ window.FluxionThumbs = (function () {
         observer.observe(el);
     }
 
-    return { svg: svg, fillCard: fillCard, mosaic: mosaic, board: board, whenVisible: whenVisible, types: Object.keys(DRAW) };
+    return { svg: svg, fillCard: fillCard, addReal: addReal, mosaic: mosaic, board: board, whenVisible: whenVisible, types: Object.keys(DRAW) };
 })();

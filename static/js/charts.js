@@ -450,6 +450,7 @@ function initCardThumbs() {
     if (!window.FluxionThumbs) return;
     document.querySelectorAll('.chart-card').forEach(function (card) {
         FluxionThumbs.fillCard(card.querySelector('.chart-thumb'), card.dataset.type);
+        if (card.dataset.thumb) FluxionThumbs.addReal(card.querySelector('.chart-thumb'), '/chart-thumb/' + card.dataset.id);
     });
 }
 

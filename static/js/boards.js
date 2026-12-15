@@ -85,7 +85,7 @@ async function renderBoardThumb(card) {
         const data = node ? JSON.parse(node.textContent) : null;
         const tiles = (data && data.tiles) || [];
         if (!tiles.length) return;   // empty board: the faint icon stays
-        FluxionThumbs.board(grid, tiles.map(t => ({ type: t.chart_type, size: t.size })), card.querySelector('.report-thumb-more'));
+        FluxionThumbs.board(grid, tiles.map(t => ({ type: t.chart_type, size: t.size, thumb: t.has_thumb ? '/chart-thumb/' + t.chart_id : '' })), card.querySelector('.report-thumb-more'));
     } catch (error) {
         console.warn('Thumbnail failed for board', card.dataset.id, error);
     }

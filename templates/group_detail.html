@@ -90,6 +90,7 @@
         <div class="card-header"><h3 class="card-title">Shared charts ({{ shares|length }})</h3></div>
         {% for sh in shares %}
         <div class="gr-row" data-share="{{ sh.id }}" data-chart="{{ sh.chart_id }}">
+            {% if sh.has_thumb %}<img class="gr-thumb" src="{% url 'group_chart_thumb' group.id sh.chart_id %}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
             <div class="gr-row-main">
                 <strong>{{ sh.title }}</strong>
                 <span class="gr-sub">{{ sh.type }} &middot; shared by {{ sh.by }} &middot; <span class="gr-perm gr-perm-{{ sh.permission }}">{{ sh.permission_label }}</span></span>
@@ -253,6 +254,7 @@
 <link rel="stylesheet" href="{% static 'css/group_shell.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/group_chat.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/group_media.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/chart_thumbs.css' %}">
 {% endblock %}
 
 {% block extra_js %}

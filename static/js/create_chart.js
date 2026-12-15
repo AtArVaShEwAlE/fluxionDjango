@@ -788,6 +788,7 @@ function handleSaveChart() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
+            sendThumb('/chart-thumb-save/' + data.chart_id);
             alert('Chart saved successfully!\n\nYou can view it in "My Charts" page.');
             const goToCharts = confirm('Would you like to go to My Charts page now?');
             if (goToCharts) {
@@ -828,7 +829,9 @@ function handleUpdateExistingChart(force) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            window.location.href = editGroupId ? `/group/${editGroupId}` : '/charts';
+            sendThumb(editGroupId ? `/group-chart-thumb-save/${editGroupId}/${editingChartId}` : `/chart-thumb-save/${editingChartId}`).then(function () {
+                window.location.href = editGroupId ? `/group/${editGroupId}` : '/charts';
+            });
         } else {
             if (data.conflict && confirm(data.error + '\n\nSave anyway and overwrite their changes? You can bring theirs back from History.')) { handleUpdateExistingChart(true); return; }
             alert('Error updating chart: ' + (data.error || 'Unknown error'));
@@ -868,6 +871,52 @@ function buildChartConfigPayload() {
     chartConfig.base_version = editBase;
     chartConfig.force = forceSave;
     return chartConfig;
+}
+
+// Small preview picture of the chart, saved next to it. My Charts, Boards and the group page show it.
+// Never blocks saving: any problem (blank chart, no canvas support, network) just skips the picture.
+function sendThumb(url) {
+    try {
+        if (!chartCanvas || !chartCanvas.width || !chartCanvas.height) return Promise.resolve();
+        let image = '';
+        // 320 x 200 first. A very busy chart (thousands of dots) makes a big PNG, so retry smaller before giving up.
+        const sizes = [320, 240, 160];
+        for (let s = 0; s < sizes.length && !image; s++) {
+            const width = sizes[s];
+            const height = width * 5 / 8;
+            const out = document.createElement('canvas');
+            out.width = width;
+            out.height = height;
+            const ctx = out.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            const k = Math.min((width - 8) / chartCanvas.width, (height - 8) / chartCanvas.height);
+            const w = chartCanvas.width * k;
+            const h = chartCanvas.height * k;
+            ctx.drawImage(chartCanvas, (width - w) / 2, (height - h) / 2, w, h);
+            if (s === 0) {
+                // a chart that has not painted yet is all white: do not replace a good picture with it
+                const px = ctx.getImageData(0, 0, width, height).data;
+                let ink = 0;
+                for (let i = 0; i < px.length; i += 64) {
+                    if (px[i] < 245 || px[i + 1] < 245 || px[i + 2] < 245) ink++;
+                }
+                if (ink < 12) return Promise.resolve();
+            }
+            const data = out.toDataURL('image/png');
+            if (data.length <= 199000) image = data;   // the server refuses more than about 150 KB of PNG
+        }
+        if (!image) return Promise.resolve();
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': meta ? meta.content : '' },
+            body: JSON.stringify({ image: image }),
+            keepalive: image.length < 60000
+        }).catch(function () { /* the picture is optional */ });
+    } catch (e) {
+        return Promise.resolve();
+    }
 }
 
 function handleDownloadChart() {

@@ -104,7 +104,7 @@ def group_detail(request, group_id):
     ctx['shares'] = [{
         'id': sh.id, 'chart_id': sh.chart_id, 'title': sh.chart.title,
         'type': sh.chart.get_chart_type_display() or sh.chart.chart_type,
-        'by': sh.shared_by.username, 'permission': sh.permission,
+        'by': sh.shared_by.username, 'permission': sh.permission, 'has_thumb': sh.chart.has_thumb,
         'permission_label': sh.get_permission_display(),
         'can_copy': sh.permission == 'copy' and sh.shared_by_id != request.user.id and my_role != 'viewer',
         'can_remove': sh.shared_by_id == request.user.id or my_role in ('owner', 'admin'),

@@ -113,7 +113,8 @@ def board_payload(board, request):
             'title': chart.title,
             'chart_type': chart.chart_type,
             'config': chart.config,
-                'data_url': reverse('chart_data', args=[chart.id]),
+            'data_url': reverse('chart_data', args=[chart.id]),
+            'has_thumb': chart.has_thumb,
         })
     return {'id': board.id, 'title': board.title,
             'refresh_seconds': board.refresh_seconds, 'tiles': tiles,
