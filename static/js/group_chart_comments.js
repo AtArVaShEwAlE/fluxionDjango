@@ -47,7 +47,8 @@
         row.setAttribute('data-id', c.id);
         const main = el('div', 'gr-row-main');
         main.appendChild(el('strong', '', c.by));
-        main.appendChild(el('span', 'gr-sub', ' · ' + ago(c.at)));
+        const when = el('span', 'gr-sub', ' · ' + ago(c.at) + (c.edited_at ? ' · edited' : ''));
+        main.appendChild(when);
         const body = el('div', '', c.body);
         body.style.whiteSpace = 'pre-wrap';
         body.style.wordBreak = 'break-word';
@@ -62,11 +63,62 @@
                 catch (e) { msg.textContent = e.message; }
             });
             const acts = el('div', 'gr-row-acts');
+            if (c.can_edit) {
+                const edit = el('button', 'btn btn-secondary btn-sm', 'Edit');
+                edit.type = 'button';
+                edit.addEventListener('click', function () { startEdit(c, body, when, edit); });
+                acts.appendChild(edit);
+            }
             acts.appendChild(del);
             row.appendChild(acts);
         }
         list.appendChild(row);
         last = Math.max(last, c.id);
+    }
+
+    function startEdit(c, body, when, editBtn) {
+        const box = el('textarea', 'gr-input');
+        box.maxLength = 2000;
+        box.rows = 3;
+        box.value = c.body;
+        const bar = el('div');
+        bar.style.cssText = 'display:flex;gap:0.5rem;margin-top:0.4rem';
+        const save = el('button', 'btn btn-primary btn-sm', 'Save');
+        save.type = 'button';
+        const cancel = el('button', 'btn btn-secondary btn-sm', 'Cancel');
+        cancel.type = 'button';
+        bar.appendChild(save);
+        bar.appendChild(cancel);
+        body.style.display = 'none';
+        editBtn.style.display = 'none';
+        body.parentNode.appendChild(box);
+        body.parentNode.appendChild(bar);
+        box.focus();
+        function close() {
+            box.remove();
+            bar.remove();
+            body.style.display = '';
+            editBtn.style.display = '';
+        }
+        cancel.addEventListener('click', close);
+        save.addEventListener('click', async function () {
+            const text = box.value.trim();
+            if (!text) { msg.textContent = 'Write something first'; return; }
+            if (text === c.body) { close(); return; }
+            save.disabled = true;
+            msg.textContent = '';
+            try {
+                const data = await send('/group-comment-edit/' + gid + '/' + c.id, 'POST', { body: text });
+                c.body = data.comment.body;
+                c.edited_at = data.comment.edited_at;
+                body.textContent = c.body;
+                when.textContent = ' · ' + ago(c.at) + ' · edited';
+                close();
+            } catch (e) {
+                msg.textContent = e.message;
+                save.disabled = false;
+            }
+        });
     }
 
     async function poll(first) {

@@ -51,6 +51,7 @@ urlpatterns = [
     path('group-comments/<int:group_id>/<int:chart_id>', discuss.comments_list, name='group_comments'),
     path('group-comment-add/<int:group_id>/<int:chart_id>', discuss.comment_add, name='group_comment_add'),
     path('group-comment-delete/<int:group_id>/<int:comment_id>', discuss.comment_delete, name='group_comment_delete'),
+    path('group-comment-edit/<int:group_id>/<int:comment_id>', discuss.comment_edit, name='group_comment_edit'),
     path('group-activity/<int:group_id>', discuss.activity_list, name='group_activity'),
     path('group-presence/<int:group_id>', discuss.presence, name='group_presence'),
     # 29F: unread badges, mentions, public links

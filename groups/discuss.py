@@ -59,7 +59,9 @@ def _shared(request, group_id, chart_id):
 def _comment_dict(c, mine):
     can_delete = c.author_id == mine.user_id or mine.role in ('owner', 'admin')
     return {'id': c.id, 'by': c.author.username if c.author_id else 'a former member', 'mine': c.author_id == mine.user_id,
-            'can_delete': can_delete, 'body': c.body, 'at': c.created_at.isoformat()}
+            'can_delete': can_delete, 'can_edit': c.author_id == mine.user_id and mine.role in POST_ROLES,
+            'body': c.body, 'at': c.created_at.isoformat(),
+            'edited_at': c.edited_at.isoformat() if c.edited_at else None}
 
 
 @login_required
@@ -101,6 +103,39 @@ def comment_add(request, group_id, chart_id):
         hit = (Membership.objects.filter(group=mine.group, user__username__in=list(names)[:10])
                .exclude(user=request.user).values_list('user_id', flat=True))
         CommentMention.objects.bulk_create([CommentMention(comment=c, user_id=u) for u in hit], ignore_conflicts=True)
+    return JsonResponse({'success': True, 'comment': _comment_dict(c, mine)})
+
+
+def comment_edit(request, group_id, comment_id):
+    """Only the author edits, and only while still allowed to post. Admins can delete but not rewrite."""
+    mine = services.get_membership(request.user, group_id)
+    if mine is None:
+        return _err('Not found', 404)
+    c = ChartComment.objects.select_related('author').filter(pk=comment_id, group_id=group_id).first()
+    if c is None:
+        return _err('Not found', 404)
+    if c.author_id != request.user.id:
+        return _err('Only the author can edit a comment', 403)
+    if mine.role not in POST_ROLES:
+        return _err('Viewers cannot comment', 403)
+    data, error = _body(request)
+    if error:
+        return error
+    text = data.get('body')
+    text = text.strip() if isinstance(text, str) else ''
+    if not text:
+        return _err('Write something first')
+    if len(text) > MAX_COMMENT:
+        return _err(f'At most {MAX_COMMENT} characters')
+    if text != c.body:
+        c.body = text
+        c.edited_at = timezone.now()
+        c.save(update_fields=['body', 'edited_at'])
+        names = {n.rstrip('.') for n in re.findall(r'(?<![\w@])@([\w.@+-]{1,150})', text)}
+        if names:   # a NEW @username gets a mention. Names already mentioned are ignored (unique pair), so no repeat ping
+            hit = (Membership.objects.filter(group=mine.group, user__username__in=list(names)[:10])
+                   .exclude(user=request.user).values_list('user_id', flat=True))
+            CommentMention.objects.bulk_create([CommentMention(comment=c, user_id=u) for u in hit], ignore_conflicts=True)
     return JsonResponse({'success': True, 'comment': _comment_dict(c, mine)})
 
 

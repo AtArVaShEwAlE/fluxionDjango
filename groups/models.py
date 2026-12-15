@@ -197,8 +197,8 @@ class ChartComment(models.Model):
     """A comment on a chart, inside one group (Phase 29D). Same chart in two groups = two threads."""
     chart = models.ForeignKey('charts.Chart', on_delete=models.CASCADE, related_name='group_comments')
     group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='chart_comments')
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
-                               on_delete=models.SET_NULL, related_name='chart_comments')
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,on_delete=models.SET_NULL, related_name='chart_comments')
+    edited_at = models.DateTimeField(null=True, blank=True)   # set when the author edits the text
     body = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
