@@ -9,6 +9,7 @@
     const csrf = meta ? meta.content : '';
     const $ = id => document.getElementById(id);
 
+    const VIEWABLE = ['image', 'gif', 'video'];      // shown in the full-screen viewer; PDFs open in a new tab
     const KINDS = [['all', 'All'], ['image', 'Images'], ['gif', 'GIFs'], ['video', 'Videos'], ['pdf', 'PDFs'], ['other', 'Other']];
     const state = { items: [], usage: null, canUpload: false, filter: 'all', loaded: false };
 
@@ -42,8 +43,11 @@
         return m ? m[1].toUpperCase() : 'FILE';
     }
 
-    async function api(url, method) {
-        const response = await fetch(url, { method: method || 'GET', headers: { 'X-CSRFToken': csrf }, credentials: 'same-origin' });
+    async function api(url, method, body) {
+        const headers = { 'X-CSRFToken': csrf };
+        if (body !== undefined) headers['Content-Type'] = 'application/json';
+        const response = await fetch(url, { method: method || 'GET', headers: headers, credentials: 'same-origin',
+                                            body: body === undefined ? undefined : JSON.stringify(body) });
         let data = {};
         try { data = await response.json(); } catch (e) { /* non-JSON error page */ }
         if (!response.ok || !data.success) throw new Error(data.error || 'Server error (' + response.status + ')');
@@ -87,12 +91,16 @@
 
     function card(it) {
         const open = h('a', { class: 'btn btn-secondary btn-sm', href: it.url, target: '_blank', rel: 'noopener', text: it.inline ? 'Open' : 'View info' });
+        if (VIEWABLE.indexOf(it.kind) !== -1) open.setAttribute('data-gm-open', String(it.id));   // image, GIF, video open in the viewer
         const parts = [];
         if (it.inline) parts.push(open);
         parts.push(h('a', { class: 'btn btn-secondary btn-sm', href: it.url + '?download=1', download: it.name, text: 'Download' }));
+        if (it.can_delete) parts.push(h('button', { type: 'button', class: 'btn btn-secondary btn-sm', 'data-gm-rename': String(it.id), text: 'Rename' }));
         if (it.can_delete) parts.push(h('button', { type: 'button', class: 'btn btn-danger btn-sm', 'data-gm-delete': String(it.id), text: 'Delete' }));
+        const pv = h('div', { class: 'gm-preview' }, preview(it));
+        if (it.kind === 'image' || it.kind === 'gif') pv.setAttribute('data-gm-open', String(it.id));   // video keeps its own controls here
         const node = h('div', { class: 'gm-card', 'data-id': String(it.id), 'data-kind': it.kind },
-            h('div', { class: 'gm-preview' }, preview(it)),
+            pv,
             h('div', { class: 'gm-info' },
                 h('div', { class: 'gm-name', title: it.name, text: it.name }),
                 h('div', { class: 'gr-sub', text: bytes(it.size) + ' · ' + it.by + ' · ' + when(it.at) }),
@@ -202,6 +210,101 @@
         }
     }
 
+    async function rename(id) {
+        const it = state.items.find(function (x) { return x.id === id; });
+        if (!it) return;
+        const name = window.prompt('New name for this file:', it.name);
+        if (name === null) return;
+        const clean = name.trim();
+        if (!clean || clean === it.name) return;
+        try {
+            const data = await api('/group-media-rename/' + gid + '/' + id, 'POST', { name: clean });
+            Object.assign(it, data.item);                    // same object the viewer list points to
+            render();
+            if (lb.node && !lb.node.hidden) lbShow();
+            say('Renamed.');
+        } catch (err) {
+            say(err.message, true);
+        }
+    }
+
+    // ---------- full-screen viewer (image, GIF, video) ----------
+    const lb = { node: null, list: [], index: 0, opener: null };
+
+    function lbBuild() {
+        lb.stage = h('div', { class: 'gm-lb-stage' });
+        lb.title = h('div', { class: 'gm-lb-title' });
+        lb.count = h('span', { class: 'gm-lb-count' });
+        lb.rename = h('button', { type: 'button', class: 'gm-lb-btn', text: 'Rename' });
+        lb.dl = h('a', { class: 'gm-lb-btn', text: 'Download' });
+        lb.close = h('button', { type: 'button', class: 'gm-lb-btn', 'aria-label': 'Close viewer', text: 'Close' });
+        lb.prev = h('button', { type: 'button', class: 'gm-lb-nav gm-lb-prev', 'aria-label': 'Previous file', text: '\u2039' });
+        lb.next = h('button', { type: 'button', class: 'gm-lb-nav gm-lb-next', 'aria-label': 'Next file', text: '\u203A' });
+        lb.node = h('div', { class: 'gm-lb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'File viewer', hidden: '' },
+            h('div', { class: 'gm-lb-bar' }, lb.title, lb.count, lb.rename, lb.dl, lb.close), lb.prev, lb.stage, lb.next);
+        document.body.append(lb.node);
+        lb.close.addEventListener('click', lbClose);
+        lb.prev.addEventListener('click', function () { lbStep(-1); });
+        lb.next.addEventListener('click', function () { lbStep(1); });
+        lb.rename.addEventListener('click', function () { const it = lb.list[lb.index]; if (it) rename(it.id); });
+        lb.node.addEventListener('click', function (e) { if (e.target === lb.node || e.target === lb.stage) lbClose(); });
+        document.addEventListener('keydown', function (e) {
+            if (lb.node.hidden) return;
+            if (e.key === 'Escape') { e.preventDefault(); lbClose(); }
+            else if (e.key === 'ArrowLeft') lbStep(-1);
+            else if (e.key === 'ArrowRight') lbStep(1);
+            else if (e.key === 'Tab') {                      // keep Tab inside the viewer
+                const f = [].filter.call(lb.node.querySelectorAll('button, a[href]'), function (el) { return !el.hidden; });
+                if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+                else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+            }
+        });
+    }
+
+    function lbShow() {
+        const it = lb.list[lb.index];
+        lb.stage.textContent = '';                           // also drops the old <video>, so it stops playing
+        if (!it) { lbClose(); return; }
+        lb.title.textContent = it.name;
+        lb.title.title = it.name;
+        lb.count.textContent = (lb.index + 1) + ' / ' + lb.list.length;
+        lb.dl.href = it.url + '?download=1';
+        lb.dl.setAttribute('download', it.name);
+        lb.rename.hidden = !it.can_delete;                   // same rule as delete: uploader or admin / owner
+        lb.prev.hidden = lb.next.hidden = lb.list.length < 2;
+        lb.stage.append(it.kind === 'video'
+            ? h('video', { src: it.url, controls: '', playsinline: '' })
+            : h('img', { src: it.url, alt: it.name }));
+    }
+
+    function lbStep(delta) {
+        if (lb.list.length < 2) return;
+        lb.index = (lb.index + delta + lb.list.length) % lb.list.length;
+        lbShow();
+    }
+
+    function lbOpen(id) {
+        const list = visible().filter(function (it) { return VIEWABLE.indexOf(it.kind) !== -1; });   // follows the filter, search and sort
+        const index = list.findIndex(function (it) { return it.id === id; });
+        if (index < 0) return;
+        if (!lb.node) lbBuild();
+        lb.list = list;
+        lb.index = index;
+        lb.opener = document.activeElement;
+        lb.node.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lbShow();
+        lb.close.focus();
+    }
+
+    function lbClose() {
+        if (!lb.node || lb.node.hidden) return;
+        lb.node.hidden = true;
+        lb.stage.textContent = '';
+        document.body.style.overflow = '';
+        if (lb.opener && lb.opener.focus) lb.opener.focus();
+    }
+
     // ---------- wiring ----------
     function init() {
         $('gmPick').addEventListener('click', function () { $('gmFile').click(); });
@@ -217,6 +320,15 @@
         $('gmSearch').addEventListener('input', render);
         $('gmSort').addEventListener('change', render);
         $('gmGrid').addEventListener('click', function (e) {
+            const view = e.target.closest('[data-gm-open]');
+            if (view) {
+                if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;   // let "open in new tab" keep working
+                e.preventDefault();
+                lbOpen(Number(view.getAttribute('data-gm-open')));
+                return;
+            }
+            const ren = e.target.closest('[data-gm-rename]');
+            if (ren) { rename(Number(ren.getAttribute('data-gm-rename'))); return; }
             const del = e.target.closest('[data-gm-delete]');
             if (del) remove(Number(del.getAttribute('data-gm-delete')));
         });

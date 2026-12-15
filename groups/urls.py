@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import chart_edit, chat, discuss, group_items, live_boards, public_items, sharing, unread, views, media
+from . import chart_edit, chat, discuss, group_items, live_boards, public_items, sharing, unread, views, media, media_folders
 urlpatterns = [
     path('groups', views.groups_page, name='groups'),
     path('create-group', views.create_group, name='create_group'),
@@ -78,6 +78,10 @@ urlpatterns = [
     path('group-media-upload/<int:group_id>', media.group_media_upload, name='group_media_upload'),
     path('group-media-file/<int:group_id>/<int:item_id>', media.group_media_file, name='group_media_file'),
     path('group-media-delete/<int:group_id>/<int:item_id>', media.group_media_delete, name='group_media_delete'),
+    path('group-media-folder-create/<int:group_id>', media_folders.folder_create, name='group_media_folder_create'),
+    path('group-media-folder-rename/<int:group_id>/<int:folder_id>', media_folders.folder_rename, name='group_media_folder_rename'),
+    path('group-media-folder-delete/<int:group_id>/<int:folder_id>', media_folders.folder_delete, name='group_media_folder_delete'),
+    path('group-media-move/<int:group_id>/<int:item_id>', media_folders.media_move, name='group_media_move'),
     path('group-media-rename/<int:group_id>/<int:item_id>', media.group_media_rename, name='group_media_rename'),
 ]
 

@@ -33,6 +33,11 @@ VERBS = {
     'media_uploaded': 'uploaded file “{label}”',
     'media_deleted': 'deleted file “{label}”',
     'media_renamed': 'renamed file “{label}” to “{extra}”',
+    'folder_made': 'made folder “{label}”',
+    'folder_renamed': 'renamed folder “{label}” to “{extra}”',
+    'folder_deleted': 'deleted folder “{label}”',
+    'media_moved': 'moved file “{label}” to “{extra}”',
+    'media_renamed': 'renamed file “{label}” to “{extra}”',
 }
 
 

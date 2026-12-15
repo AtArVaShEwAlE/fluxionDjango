@@ -159,6 +159,7 @@
             <div class="gm-queue" id="gmQueue"></div>
         </div>
         <p class="gr-sub gm-viewer" id="gmViewer" hidden>Viewers can open and download files but cannot upload.</p>
+        <div class="gm-folders" id="gmFolders" hidden></div>
         <div class="gm-tools" id="gmTools" hidden>
             <div class="gm-chips" id="gmChips"></div>
             <input type="search" id="gmSearch" class="gr-input" placeholder="Search files..." aria-label="Search files">
@@ -251,7 +252,7 @@
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
 <link rel="stylesheet" href="{% static 'css/group_shell.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/group_chat.css' %}?v=3">
-<link rel="stylesheet" href="{% static 'css/group_media.css' %}">
+<link rel="stylesheet" href="{% static 'css/group_media.css' %}?v=2">
 {% endblock %}
 
 {% block extra_js %}
@@ -260,5 +261,5 @@
 <script src="{% static 'js/group_live_boards.js' %}"></script>
 <script src="{% static 'js/group_ui.js' %}"></script>
 <script src="{% static 'js/group_chat.js' %}"></script>
-<script src="{% static 'js/group_media.js' %}"></script>
+<script src="{% static 'js/group_media.js' %}?v=2"></script>
 {% endblock %}

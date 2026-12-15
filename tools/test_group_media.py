@@ -134,7 +134,7 @@ try:
     # ---- listing ----
     data = js(C['c'].get(LIST))
     check('viewer sees all files', len(data['items']), 14 + 5)
-    check('row fields', sorted(data['items'][0].keys()), [['at', 'by', 'can_delete', 'id', 'inline', 'kind', 'name', 'size', 'url']])
+    check('row fields', sorted(data['items'][0].keys()), [['at', 'by', 'can_delete', 'folder_id', 'id', 'inline', 'kind', 'name', 'size', 'url']])
     check('viewer can delete none', any(i['can_delete'] for i in data['items']), False)
     mine = js(C['b'].get(LIST))['items']
     check('uploader can delete own', all(i['can_delete'] for i in mine), True)

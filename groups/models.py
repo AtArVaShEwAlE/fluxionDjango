@@ -7,6 +7,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils import timezone
 
 ROLE_OWNER = 'owner'
@@ -302,6 +303,21 @@ class GroupLiveBoard(models.Model):
         return f'live board {self.canvas_id} in group {self.group_id}'
 
 # ---- append to groups/models.py (needs: import os, from django.db.models.signals import post_delete, from django.dispatch import receiver) ----
+class GroupMediaFolder(models.Model):
+    """A flat folder for a group's media files (no nesting). Deleting a folder never deletes files."""
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='media_folders')
+    name = models.CharField(max_length=60)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name='group_media_folders_made')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['name']
+        constraints = [models.UniqueConstraint(Lower('name'), 'group', name='uniq_group_media_folder_name')]
+
+    def __str__(self):
+        return self.name
+
 class GroupMedia(models.Model):
     """A file a member uploaded to a group (Phase 31). Stored privately under UPLOAD_ROOT/group_media/<group id>/."""
     group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='media_files')
@@ -312,6 +328,7 @@ class GroupMedia(models.Model):
     mime = models.CharField(max_length=60)                          # decided from the file's bytes, not trusted from the browser
     kind = models.CharField(max_length=10)                          # image | gif | video | pdf | other
     size = models.BigIntegerField()
+    folder = models.ForeignKey('GroupMediaFolder', null=True, blank=True, on_delete=models.SET_NULL, related_name='files')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -16,7 +16,7 @@ from django.utils.http import content_disposition_header
 from django.views.decorators.http import require_GET, require_POST
 
 from . import activity, services
-from .models import GroupMedia
+from .models import GroupMedia, GroupMediaFolder
 
 UPLOAD_ROLES = ('owner', 'admin', 'member')       # viewers can look, not upload
 MANAGE_ROLES = ('owner', 'admin')                 # may delete anybody's file
@@ -93,6 +93,7 @@ def _row(item, user, role):
         'by': item.uploaded_by.username if item.uploaded_by_id else 'a former member',
         'at': item.created_at.isoformat(),
         'inline': item.kind != 'other',
+        'folder_id': item.folder_id,
         'can_delete': item.uploaded_by_id == user.id or role in MANAGE_ROLES,
         'url': f'/group-media-file/{item.group_id}/{item.id}',
     }
@@ -111,8 +112,10 @@ def group_media_list(request, group_id):
     if mine is None:
         return _err('Not found', 404)
     items = GroupMedia.objects.filter(group_id=group_id).select_related('uploaded_by')[:MAX_LIST]
+    from .media_folders import folder_rows       # here, not at the top: media_folders imports this module
     return JsonResponse({'success': True, 'can_upload': mine.role in UPLOAD_ROLES,
-                         'usage': _usage(group_id), 'items': [_row(i, request.user, mine.role) for i in items]})
+                         'usage': _usage(group_id), 'items': [_row(i, request.user, mine.role) for i in items],
+                         'folders': folder_rows(group_id, request.user, mine.role)})
 
 
 @login_required
@@ -130,6 +133,13 @@ def group_media_upload(request, group_id):
         return _err('The file is empty')
     if upload.size > max_file_bytes():
         return _err('That file is too big (max %d MB)' % (max_file_bytes() // (1024 * 1024)), 413)
+    target = None                                # optional folder to put the file in
+    raw_folder = request.POST.get('folder_id', '').strip()
+    if raw_folder:
+        if raw_folder.isdigit() and len(raw_folder) <= 9:
+            target = GroupMediaFolder.objects.filter(pk=int(raw_folder), group_id=group_id).first()
+        if target is None:
+            return _err('Folder not found', 404)
     since = timezone.now() - timedelta(minutes=RATE_WINDOW_MINUTES)
     if GroupMedia.objects.filter(uploaded_by=request.user, created_at__gte=since).count() >= RATE_MAX_UPLOADS:
         return _err('Too many uploads. Wait a few minutes.', 429)
@@ -150,7 +160,7 @@ def group_media_upload(request, group_id):
             for chunk in upload.chunks():
                 out.write(chunk)
         item = GroupMedia.objects.create(group=mine.group, uploaded_by=request.user, original_name=clean_name(upload.name),
-                                         stored_name=stored, mime=mime, kind=kind, size=upload.size)
+                                         stored_name=stored, mime=mime, kind=kind, size=upload.size, folder=target)
     except Exception:
         try:
             os.remove(path)

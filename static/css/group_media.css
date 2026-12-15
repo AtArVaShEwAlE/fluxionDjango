@@ -31,3 +31,23 @@ body.page-group-detail .gm-acts .btn { text-decoration: none; }
 body.page-group-detail #gmMsg { margin: .75rem 0 0; }
 body.page-group-detail #gmMsg.gm-bad { color: #b42318; }
 @media (max-width: 600px) { body.page-group-detail .gm-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } body.page-group-detail .gm-tools .gr-input { width: 100%; } }
+
+/* full-screen viewer (Phase 32). The element is added to <body> by group_media.js. */
+.gm-lb { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; background: rgba(8, 14, 11, 0.94); color: #ffffff; }
+.gm-lb[hidden], .gm-lb [hidden] { display: none !important; }
+.gm-lb-bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem; }
+.gm-lb-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.gm-lb-count { font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); white-space: nowrap; }
+.gm-lb-btn { border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; color: #ffffff; border-radius: 8px; padding: 0.3rem 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer; text-decoration: none; }
+.gm-lb-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+.gm-lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 4rem 1rem; }
+.gm-lb-stage img, .gm-lb-stage video { max-width: 100%; max-height: calc(100vh - 6.5rem); object-fit: contain; background: #000000; border-radius: 6px; }
+.gm-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 64px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.12); color: #ffffff; font-size: 2rem; line-height: 1; cursor: pointer; }
+.gm-lb-nav:hover { background: rgba(255, 255, 255, 0.25); }
+.gm-lb-prev { left: 0.5rem; }
+.gm-lb-next { right: 0.5rem; }
+body.page-group-detail .gm-preview[data-gm-open] { cursor: zoom-in; }
+@media (max-width: 600px) {
+    .gm-lb-stage { padding: 0 0.5rem 4.5rem; }
+    .gm-lb-nav { top: auto; bottom: 1rem; transform: none; }
+}
