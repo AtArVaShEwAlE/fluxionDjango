@@ -1,5 +1,5 @@
 """Email notifications for groups (Phase 33 B4).
-Three events: a group invite, an @mention in a chart comment, a chart shared to a group.
+Events: a group invite, an @mention in a chart comment, a chart / report / board / live board shared to a group.
 Rules: never mail the actor, a blank address, or a user who turned mails off.
 A failed send is logged and never breaks the request. Mail goes out after the database commit.
 Plain text, short active sentences (ASD-STE100 style)."""
@@ -110,10 +110,17 @@ def mentioned(request, comment, user_ids):
     _queue(items)
 
 
-@_safe
-def chart_shared(request, share):
-    actor, chart, group = share.shared_by, share.chart, share.group
-    url = request.build_absolute_uri(reverse('group_chart', args=[group.id, chart.id]))
+LABELS = {'chart': 'chart', 'report': 'report', 'board': 'board', 'live': 'live board'}
+ROUTES = {'chart': 'group_chart', 'report': 'group_report', 'board': 'group_board', 'live': 'group_live_board'}
+
+
+def _shared(request, kind, actor, group, title, target_id):
+    """Mail every member except the actor: a chart, report, board or live board was shared to the group."""
+    if actor is None:
+        return
+    label = LABELS[kind]
+    url = request.build_absolute_uri(reverse(ROUTES[kind], args=[group.id, target_id]))
+    subject = f'{actor.username} shared the {label} "{title}" in the group "{group.name}"'
     items = []
     for m in Membership.objects.filter(group=group).exclude(user=actor).select_related('user'):
         user = m.user
@@ -121,8 +128,21 @@ def chart_shared(request, share):
             continue
         body = '\n'.join([
             f'Hello {_name(user)},', '',
-            f'{actor.username} shared the chart "{chart.title}" in the group "{group.name}".', '',
+            f'{actor.username} shared the {label} "{title}" in the group "{group.name}".', '',
             'To see it, open this link:', url,
         ] + _footer(request))
-        items.append((user, f'{actor.username} shared the chart "{chart.title}" in the group "{group.name}"', body))
+        items.append((user, subject, body))
     _queue(items)
+
+
+@_safe
+def chart_shared(request, share):
+    _shared(request, 'chart', share.shared_by, share.group, share.chart.title, share.chart_id)
+
+
+@_safe
+def item_shared(request, kind, row):
+    """kind = 'report', 'board' or 'live'. row = the NEW GroupReport / GroupBoard / GroupLiveBoard (a shared one)."""
+    title = {'report': lambda: row.report.title, 'board': lambda: row.board.title,
+             'live': lambda: row.canvas.title}[kind]()
+    _shared(request, kind, row.created_by, row.group, title, row.id)

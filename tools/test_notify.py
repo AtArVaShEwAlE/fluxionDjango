@@ -21,10 +21,13 @@ from django.test import Client, RequestFactory
 settings.MAILERS = {'default': {'BACKEND': 'django.core.mail.backends.locmem.EmailBackend'}}
 settings.DEFAULT_FROM_EMAIL = 'Fluxion <noreply@example.test>'
 
-from charts.models import Chart
+from charts.board_models import Dashboard
+from charts.models import Chart, Report
 from datasets.models import Dataset
 from groups import notify
-from groups.models import ChartShare, Group, GroupInvite, Membership
+from groups.models import (ChartShare, Group, GroupBoard, GroupInvite, GroupLiveBoard, GroupReport,
+                           Membership)
+from streaming.models import LiveCanvas
 
 User = get_user_model()
 RESULTS = {'n': 0, 'fail': 0}
@@ -123,6 +126,34 @@ def main():
         check('share: subject has no new line', '\n' in sent[0][1], False)
         check('share: subject text', sent[0][1], 'zz_test_owner shared the chart "Sales by region" in the group "zz_test_group"')
         check('share: greets by full name', sent[0][2].startswith('Hello Ann Lee,') or sent[1][2].startswith('Hello Ann Lee,'), True)
+
+        # --- report / board / live board shared to the group (through the real views) ---
+        c_owner = Client(); c_owner.force_login(owner)
+        report = Report.objects.create(owner=owner, title='Q3 report')
+        board = Dashboard.objects.create(owner=owner, title='Ops board')
+        canvas = LiveCanvas.objects.create(owner=owner, title='Server load')
+        both = ['zz_test_ann@example.test', 'zz_test_bob@example.test']
+        cases = (('report', 'report', report, GroupReport, {'report': report}, f'/share-item-group/report/{report.id}'),
+                 ('board', 'board', board, GroupBoard, {'board': board}, f'/share-item-group/board/{board.id}'),
+                 ('live board', 'live', canvas, GroupLiveBoard, {'canvas': canvas}, f'/share-live-board-group/{canvas.id}'))
+        for label, route, obj, model, lookup, url in cases:
+            r = post(c_owner, url, {'group_id': group.id})
+            check(f'{label} share = 200', r.status_code, 200)
+            sent = take()
+            check(f'{label} share: members except actor, off and blank', sorted(x[0] for x in sent), both)
+            check(f'{label} share: subject', sent[0][1],
+                  f'zz_test_owner shared the {label} "{obj.title}" in the group "zz_test_group"')
+            row = model.objects.get(group=group, **lookup)
+            check(f'{label} share: link to the group page of it',
+                  f'http://testserver/group/{group.id}/{route}/{row.id}' in sent[0][2], True)
+            r = post(c_owner, url, {'group_id': group.id})
+            check(f'{label} share again = 200', r.status_code, 200)
+            check(f'{label} share again: no second mail', take(), [])
+        c_viewer = Client(); c_viewer.force_login(blank)
+        vreport = Report.objects.create(owner=blank, title='Viewer report')
+        r = post(c_viewer, f'/share-item-group/report/{vreport.id}', {'group_id': group.id})
+        check('viewer cannot share a report = 403', r.status_code, 403)
+        check('viewer share: no mail', take(), [])
 
         # --- a failure never breaks the request ---
         with mock.patch('groups.notify.send_mail', side_effect=RuntimeError('smtp down')):

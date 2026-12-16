@@ -21,7 +21,7 @@ from charts.board_models import Dashboard
 from charts.slicers import board_slicer_options
 from charts.views import _filters_from_request, _run_chart
 
-from . import activity, services
+from . import activity, notify, services
 from .models import ChartShare, GroupBoard, GroupReport, Membership
 
 logger = logging.getLogger(__name__)
@@ -172,12 +172,13 @@ def share_item_group(request, kind, pk):
         return _err('Viewers cannot share', 403)
     field = 'report' if kind == 'report' else 'board'
     try:
-        _, created = MODELS[kind].objects.get_or_create(
+        row, created = MODELS[kind].objects.get_or_create(
             group=mine.group, **{field: obj}, defaults={'created_by': request.user})
     except IntegrityError:
         created = False
     if created:
         activity.log(mine.group, request.user, f'{kind}_shared', obj.title)
+        notify.item_shared(request, kind, row)   # B4: mail the other members, only when new
     return JsonResponse({'success': True, 'created': created})
 
 

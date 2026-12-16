@@ -10,7 +10,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from streaming.models import LiveCanvas
 
-from . import activity, services
+from . import activity, notify, services
 from .models import GroupLiveBoard, Membership
 
 SHARE_ROLES = ('owner', 'admin', 'member')     # viewers cannot share
@@ -97,12 +97,13 @@ def share_live_board_group(request, canvas_id):
     if mine.role not in SHARE_ROLES:
         return _err('Viewers cannot share', 403)
     try:
-        _, created = GroupLiveBoard.objects.get_or_create(
+        row, created = GroupLiveBoard.objects.get_or_create(
             group=mine.group, canvas=canvas, defaults={'created_by': request.user})
     except IntegrityError:
         created = False
     if created:
         activity.log(mine.group, request.user, 'live_shared', canvas.title)
+        notify.item_shared(request, 'live', row)   # B4: mail the other members, only when new
     return JsonResponse({'success': True, 'created': created})
 
 
