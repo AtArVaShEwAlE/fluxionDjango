@@ -38,6 +38,11 @@ def check(label, got, expected):
     print(('ok   ' if ok else 'FAIL ') + label + ('' if ok else f'  got={got!r} expected={expected!r}'))
 
 
+def pre_clean():
+    Group.objects.filter(name='zz_test_group').delete()
+    User.objects.filter(username__startswith='zz_test_').delete()
+
+
 async def open_socket(gid, user):
     comm = WebsocketCommunicator(APP, f'/ws/group/{gid}/')
     comm.scope['user'] = user
@@ -59,6 +64,7 @@ async def post(client, url, body=None):
 
 
 async def main():
+    await dbs(pre_clean)()   # rows left by a crashed run
     mk = dbs(User.objects.create_user)   # email is unique in this project: give each user one
     owner = await mk(username='zz_test_owner', email='zz_test_owner@example.test', password='pw')
     member = await mk(username='zz_test_member', email='zz_test_member@example.test', password='pw')

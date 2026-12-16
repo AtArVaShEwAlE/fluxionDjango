@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import activity, group_items, live_boards, services, unread
+from . import activity, group_items, live_boards, notify, services, unread
 from .models import (INVITE_ROLES, LINK_MAX_USES, MAX_DESC, MAX_NAME, MAX_OPEN_LINKS, MAX_OWNED,
                      RANK, ROLE_OWNER, ChartShare, Group, GroupInvite, Membership)
 
@@ -323,8 +323,9 @@ def invite_user(request, group_id):
     existing = [i for i in _active_invites(mine.group).filter(invited_user=target) if i.is_usable()]
     if existing:
         return JsonResponse({'success': True, 'message': 'Already invited'})
-    GroupInvite.objects.create(group=mine.group, role=role, created_by=request.user,
+    invite = GroupInvite.objects.create(group=mine.group, role=role, created_by=request.user,
                                invited_user=target, max_uses=1)
+    notify.invite_received(request, invite)
     return JsonResponse({'success': True, 'message': 'Invite sent'})
 
 

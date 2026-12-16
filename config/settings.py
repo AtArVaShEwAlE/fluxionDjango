@@ -164,6 +164,9 @@ else:
         },
     }
 
+# Sender of notification mails (group invites, mentions, shared charts)
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Fluxion <noreply@localhost>')
+
 # Custom user model (must be set before first migrate)
 AUTH_USER_MODEL = 'accounts.User'
 

@@ -19,7 +19,7 @@ from charts.views import _run_chart
 from datasets.models import Dataset
 from datasets.services import delete_cache, load_dataframe, save_cache
 
-from . import activity, services
+from . import activity, notify, services
 from .models import PERM_COPY, PERMS, ChartShare, Membership
 
 logger = logging.getLogger(__name__)
@@ -108,6 +108,7 @@ def share_chart_group(request, chart_id):
         chart=chart, group=mine.group, defaults={'permission': permission, 'shared_by': request.user})
     if created:
         activity.log(mine.group, request.user, 'chart_shared', chart.title)
+        notify.chart_shared(request, share)   # B4: only when created. A permission change sends nothing
     return JsonResponse({'success': True, 'created': created, 'permission': share.permission})
 
 

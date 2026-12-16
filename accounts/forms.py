@@ -56,8 +56,8 @@ class ProfileForm(forms.ModelForm):
     
     class Meta:
         model = User
-        fields = ('username', 'email', 'full_name')
-        
+        fields = ('username', 'email', 'full_name', 'email_notifications')
+        labels = {'email_notifications': 'Email me about group invites, mentions and shared charts'}        
     def clean_email(self):
         email = self.cleaned_data['email'].strip()
         if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():

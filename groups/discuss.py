@@ -12,7 +12,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
-
+from . import notify
 from . import activity, push, services
 from .models import ChartComment, ChartShare, CommentMention, GroupActivity, GroupPresence, Membership
 
@@ -98,6 +98,7 @@ def comment_add(request, group_id, chart_id):
         return _err('Slow down a little. Try again in a minute.', 429)
     c = ChartComment.objects.create(chart=share.chart, group=mine.group, author=request.user, body=text)
     activity.log(mine.group, request.user, 'comment_added', share.chart.title)
+    notify.mentioned(request, c, notify.mention_ids(mine.group, request.user, text))   # B4: all are new on a new comment
     names = {n.rstrip('.') for n in re.findall(r'(?<![\w@])@([\w.@+-]{1,150})', text)}
     if names:   # @username of another member of this group = an unread mention for them
         hit = (Membership.objects.filter(group=mine.group, user__username__in=list(names)[:10])
@@ -132,6 +133,8 @@ def comment_edit(request, group_id, comment_id):
         c.body = text
         c.edited_at = timezone.now()
         c.save(update_fields=['body', 'edited_at'])
+        old_ids = set(CommentMention.objects.filter(comment=c).values_list('user_id', flat=True))   # B4: mail only NEW mentions
+        notify.mentioned(request, c, [u for u in notify.mention_ids(mine.group, request.user, text) if u not in old_ids])
         names = {n.rstrip('.') for n in re.findall(r'(?<![\w@])@([\w.@+-]{1,150})', text)}
         if names:   # a NEW @username gets a mention. Names already mentioned are ignored (unique pair), so no repeat ping
             hit = (Membership.objects.filter(group=mine.group, user__username__in=list(names)[:10])
