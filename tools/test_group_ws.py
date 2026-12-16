@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 import django
 django.setup()
+from django.conf import settings as _settings
+_settings.ALLOWED_HOSTS = list(_settings.ALLOWED_HOSTS) + ['testserver']   # the Django test Client uses host 'testserver'
 
 from channels.db import database_sync_to_async as dbs
 from channels.routing import URLRouter
@@ -57,12 +59,12 @@ async def post(client, url, body=None):
 
 
 async def main():
-    mk = dbs(User.objects.create_user)
-    owner = await mk(username='zz_test_owner', password='pw')
-    member = await mk(username='zz_test_member', password='pw')
-    viewer = await mk(username='zz_test_viewer', password='pw')
-    outsider = await mk(username='zz_test_outsider', password='pw')
-    group = await dbs(Group.objects.create)(name='zz_test_group')
+    mk = dbs(User.objects.create_user)   # email is unique in this project: give each user one
+    owner = await mk(username='zz_test_owner', email='zz_test_owner@example.test', password='pw')
+    member = await mk(username='zz_test_member', email='zz_test_member@example.test', password='pw')
+    viewer = await mk(username='zz_test_viewer', email='zz_test_viewer@example.test', password='pw')
+    outsider = await mk(username='zz_test_outsider', email='zz_test_outsider@example.test', password='pw')
+    group = await dbs(Group.objects.create)(name='zz_test_group', owner=owner)
     for u, r in ((owner, 'owner'), (member, 'member'), (viewer, 'viewer')):
         await dbs(Membership.objects.create)(group=group, user=u, role=r)
     gid = group.id
