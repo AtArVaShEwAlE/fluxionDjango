@@ -46,6 +46,13 @@ def pre_clean():
     User.objects.filter(username__startswith='zz_test_').delete()
 
 
+async def drain(*comms):
+    """Throw away events that are waiting (each socket may hold some)."""
+    for comm in comms:
+        while not await comm.receive_nothing(0.15):
+            await comm.receive_output(timeout=1)
+
+
 async def open_socket(gid, user):
     comm = WebsocketCommunicator(APP, f'/ws/group/{gid}/')
     comm.scope['user'] = user
@@ -60,6 +67,24 @@ async def next_event(comm, timeout=1.0):
 async def expect_none(comm, timeout=0.3):
     """True if nothing arrives. receive_nothing keeps the app alive (a timeout in receive_from kills it)."""
     return await comm.receive_nothing(timeout)
+
+
+async def close_code(comm):
+    """Read output until the server closes the socket. Returns the close code."""
+    try:
+        while True:
+            out = await comm.receive_output(timeout=2)
+            if out['type'] == 'websocket.close':
+                return out.get('code')
+    except asyncio.TimeoutError:
+        return None
+
+
+async def open_user_socket(user):
+    comm = WebsocketCommunicator(APP, '/ws/user/')
+    comm.scope['user'] = user
+    connected, _ = await comm.connect()
+    return comm, connected
 
 
 async def post(client, url, body=None):
@@ -164,6 +189,42 @@ async def main():
             await dbs(activity.log)(gid, owner, 'member_left')
         check('activity.log survives a failing push', await dbs(GroupActivity.objects.filter(group_id=gid, verb='member_left').count)(), 1)
 
+        # --- user socket: unread.changed for the navbar and the Groups list ---
+        comm, ok = await open_user_socket(AnonymousUser())
+        check('user socket: anon is refused', ok, False)
+        u_member, ok = await open_user_socket(member); socks.append(u_member)
+        check('user socket: member connects', ok, True)
+        u_outsider, ok = await open_user_socket(outsider); socks.append(u_outsider)
+        u_owner, ok = await open_user_socket(owner); socks.append(u_owner)
+        r = await post(c_owner, f'/group-message-send/{gid}', {'body': 'unread test'})
+        check('chat send = 200', r.status_code, 200)
+        check('member user socket gets unread.changed', await next_event(u_member),
+              {'event': 'unread.changed', 'data': {'group_id': gid}})
+        check('owner (the sender) user socket gets it too', await next_event(u_owner),
+              {'event': 'unread.changed', 'data': {'group_id': gid}})
+        check('outsider user socket gets nothing', await expect_none(u_outsider), True)
+        await next_event(s_member); await next_event(s_viewer)   # the group sockets got chat.message
+        await dbs(activity.log)(gid, owner, 'member_joined')
+        check('activity.log also sends unread.changed', await next_event(u_member),
+              {'event': 'unread.changed', 'data': {'group_id': gid}})
+        await next_event(u_owner); await next_event(s_member); await next_event(s_viewer)
+        c_member = Client(); await dbs(c_member.force_login)(member)
+        r = await dbs(c_member.get)('/groups-unread-total')
+        data = json.loads(r.content)
+        check('unread total: success and per group numbers', (data['success'], str(gid) in data['by_group']), (True, True))
+        check('unread total = sum of per group numbers', data['total'], sum(data['by_group'].values()))
+        check('member has unread (owner wrote)', data['by_group'][str(gid)] >= 1, True)
+        r = await dbs(c_owner.get)('/groups-unread-total')
+        check('owner own actions do not count', json.loads(r.content)['by_group'][str(gid)], 0)
+        r = await dbs(Client().get)('/groups-unread-total')
+        check('unread total: anon = 302', r.status_code, 302)
+        r = await dbs(c_owner.post)('/groups-unread-total')
+        check('unread total: POST = 405', r.status_code, 405)
+        with mock.patch('groups.push.get_channel_layer', side_effect=RuntimeError('layer down')):
+            r = await post(c_owner, f'/group-message-send/{gid}', {'body': 'push down'})
+        check('send works when the unread push fails', r.status_code, 200)
+        await expect_none(u_member)
+
         # --- push must never break a request ---
         with mock.patch('groups.push.get_channel_layer', side_effect=RuntimeError('layer down')):
             r = await post(c_owner, f'/group-message-send/{gid}', {'body': 'still works'})
@@ -216,6 +277,30 @@ async def main():
         # socket takes no commands
         await s_member.send_json_to({'event': 'chat.message', 'data': {'id': 1}})
         check('socket ignores client messages', await expect_none(s_viewer), True)
+
+        # --- kick: removal, leave and delete close the socket with code 4403 ---
+        s_owner2, ok = await open_socket(gid, owner); socks.append(s_owner2)
+        await next_event(s_owner2)
+        await drain(s_viewer, s_owner2, s_member)
+        member_row = await dbs(Membership.objects.get)(group_id=gid, user=member)
+        r = await dbs(c_owner.post)(f'/group-member-remove/{gid}/{member.id}', data='{}', content_type='application/json')
+        check('owner removes member = 200', r.status_code, 200)
+        check('removed member: socket closed with 4403', await close_code(s_member), 4403)
+        socks.remove(s_member)
+        check('removed member: viewer socket stays open (still gets activity.new)', await next_event(s_viewer),
+              {'event': 'activity.new', 'data': {}})
+        await drain(u_member, s_owner2)   # the removal's own activity push reached the member before the row was deleted
+        r = await dbs(c_viewer.post)(f'/leave-group/{gid}', data='{}', content_type='application/json')
+        check('viewer leaves = 200', r.status_code, 200)
+        check('leaver: socket closed with 4403', await close_code(s_viewer), 4403)
+        socks.remove(s_viewer)
+        check('removed member gets no more unread pushes', await expect_none(u_member), True)
+        check('owner socket stays open after others leave', await next_event(s_owner2),
+              {'event': 'activity.new', 'data': {}})
+        r = await dbs(c_owner.delete)(f'/delete-group/{gid}')
+        check('owner deletes group = 200', r.status_code, 200)
+        check('group deleted: owner socket closed with 4403', await close_code(s_owner2), 4403)
+        socks.remove(s_owner2)
     finally:
         for s in socks:
             try:

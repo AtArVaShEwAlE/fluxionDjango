@@ -53,7 +53,7 @@ def log(group, actor, verb, label='', extra=''):
                 old = list(GroupActivity.objects.filter(group_id=gid).values_list('id', flat=True)[KEEP:])
                 GroupActivity.objects.filter(pk__in=old).delete()
         # B3: tell open group pages. After the commit, so a page that fetches at once sees the new row
-        transaction.on_commit(lambda: push.notify(gid, 'activity.new', {}))
+        transaction.on_commit(lambda: push.notify(gid, 'activity.new', {}), robust=True)
     except Exception:   # pragma: no cover
         logger.exception('Could not write group activity')
 

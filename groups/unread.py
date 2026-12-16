@@ -87,4 +87,6 @@ def chart_seen(request, group_id, chart_id):
 def groups_unread_total(request):
     """Unread count over all my groups, for the navbar badge."""
     memberships = list(Membership.objects.filter(user=request.user).select_related('group'))
-    return JsonResponse({'success': True, 'total': sum(totals(request.user, memberships).values())})
+    by_group = totals(request.user, memberships)   # B3: the Groups list page uses the per-group numbers
+    return JsonResponse({'success': True, 'total': sum(by_group.values()),
+                         'by_group': {str(k): v for k, v in by_group.items()}})

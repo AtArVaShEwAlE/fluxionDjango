@@ -169,6 +169,8 @@
         document.body.appendChild(overlay);
 
         let last = 0;
+        let editing = 0;    // open edit boxes. No list reload while one is open
+        let dirty = false;  // someone edited a comment while we were editing
         function draw(c) {
             if (list.querySelector('[data-id="' + c.id + '"]')) return;   // a push and a reply can bring the same comment
             const row = el('div', 'gc-c');
@@ -217,11 +219,14 @@
             editBtn.style.display = 'none';
             row.append(box, bar);
             box.focus();
+            editing++;
             function close() {
                 box.remove();
                 bar.remove();
                 text.style.display = '';
                 editBtn.style.display = '';
+                editing = Math.max(0, editing - 1);
+                if (!editing && dirty) { dirty = false; reloadAll(); }
             }
             cancel.addEventListener('click', close);
             save.addEventListener('click', async function () {
@@ -248,6 +253,7 @@
             try {
                 const data = await send('/group-comments/' + gid + '/' + chartId + '?after=' + last, 'GET');
                 const stick = list.scrollTop + list.clientHeight >= list.scrollHeight - 40;
+                if (data.comments.length) { const empty = list.querySelector('p.gc-sub'); if (empty) empty.remove(); }   // the 'No comments yet' note
                 data.comments.forEach(draw);
                 if (!first && data.comments.length) send('/group-chart-seen/' + gid + '/' + chartId, 'POST', {}).then(loadUnread).catch(function () { /* badge only */ });
                 if (first && !data.comments.length) list.appendChild(el('p', 'gc-sub', 'No comments yet.'));
@@ -256,6 +262,17 @@
             } catch (e) {
                 if (first) list.appendChild(el('p', 'gc-sub', 'Could not load comments: ' + e.message));
             }
+        }
+        async function reloadAll() {   // someone else edited a comment: draw the list again
+            try {
+                const data = await send('/group-comments/' + gid + '/' + chartId + '?after=0', 'GET');
+                const top = list.scrollTop;
+                list.replaceChildren();
+                last = 0;
+                data.comments.forEach(draw);
+                if (!data.comments.length) list.appendChild(el('p', 'gc-sub', 'No comments yet.'));
+                list.scrollTop = top;
+            } catch (e) { /* the next push or poll tries again */ }
         }
         send1.addEventListener('click', async function () {
             const text = input.value.trim();
@@ -286,8 +303,13 @@
                 if (gone) gone.remove();
             };
             sk.on('comment.added', onAdded);
+            const onEdited = function (d) {
+                if (!d || String(d.chart_id) !== String(chartId)) return;
+                if (editing) dirty = true; else reloadAll();
+            };
             sk.on('comment.deleted', onDeleted);
-            dialogOff = function () { sk.off('comment.added', onAdded); sk.off('comment.deleted', onDeleted); };
+            sk.on('comment.edited', onEdited);
+            dialogOff = function () { sk.off('comment.added', onAdded); sk.off('comment.deleted', onDeleted); sk.off('comment.edited', onEdited); };
         }
     }
 
@@ -369,6 +391,7 @@
         sock.on('connect', function () { liveG = true; beat(); refresh(); });   // after a reconnect: heartbeat + catch up
         sock.on('disconnect', function () { liveG = false; });
         sock.on('connect_error', function () { liveG = false; });
+        sock.on('forbidden', function () { window.location.href = '/groups'; });   // removed from the group, or it was deleted
         sock.on('activity.new', refresh);
         sock.on('comment.added', function (d) { if (!d || String(d.chart_id) !== String(openChart)) refresh(); });   // open dialog handles its own chart
     }

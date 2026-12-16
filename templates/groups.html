@@ -35,7 +35,7 @@
             </div>
             <div class="gl-list" id="glList">
                 {% for m in memberships %}
-                <a class="gl-item" href="{% url 'group_detail' m.group_id %}" data-name="{{ m.group.name|lower }}">
+                <a class="gl-item" href="{% url 'group_detail' m.group_id %}" data-name="{{ m.group.name|lower }}" data-gid="{{ m.group_id }}">
                     <span class="gl-avatar" style="--h: {{ m.group_id }};" aria-hidden="true">{{ m.group.name|slice:":2"|upper }}</span>
                     <span class="gl-body">
                         <span class="gl-top">
@@ -92,4 +92,5 @@
 {% block extra_js %}
 <script src="{% static 'js/groups.js' %}"></script>
 <script src="{% static 'js/group_ui.js' %}"></script>
+<script src="{% static 'js/groups_live.js' %}"></script>
 {% endblock %}

@@ -44,6 +44,12 @@ class GroupConsumer(AsyncJsonWebsocketConsumer):
     async def group_event(self, message):
         await self.send_json({'event': message['event'], 'data': message['data']})
 
+    async def group_kick(self, message):
+        """Removed, left or group deleted. Code 4403 tells live_socket.js not to retry."""
+        target = message.get('user_id')
+        if target is None or target == self.user.id:
+            await self.close(code=4403)
+
     @database_sync_to_async
     def is_member(self, user, group_id):
         from . import services
@@ -55,3 +61,26 @@ class GroupConsumer(AsyncJsonWebsocketConsumer):
         from .models import GroupPresence
         count, _ = GroupPresence.objects.filter(group_id=self.group_id, user=self.user).delete()
         return push.viewers(self.group_id) if count else None
+
+
+class UserConsumer(AsyncJsonWebsocketConsumer):
+    """One per open tab, on every page. Only 'unread.changed' goes out. The browser sends nothing."""
+
+    async def connect(self):
+        user = self.scope.get('user')
+        if user is None or not user.is_authenticated:
+            await self.close()
+            return
+        self.user_group = push.user_group_name(user.id)
+        await self.channel_layer.group_add(self.user_group, self.channel_name)
+        await self.accept()
+
+    async def disconnect(self, code):
+        if hasattr(self, 'user_group'):
+            await self.channel_layer.group_discard(self.user_group, self.channel_name)
+
+    async def receive_json(self, content, **kwargs):
+        return
+
+    async def user_event(self, message):
+        await self.send_json({'event': message['event'], 'data': message['data']})

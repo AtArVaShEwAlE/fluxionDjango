@@ -213,6 +213,7 @@
         sock.on('connect', function () { live = true; poll(false); beat(); });   // after a reconnect: catch up
         sock.on('disconnect', function () { live = false; });
         sock.on('connect_error', function () { live = false; });
+        sock.on('forbidden', function () { window.location.href = '/groups'; });   // removed from the group, or it was deleted
         sock.on('comment.added', function (d) { if (here(d)) poll(false); });
         sock.on('comment.deleted', function (d) { if (here(d)) dropRow(d.id); });
         sock.on('comment.edited', function (d) { if (!here(d)) return; if (editing) dirty = true; else reloadAll(); });

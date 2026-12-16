@@ -49,10 +49,15 @@
                 if (msg && msg.event) this._fire(msg.event, msg.data);
             };
 
-            this.ws.onclose = () => {
+            this.ws.onclose = (e) => {
                 const wasConnected = this.connected;
                 this.connected = false;
                 this._fire(wasConnected ? 'disconnect' : 'connect_error');
+                if (e && e.code === 4403) {   // the server says: not allowed here any more. Do not retry.
+                    this.closedByUser = true;
+                    this._fire('forbidden');
+                    return;
+                }
                 if (!this.closedByUser) {
                     setTimeout(() => this.connect(), this.retryDelay);
                     this.retryDelay = Math.min(this.retryDelay * 2, 10000);   // back off up to 10s

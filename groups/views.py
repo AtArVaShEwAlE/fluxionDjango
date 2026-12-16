@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import activity, group_items, live_boards, notify, services, unread
+from . import activity, group_items, live_boards, notify, push, services, unread
 from .models import (INVITE_ROLES, LINK_MAX_USES, MAX_DESC, MAX_NAME, MAX_OPEN_LINKS, MAX_OWNED,
                      RANK, ROLE_OWNER, ChartShare, Group, GroupInvite, Membership)
 
@@ -183,6 +183,7 @@ def delete_group(request, group_id):
     if mine.role != ROLE_OWNER:
         return _err('Only the owner can delete the group', 403)
     mine.group.delete()
+    push.kick(group_id)   # B3: close every open socket of this group
     return JsonResponse({'success': True})
 
 
@@ -198,6 +199,7 @@ def leave_group(request, group_id):
     group_items.drop_shares(mine.group_id, request.user.id)
     activity.log(mine.group_id, request.user, 'member_left')
     mine.delete()
+    push.kick(group_id, request.user.id)   # B3
     return JsonResponse({'success': True})
 
 
@@ -263,6 +265,7 @@ def member_remove(request, group_id, user_id):
     group_items.drop_shares(mine.group_id, target.user_id)
     activity.log(mine.group_id, request.user, 'member_removed', target.user.username)
     target.delete()
+    push.kick(group_id, user_id)   # B3: close that member's open sockets
     return JsonResponse({'success': True})
 
 
