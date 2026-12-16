@@ -22,8 +22,10 @@ from django.utils import timezone
 from unittest import mock
 
 import groups.routing
+from charts.models import Chart
+from datasets.models import Dataset
 from groups import push
-from groups.models import Group, GroupMessage, GroupPresence, Membership
+from groups.models import ChartShare, Group, GroupMessage, GroupPresence, Membership
 
 User = get_user_model()
 APP = URLRouter(groups.routing.websocket_urlpatterns)
@@ -111,6 +113,34 @@ async def main():
         check('owner delete = 200', r.status_code, 200)
         check('member receives chat.deleted', await next_event(s_member),
               {'event': 'chat.deleted', 'data': {'id': mid}})
+        await next_event(s_viewer)
+
+        # --- comment push (group chart page) ---
+        ds = await dbs(Dataset.objects.create)(owner=owner, filename='zz_test_none.csv', original_filename='zz_test.csv',
+                                               file_size=1, rows=1, columns=1)
+        chart = await dbs(Chart.objects.create)(owner=owner, dataset=ds, title='zz_test chart', chart_type='bar')
+        await dbs(ChartShare.objects.create)(group=group, chart=chart, shared_by=owner)
+        r = await post(c_owner, f'/group-comment-add/{gid}/{chart.id}', {'body': 'hello'})
+        check('comment add = 200', r.status_code, 200)
+        cid = json.loads(r.content)['comment']['id']
+        check('member receives comment.added with chart_id and id', await next_event(s_member),
+              {'event': 'comment.added', 'data': {'chart_id': chart.id, 'id': cid}})
+        check('viewer receives comment.added too', await next_event(s_viewer),
+              {'event': 'comment.added', 'data': {'chart_id': chart.id, 'id': cid}})
+        r = await post(c_viewer, f'/group-comment-add/{gid}/{chart.id}', {'body': 'nope'})
+        check('viewer comment = 403', r.status_code, 403)
+        check('viewer comment pushes nothing', await expect_none(s_member), True)
+        r = await post(c_owner, f'/group-comment-edit/{gid}/{cid}', {'body': 'changed'})
+        check('comment edit = 200', r.status_code, 200)
+        check('member receives comment.edited', await next_event(s_member),
+              {'event': 'comment.edited', 'data': {'chart_id': chart.id, 'id': cid}})
+        await next_event(s_viewer)
+        r = await post(c_owner, f'/group-comment-edit/{gid}/{cid}', {'body': 'changed'})
+        check('edit with the same text pushes nothing', await expect_none(s_member), True)
+        r = await post(c_owner, f'/group-comment-delete/{gid}/{cid}')
+        check('comment delete = 200', r.status_code, 200)
+        check('member receives comment.deleted', await next_event(s_member),
+              {'event': 'comment.deleted', 'data': {'chart_id': chart.id, 'id': cid}})
         await next_event(s_viewer)
 
         # --- push must never break a request ---

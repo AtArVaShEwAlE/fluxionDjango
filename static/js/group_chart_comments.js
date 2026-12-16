@@ -13,6 +13,12 @@
     const msg = document.getElementById('grcMsg');
     const viewing = document.getElementById('grcViewing');
     let last = 0;
+    let polling = false;   // one fetch at a time
+    let again = false;     // a push came during a fetch: fetch once more
+    let live = false;      // socket up = slow poll
+    let editing = 0;       // open edit boxes. No list reload while one is open
+    let dirty = false;     // someone edited a comment while we were editing
+    let myName = '';
 
     async function send(url, method, body) {
         const response = await fetch(url, {
@@ -43,6 +49,7 @@
     }
 
     function draw(c) {
+        if (list.querySelector('[data-id="' + c.id + '"]')) return;   // a push and a reply can bring the same comment
         const row = el('div', 'gr-row');
         row.setAttribute('data-id', c.id);
         const main = el('div', 'gr-row-main');
@@ -94,11 +101,14 @@
         body.parentNode.appendChild(box);
         body.parentNode.appendChild(bar);
         box.focus();
+        editing++;
         function close() {
             box.remove();
             bar.remove();
             body.style.display = '';
             editBtn.style.display = '';
+            editing = Math.max(0, editing - 1);
+            if (!editing && dirty) { dirty = false; reloadAll(); }
         }
         cancel.addEventListener('click', close);
         save.addEventListener('click', async function () {
@@ -122,6 +132,8 @@
     }
 
     async function poll(first) {
+        if (polling) { again = true; return; }
+        polling = true;
         try {
             const data = await send('/group-comments/' + gid + '/' + cid + '?after=' + last, 'GET');
             data.comments.forEach(draw);
@@ -136,13 +148,35 @@
         } catch (e) {
             if (first) list.appendChild(el('p', 'gr-sub', 'Could not load comments: ' + e.message));
         }
+        polling = false;
+        if (again) { again = false; poll(false); }
+    }
+
+    function dropRow(id) {
+        const row = list.querySelector('[data-id="' + id + '"]');
+        if (row) row.remove();
+        if (!list.querySelector('.gr-row') && !list.querySelector('p.gr-sub')) list.appendChild(el('p', 'gr-sub', 'No comments yet.'));
+    }
+
+    async function reloadAll() {   // after an edit by someone else: draw the list again
+        try {
+            const data = await send('/group-comments/' + gid + '/' + cid + '?after=0', 'GET');
+            list.replaceChildren();
+            last = 0;
+            data.comments.forEach(draw);
+            if (!data.comments.length) list.appendChild(el('p', 'gr-sub', 'No comments yet.'));
+        } catch (e) { /* the next push or poll tries again */ }
+    }
+
+    function showViewers(viewers) {   // each: {username, chart_id, you}
+        const others = viewers.filter(function (v) { return !v.you && String(v.chart_id) === String(cid); });
+        viewing.textContent = others.length ? 'Also viewing: ' + others.map(function (v) { return v.username; }).join(', ') : '';
     }
 
     async function beat() {
         try {
             const data = await send('/group-presence/' + gid, 'POST', { chart_id: Number(cid) });
-            const others = data.viewers.filter(function (v) { return !v.you && String(v.chart_id) === String(cid); });
-            viewing.textContent = others.length ? 'Also viewing: ' + others.map(function (v) { return v.username; }).join(', ') : '';
+            showViewers(data.viewers);
         } catch (e) { /* offline: try again next time */ }
     }
 
@@ -168,6 +202,24 @@
     poll(true);
     send('/group-chart-seen/' + gid + '/' + cid, 'POST', {}).catch(function () { /* badge only */ });
     beat();
-    setInterval(function () { if (!document.hidden) poll(false); }, 5000);
-    setInterval(beat, 20000);
+    // Phase 33 B3: push from the group socket. Socket up = poll every 60 s. Socket down = every 5 s.
+    setInterval(function () { if (!document.hidden && !live) poll(false); }, 5000);
+    setInterval(function () { if (!document.hidden && live) poll(false); }, 60000);
+    setInterval(beat, 20000);   // the heartbeat stays: it writes where this user is
+    if (window.LiveSocket) {
+        const sock = new LiveSocket('/ws/group/' + gid + '/');
+        const here = function (d) { return d && String(d.chart_id) === String(cid); };
+        sock.on('ready', function (d) { myName = (d && d.username) || ''; });
+        sock.on('connect', function () { live = true; poll(false); beat(); });   // after a reconnect: catch up
+        sock.on('disconnect', function () { live = false; });
+        sock.on('connect_error', function () { live = false; });
+        sock.on('comment.added', function (d) { if (here(d)) poll(false); });
+        sock.on('comment.deleted', function (d) { if (here(d)) dropRow(d.id); });
+        sock.on('comment.edited', function (d) { if (!here(d)) return; if (editing) dirty = true; else reloadAll(); });
+        sock.on('presence.changed', function (d) {
+            showViewers(((d && d.viewers) || []).map(function (v) {
+                return { username: v.username, chart_id: v.chart_id, you: v.username === myName };
+            }));
+        });
+    }
 })();

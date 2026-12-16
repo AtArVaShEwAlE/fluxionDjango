@@ -99,6 +99,7 @@ def comment_add(request, group_id, chart_id):
     c = ChartComment.objects.create(chart=share.chart, group=mine.group, author=request.user, body=text)
     activity.log(mine.group, request.user, 'comment_added', share.chart.title)
     notify.mentioned(request, c, notify.mention_ids(mine.group, request.user, text))   # B4: all are new on a new comment
+    push.notify(group_id, 'comment.added', {'chart_id': share.chart_id, 'id': c.id})   # B3: open chart pages fetch it
     names = {n.rstrip('.') for n in re.findall(r'(?<![\w@])@([\w.@+-]{1,150})', text)}
     if names:   # @username of another member of this group = an unread mention for them
         hit = (Membership.objects.filter(group=mine.group, user__username__in=list(names)[:10])
@@ -133,6 +134,7 @@ def comment_edit(request, group_id, comment_id):
         c.body = text
         c.edited_at = timezone.now()
         c.save(update_fields=['body', 'edited_at'])
+        push.notify(group_id, 'comment.edited', {'chart_id': c.chart_id, 'id': c.id})   # B3
         old_ids = set(CommentMention.objects.filter(comment=c).values_list('user_id', flat=True))   # B4: mail only NEW mentions
         notify.mentioned(request, c, [u for u in notify.mention_ids(mine.group, request.user, text) if u not in old_ids])
         names = {n.rstrip('.') for n in re.findall(r'(?<![\w@])@([\w.@+-]{1,150})', text)}
@@ -154,7 +156,9 @@ def comment_delete(request, group_id, comment_id):
         return _err('Not found', 404)
     if c.author_id != request.user.id and mine.role not in ('owner', 'admin'):
         return _err('You cannot delete that comment', 403)
+    chart_id = c.chart_id
     c.delete()
+    push.notify(group_id, 'comment.deleted', {'chart_id': chart_id, 'id': comment_id})   # B3
     return JsonResponse({'success': True})
 
 
