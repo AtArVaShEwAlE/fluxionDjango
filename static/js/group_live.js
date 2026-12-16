@@ -96,11 +96,13 @@
 
     // ---------- comments dialog ----------
     let timer = null;
+    let dialogOff = null;       // removes the push handlers of the open dialog
 
     function closeDialog() {
         const o = document.getElementById('gcOverlay');
         if (o) o.remove();
         clearInterval(timer);
+        if (dialogOff) { dialogOff(); dialogOff = null; }
         openChart = null;
         beat();
     }
@@ -133,6 +135,7 @@
         const old = document.getElementById('gcOverlay');
         if (old) old.remove();
         clearInterval(timer);
+        if (dialogOff) { dialogOff(); dialogOff = null; }
         send('/group-chart-seen/' + gid + '/' + chartId, 'POST', {}).then(loadUnread).catch(function () { /* badge only */ });
         openChart = chartId;
         beat();
@@ -167,6 +170,7 @@
 
         let last = 0;
         function draw(c) {
+            if (list.querySelector('[data-id="' + c.id + '"]')) return;   // a push and a reply can bring the same comment
             const row = el('div', 'gc-c');
             if (c.can_delete) {
                 const del = el('button', '', 'Delete');
@@ -245,7 +249,7 @@
                 const data = await send('/group-comments/' + gid + '/' + chartId + '?after=' + last, 'GET');
                 const stick = list.scrollTop + list.clientHeight >= list.scrollHeight - 40;
                 data.comments.forEach(draw);
-                if (!first && data.comments.length) send('/group-chart-seen/' + gid + '/' + chartId, 'POST', {}).catch(function () { /* badge only */ });
+                if (!first && data.comments.length) send('/group-chart-seen/' + gid + '/' + chartId, 'POST', {}).then(loadUnread).catch(function () { /* badge only */ });
                 if (first && !data.comments.length) list.appendChild(el('p', 'gc-sub', 'No comments yet.'));
                 if (first && !data.can_post) { form.hidden = true; msg.textContent = 'Viewers can read but not comment.'; }
                 if (first || stick) list.scrollTop = list.scrollHeight;
@@ -273,6 +277,18 @@
         });
         await poll(true);
         timer = setInterval(function () { poll(false); beat(); }, 5000);
+        const sk = window.fluxGroupSocket;   // B3: push for this chart while the dialog is open
+        if (sk) {
+            const onAdded = function (d) { if (d && String(d.chart_id) === String(chartId)) poll(false); };
+            const onDeleted = function (d) {
+                if (!d || String(d.chart_id) !== String(chartId)) return;
+                const gone = list.querySelector('[data-id="' + d.id + '"]');
+                if (gone) gone.remove();
+            };
+            sk.on('comment.added', onAdded);
+            sk.on('comment.deleted', onDeleted);
+            dialogOff = function () { sk.off('comment.added', onAdded); sk.off('comment.deleted', onDeleted); };
+        }
     }
 
     document.addEventListener('click', function (e) {
@@ -330,6 +346,16 @@
     // ---------- Phase 33 B3: group socket (push) ----------
     // One socket for the page. group_chat.js reuses it through window.fluxGroupSocket.
     let myName = '';
+    let liveG = false;   // socket up = slow poll
+    function tick() {
+        if (!document.hidden && (!oldest || feed.children.length <= 30)) loadFeed(false);
+        loadUnread();
+    }
+    let refreshTimer = null;
+    function refresh() {   // many pushes at once = one fetch
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(tick, 250);
+    }
     if (window.LiveSocket) {
         const sock = new LiveSocket('/ws/group/' + gid + '/');
         window.fluxGroupSocket = sock;
@@ -340,14 +366,19 @@
             });
             drawOnline();
         });
-        sock.on('connect', beat);   // after a reconnect: write own heartbeat, refresh the list
+        sock.on('connect', function () { liveG = true; beat(); refresh(); });   // after a reconnect: heartbeat + catch up
+        sock.on('disconnect', function () { liveG = false; });
+        sock.on('connect_error', function () { liveG = false; });
+        sock.on('activity.new', refresh);
+        sock.on('comment.added', function (d) { if (!d || String(d.chart_id) !== String(openChart)) refresh(); });   // open dialog handles its own chart
     }
 
     // ---------- start ----------
     loadFeed();
     beat();
     setInterval(beat, 20000);
-    setInterval(function () { if (!document.hidden && (!oldest || feed.children.length <= 30)) loadFeed(false); loadUnread(); }, 30000);
+    setInterval(function () { if (!liveG) tick(); }, 30000);    // B3: socket up = every 120 s instead
+    setInterval(function () { if (liveG) tick(); }, 120000);
     window.addEventListener('pagehide', function () {
         try { send('/group-presence/' + gid, 'POST', { leave: true }); } catch (e) { /* page is closing */ }
     });

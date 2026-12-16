@@ -17,6 +17,7 @@ from channels.routing import URLRouter
 from channels.testing import WebsocketCommunicator
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
+from django.db import transaction
 from django.test import Client
 from django.utils import timezone
 from unittest import mock
@@ -24,8 +25,8 @@ from unittest import mock
 import groups.routing
 from charts.models import Chart
 from datasets.models import Dataset
-from groups import push
-from groups.models import ChartShare, Group, GroupMessage, GroupPresence, Membership
+from groups import activity, push
+from groups.models import ChartShare, Group, GroupActivity, GroupMessage, GroupPresence, Membership
 
 User = get_user_model()
 APP = URLRouter(groups.routing.websocket_urlpatterns)
@@ -123,8 +124,11 @@ async def main():
         r = await post(c_owner, f'/group-comment-add/{gid}/{chart.id}', {'body': 'hello'})
         check('comment add = 200', r.status_code, 200)
         cid = json.loads(r.content)['comment']['id']
+        check('member receives activity.new (comment is logged)', await next_event(s_member),
+              {'event': 'activity.new', 'data': {}})
         check('member receives comment.added with chart_id and id', await next_event(s_member),
               {'event': 'comment.added', 'data': {'chart_id': chart.id, 'id': cid}})
+        check('viewer receives activity.new', await next_event(s_viewer), {'event': 'activity.new', 'data': {}})
         check('viewer receives comment.added too', await next_event(s_viewer),
               {'event': 'comment.added', 'data': {'chart_id': chart.id, 'id': cid}})
         r = await post(c_viewer, f'/group-comment-add/{gid}/{chart.id}', {'body': 'nope'})
@@ -142,6 +146,23 @@ async def main():
         check('member receives comment.deleted', await next_event(s_member),
               {'event': 'comment.deleted', 'data': {'chart_id': chart.id, 'id': cid}})
         await next_event(s_viewer)
+
+        # --- activity push ---
+        def log_in_atomic():
+            """activity.log inside a transaction: the push must wait for the commit."""
+            with mock.patch.object(push, 'notify') as spy:
+                with transaction.atomic():
+                    activity.log(gid, owner, 'member_joined')
+                    inside = spy.call_count
+                return inside, spy.call_count
+        check('activity push waits for the commit', await dbs(log_in_atomic)(), (0, 1))
+        await dbs(activity.log)(gid, owner, 'member_joined')
+        check('activity.log pushes activity.new', await next_event(s_member), {'event': 'activity.new', 'data': {}})
+        await next_event(s_viewer)
+        check('activity row was written', await dbs(GroupActivity.objects.filter(group_id=gid, verb='member_joined').count)(), 2)
+        with mock.patch.object(push, 'notify', side_effect=RuntimeError('layer down')):
+            await dbs(activity.log)(gid, owner, 'member_left')
+        check('activity.log survives a failing push', await dbs(GroupActivity.objects.filter(group_id=gid, verb='member_left').count)(), 1)
 
         # --- push must never break a request ---
         with mock.patch('groups.push.get_channel_layer', side_effect=RuntimeError('layer down')):
