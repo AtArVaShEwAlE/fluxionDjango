@@ -1,8 +1,26 @@
-{% extends "base.html" %}
+{% extends "studio_base.html" %}
 {% load static %}
 
 {% block title %}Live Data - Fluxion{% endblock %}
-{% block body_class %}page-app page-live-data{% endblock %}
+{% block page_class %}page-live-data{% endblock %}
+
+{% block studio_title %}Live chart{% endblock %}
+
+{% block studio_status %}
+<span class="status-indicator">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">Disconnected</span>
+</span>
+{% endblock %}
+
+{% block studio_actions %}
+<div class="live-bar-actions">
+    <button type="button" class="st-btn st-btn-primary" id="startStreamBtn">Start stream</button>
+    <button type="button" class="st-btn" id="pauseStreamBtn" disabled>Pause</button>
+    <button type="button" class="st-btn st-btn-danger" id="stopStreamBtn" disabled>Stop</button>
+    <button type="button" class="st-btn" id="clearDataBtn">Clear data</button>
+</div>
+{% endblock %}
 {% block content %}
 <div class="container live-page">
 
@@ -10,20 +28,14 @@
     <aside class="live-side">
     <!-- Settings -->
     <div class="card live-controls-card">
-        <div class="live-card-head">
-            <div>
-                <h3 class="card-title">Live stream settings</h3>
-                <p class="live-card-sub">Pick a source and a chart, then press Start Stream.</p>
-            </div>
-            <div class="status-indicator">
-                <span class="status-dot" id="statusDot"></span>
-                <span id="statusText">Disconnected</span>
-            </div>
-        </div>
-
-        <!-- 1. Data source -->
-        <section class="live-section">
-            <h4 class="live-section-title"><span class="live-step">1</span>Data source</h4>
+        <!-- Data -->
+        <section class="live-section is-open" data-section="data">
+            <button type="button" class="ls-head" aria-expanded="true">
+                <span class="ls-title">Data</span>
+                <span class="ls-summary" id="sumSource">Simulated data</span>
+                <svg class="ls-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ls-body">
             <div class="control-grid">
                 <div class="control-group">
                     <label class="control-label" for="dataSource">Source</label>
@@ -99,11 +111,17 @@
                     </div>
                 </div>
             </div>
+            </div>
         </section>
 
-        <!-- 2. Chart -->
-        <section class="live-section">
-            <h4 class="live-section-title"><span class="live-step">2</span>Chart</h4>
+        <!-- Chart -->
+        <section class="live-section is-open" data-section="chart">
+            <button type="button" class="ls-head" aria-expanded="true">
+                <span class="ls-title">Chart</span>
+                <span class="ls-summary" id="sumChart">Line, default green</span>
+                <svg class="ls-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ls-body">
             <div class="control-grid">
                 <div class="control-group">
                     <label class="control-label" for="liveChartType">Chart type</label>
@@ -139,7 +157,7 @@
                             <option value="table">Table</option>
                         </optgroup>
                     </select>
-                    <small class="form-help">Charts that need several columns (stacked, combo, bubble, Gantt...) are in Create Chart.</small>
+                    <small class="form-help">Need stacked, combo or bubble charts? Use Create chart.</small>
                 </div>
 
                 <div class="control-group">
@@ -152,12 +170,27 @@
                         <option value="cbsafe">Colour-blind safe</option>
                     </select>
                 </div>
+            <!-- What the chosen chart is for -->
+            <div class="chart-guide" id="chartGuide" hidden>
+                <div class="chart-guide-head"><strong id="guideTitle"></strong><span>about this chart</span></div>
+                <dl>
+                    <dt>What it shows</dt><dd id="guideWhat"></dd>
+                    <dt>Data to use</dt><dd id="guideData"></dd>
+                    <dt>Tip</dt><dd id="guideTip"></dd>
+                </dl>
+            </div>
+            </div>
             </div>
         </section>
 
-        <!-- 3. Stream -->
-        <section class="live-section">
-            <h4 class="live-section-title"><span class="live-step">3</span>Stream</h4>
+        <!-- Stream -->
+        <section class="live-section" data-section="stream">
+            <button type="button" class="ls-head" aria-expanded="false">
+                <span class="ls-title">Stream</span>
+                <span class="ls-summary" id="sumStream">1000 ms, 20 points, normal</span>
+                <svg class="ls-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ls-body">
             <div class="control-grid">
                 <div class="control-group">
                     <label class="control-label" for="updateInterval">Update interval (ms)</label>
@@ -179,24 +212,8 @@
                     </select>
                 </div>
             </div>
+            </div>
         </section>
-
-        <div class="live-actions">
-            <button class="btn btn-primary" id="startStreamBtn">Start Stream</button>
-            <button class="btn btn-secondary" id="pauseStreamBtn" disabled>Pause</button>
-            <button class="btn btn-danger" id="stopStreamBtn" disabled>Stop</button>
-            <button class="btn btn-secondary" id="clearDataBtn">Clear Data</button>
-        </div>
-    </div>
-
-    <!-- What the chosen chart is for -->
-    <div class="chart-guide" id="chartGuide" hidden>
-        <div class="chart-guide-head"><strong id="guideTitle"></strong><span>about this chart</span></div>
-        <dl>
-            <dt>What it shows</dt><dd id="guideWhat"></dd>
-            <dt>Data to use</dt><dd id="guideData"></dd>
-            <dt>Tip</dt><dd id="guideTip"></dd>
-        </dl>
     </div>
 
     </aside>
@@ -207,7 +224,6 @@
         <div class="live-chart-head">
             <button type="button" class="btn btn-secondary btn-sm" id="ldSideToggle">Hide settings</button>
             <div class="live-chart-title">
-                <h3 class="card-title">Live chart</h3>
                 <p class="live-status-line" id="liveStatusLine">Waiting for data...</p>
             </div>
             <div class="live-chart-tools">
@@ -231,7 +247,7 @@
             <div class="chart-placeholder" id="chartPlaceholder">
                 <div class="placeholder-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
                 <h4>Ready to stream</h4>
-                <p>Press "Start Stream" to begin.</p>
+                <p>Press Start stream to begin.</p>
             </div>
         </div>
     </div>
@@ -295,6 +311,8 @@
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/live_data.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/file_viewer.css' %}">
+<link rel="stylesheet" href="{% static 'css/studio.css' %}">
+<link rel="stylesheet" href="{% static 'css/live_data_studio.css' %}">
 {% endblock %}
 
 {% block extra_js %}
@@ -305,6 +323,7 @@
 <script src="{% static 'js/live_charts.js' %}"></script>
 <script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/live_data.js' %}"></script>
+<script src="{% static 'js/live_data_studio.js' %}"></script>
 <script>
 (function () {
     var layout = document.getElementById('ldLayout'), button = document.getElementById('ldSideToggle');

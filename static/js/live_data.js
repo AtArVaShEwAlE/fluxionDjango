@@ -517,7 +517,7 @@
                 $('apiValuePath').value = ex[1];
                 $('apiLabelPath').value = ex[2];
                 intervalInput.value = Math.max(Number(intervalInput.value) || 0, 3000);
-                notify('Example filled in. Press Test API Endpoint, then Start Stream.', 'info');
+                notify('Example filled in. Press Test API endpoint, then Start stream.', 'info');
             });
         });
         window.addEventListener('beforeunload', function () { if (socket) socket.disconnect(); });

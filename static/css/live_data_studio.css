@@ -1,0 +1,375 @@
+/* ==========================================================================
+   Fluxion - Live Chart on the studio shell
+   Load order: app-theme.css, live_data.css, file_viewer.css, studio.css, then this file.
+   Layout stays: settings panel on the left, chart on the right.
+   Run buttons live in the top bar. Panel = three folding sections.
+   ========================================================================== */
+
+/* ---- Status dot in the top bar ---- */
+body.page-studio.page-live-data .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+body.page-studio.page-live-data .status-dot {
+    width: 8px;
+    height: 8px;
+}
+
+body.page-studio.page-live-data .live-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---- Layout: panel left, chart right ---- */
+body.page-studio.page-live-data .live-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+}
+
+body.page-studio.page-live-data .live-layout.ld-side-hidden {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.page-studio.page-live-data .live-side {
+    top: var(--st-bar-h);
+    max-height: calc(100vh - var(--st-bar-h));
+    max-height: calc(100dvh - var(--st-bar-h));
+    overflow-y: auto;
+    background: var(--st-bg);
+    border-right: 1px solid var(--st-line);
+}
+
+body.page-studio.page-live-data .live-side .live-controls-card {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.page-studio.page-live-data .live-main {
+    min-height: calc(100vh - var(--st-bar-h));
+    min-height: calc(100dvh - var(--st-bar-h));
+    padding: 12px;
+    background: var(--st-canvas);
+}
+
+body.page-studio.page-live-data .live-main .live-chart-card {
+    height: calc(100vh - var(--st-bar-h) - 24px);
+    height: calc(100dvh - var(--st-bar-h) - 24px);
+    min-height: 420px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+body.page-studio.page-live-data .live-main .live-chart-container {
+    margin: 12px;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+/* ---- Folding sections ---- */
+body.page-studio.page-live-data .live-section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--st-line);
+}
+
+body.page-studio.page-live-data .live-side .live-section:last-of-type {
+    border-bottom: 1px solid var(--st-line);
+}
+
+body.page-studio.page-live-data .ls-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 12px;
+    background: none;
+    border: 0;
+    color: var(--st-ink);
+    font-family: var(--st-font);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+body.page-studio.page-live-data .ls-head:hover {
+    background: var(--st-hover);
+}
+
+body.page-studio.page-live-data .ls-head:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: -2px;
+}
+
+body.page-studio.page-live-data .ls-title {
+    flex-shrink: 0;
+}
+
+body.page-studio.page-live-data .ls-summary {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    font-weight: 400;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-studio.page-live-data .live-section.is-open .ls-summary {
+    visibility: hidden;
+}
+
+body.page-studio.page-live-data .ls-caret {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--st-ink-2);
+    transform: rotate(-90deg);
+}
+
+body.page-studio.page-live-data .live-section.is-open .ls-caret {
+    transform: none;
+}
+
+body.page-studio.page-live-data .ls-body {
+    display: none;
+    padding: 4px 12px 12px;
+}
+
+body.page-studio.page-live-data .live-section.is-open .ls-body {
+    display: block;
+}
+
+/* ---- Fields ---- */
+body.page-studio.page-live-data .live-side .control-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+body.page-studio.page-live-data .control-group {
+    margin: 0;
+}
+
+body.page-studio.page-live-data .control-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-live-data .form-help {
+    display: block;
+    margin-top: 4px;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+body.page-studio.page-live-data .dataset-pick {
+    display: flex;
+    gap: 6px;
+}
+
+body.page-studio.page-live-data .dataset-pick .form-select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+body.page-studio.page-live-data .dataset-pick .btn {
+    flex-shrink: 0;
+}
+
+body.page-studio.page-live-data .row-range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+body.page-studio.page-live-data .api-tools,
+body.page-studio.page-live-data .api-examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+body.page-studio.page-live-data .api-examples {
+    margin-top: 8px;
+}
+
+body.page-studio.page-live-data .api-result {
+    color: var(--st-ink-2);
+    font-size: 12px;
+}
+
+body.page-studio.page-live-data .live-side .chart-guide {
+    margin: 10px 0 0;
+    border-radius: var(--st-r);
+}
+
+/* ---- Chart header ---- */
+body.page-studio.page-live-data .live-chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 12px;
+    background: var(--st-bg);
+    border-bottom: 1px solid var(--st-line);
+}
+
+body.page-studio.page-live-data .live-chart-title {
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+body.page-studio.page-live-data .live-status-line {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--st-ink-3);
+    font-size: 12px;
+}
+
+body.page-studio.page-live-data .live-status-line.is-live {
+    color: var(--st-accent-ink);
+    background: none;
+}
+
+body.page-studio.page-live-data .live-chart-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 12px;
+}
+
+body.page-studio.page-live-data .chart-stats {
+    display: flex;
+    gap: 6px;
+}
+
+body.page-studio.page-live-data .stat-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 8px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-r);
+}
+
+body.page-studio.page-live-data .stat-chip em {
+    color: var(--st-ink-3);
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-live-data .stat-chip strong {
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-live-data .preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+body.page-studio.page-live-data .preview-actions label {
+    color: var(--st-ink-2);
+}
+
+body.page-studio.page-live-data .btn.recording {
+    border-color: var(--st-danger);
+    color: var(--st-danger);
+}
+
+body.page-studio.page-live-data .chart-placeholder h4 {
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-live-data .chart-placeholder p {
+    color: var(--st-ink-3);
+    font-size: 12.5px;
+}
+
+body.page-studio.page-live-data .placeholder-icon {
+    background: var(--st-canvas);
+    color: var(--st-ink-2);
+}
+
+/* ---- Data flow strip (kept, quieter) ---- */
+body.page-studio.page-live-data .data-flow-card {
+    padding: 12px 16px;
+    background: var(--st-bg);
+    box-shadow: none;
+}
+
+body.page-studio.page-live-data .data-flow-card .card-title {
+    margin: 0;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-live-data .live-card-sub {
+    margin: 2px 0 0;
+    color: var(--st-ink-3);
+    font-size: 12px;
+}
+
+/* ---- Narrow screens: panel goes under the chart (as before) ---- */
+@media (max-width: 1100px) {
+    body.page-studio.page-live-data .live-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.page-studio.page-live-data .live-side {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        border-right: 0;
+        border-top: 1px solid var(--st-line);
+    }
+
+    body.page-studio.page-live-data .live-main {
+        min-height: 0;
+        padding: 8px;
+    }
+
+    body.page-studio.page-live-data .live-main .live-chart-card {
+        height: auto;
+        min-height: 0;
+    }
+}

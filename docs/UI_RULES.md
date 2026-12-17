@@ -12,7 +12,8 @@ Follow these rules on every page. Change a rule here first, then in code.
 - Slim bar on top (44px): logo menu, page name, status, actions, user menu.
 - Page actions live in the bar (`studio_actions` block). Keep the same element ids when you move a button.
 - Under the bar: left panel (about 280px), canvas on the right. No footer.
-- Panel: one scroll area. Main action (Start, Update, Save) stays pinned at the bottom of the panel.
+- Panel: one scroll area, made of folding sections. A closed section shows a one-line summary. Section titles have no numbers.
+- Run and save buttons (Start stream, Update preview, Save chart) live in the top bar, never at the bottom of a long panel.
 - Phone: panel becomes a drawer. Bottom tab bar stays.
 
 ## Colour
@@ -33,7 +34,8 @@ Follow these rules on every page. Change a rule here first, then in code.
 - Controls are 28px (buttons) or 30px (inputs, menu rows) high.
 
 ## Components
-- Section in a panel: title row that folds open and closed. Closed row shows a one-line summary.
+- Section in a panel: title row that folds open and closed (`.ls-head`, `.ls-summary`, `.ls-body`). Closed row shows a one-line summary.
+- "About this chart" note: small gray box inside the Chart section. Shared style `.chart-guide` in `studio.css`.
 - Rare options go in an "Advanced" fold. Basic fields stay visible.
 - Numbers on sections (1, 2, 3) only when the order really matters.
 - Empty state: one short line plus one action.

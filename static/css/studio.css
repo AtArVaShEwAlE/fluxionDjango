@@ -429,6 +429,18 @@ body.page-studio .btn-primary:disabled {
     color: var(--st-ink-3);
 }
 
+body.page-studio .st-btn-danger {
+    color: var(--st-danger);
+}
+
+body.page-studio .st-btn-danger:hover:not(:disabled) {
+    background: var(--st-danger-wash);
+}
+
+body.page-studio .st-btn-danger:disabled {
+    color: var(--st-ink-3);
+}
+
 body.page-studio .st-btn-ghost {
     border-color: transparent;
     background: transparent;
@@ -437,6 +449,7 @@ body.page-studio .st-btn-ghost {
 
 /* ---- Form controls: 30px, 6px radius, flat ---- */
 body.page-studio .form-input,
+body.page-studio .form-control,
 body.page-studio .form-select {
     box-sizing: border-box;
     width: 100%;
@@ -461,11 +474,13 @@ body.page-studio .form-select {
     background-size: 12px;
 }
 
-body.page-studio .form-input::placeholder {
+body.page-studio .form-input::placeholder,
+body.page-studio .form-control::placeholder {
     color: var(--st-ink-3);
 }
 
 body.page-studio .form-input:focus,
+body.page-studio .form-control:focus,
 body.page-studio .form-select:focus {
     outline: none;
     border-color: var(--st-accent);
@@ -484,6 +499,52 @@ body.page-studio h6 {
 body.page-studio .card {
     border-radius: 8px;
     box-shadow: none;
+}
+
+/* ---- "About this chart" note (Create Chart and Live Chart) ---- */
+body.page-studio .chart-guide {
+    margin: 8px 0 0;
+    padding: 6px 10px;
+    background: var(--st-canvas);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-r);
+    color: var(--st-ink-2);
+    font-size: 12px;
+}
+
+body.page-studio .chart-guide-head {
+    margin-bottom: 4px;
+    font-size: 12.5px;
+}
+
+body.page-studio .chart-guide-head strong {
+    color: var(--st-ink);
+    font-weight: 500;
+}
+
+body.page-studio .chart-guide-head span {
+    color: var(--st-ink-3);
+}
+
+body.page-studio .chart-guide dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 2px 10px;
+    margin: 0;
+    font-size: 12px;
+}
+
+body.page-studio .chart-guide dt {
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio .chart-guide dd {
+    margin: 0;
+    color: var(--st-ink);
 }
 
 @keyframes st-pop {
@@ -506,7 +567,8 @@ body.page-studio .card {
     body.page-studio .sb-status,
     body.page-studio .sb-slash,
     body.page-studio .sb-title { display: none; }
-    body.page-studio .sb-actions { flex: 1 1 auto; justify-content: flex-end; }
+    body.page-studio .sb-actions { flex: 1 1 auto; min-width: 0; justify-content: flex-end; overflow-x: auto; scrollbar-width: none; }
+    body.page-studio .sb-actions::-webkit-scrollbar { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
