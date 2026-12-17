@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+{% comment %}
+Base for the workspace pages (Create Chart, Live Chart, Live Board, later Report and Board builders).
+It swaps the big navbar for a slim 44px bar and drops the footer. Everything else comes from base.html.
+Child pages fill: page_class, studio_title, studio_status (optional), studio_actions (optional).
+{% endcomment %}
+
+{% block head_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block body_class %}page-app page-studio {% block page_class %}{% endblock %}{% endblock %}
+
+{% block navbar %}
+{% with page=request.resolver_match.url_name %}
+<header class="studio-bar">
+    <div class="sb-pages" id="sbPages">
+        <button type="button" class="sb-brand" id="sbBrand" aria-haspopup="menu" aria-expanded="false" aria-controls="sbMenu" title="Go to another page">
+            <img src="{% static 'img/greenlogo.png' %}" alt="Fluxion" width="22" height="22">
+            <svg class="sb-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <nav class="sb-menu" id="sbMenu" role="menu" aria-label="Pages">
+            <a href="{% url 'dashboard' %}" class="sb-item{% if page == 'dashboard' %} active{% endif %}" role="menuitem"{% if page == 'dashboard' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="{% url 'create_chart' %}" class="sb-item{% if page == 'create_chart' %} active{% endif %}" role="menuitem"{% if page == 'create_chart' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                <span>Create chart</span>
+            </a>
+            <a href="{% url 'charts' %}" class="sb-item{% if page == 'charts' %} active{% endif %}" role="menuitem"{% if page == 'charts' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                <span>My charts</span>
+            </a>
+            <a href="{% url 'reports' %}" class="sb-item{% if page == 'reports' %} active{% endif %}" role="menuitem"{% if page == 'reports' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                <span>Reports</span>
+            </a>
+            <a href="{% url 'boards' %}" class="sb-item{% if page == 'boards' %} active{% endif %}" role="menuitem"{% if page == 'boards' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                <span>Boards</span>
+            </a>
+            <a href="{% url 'groups' %}" class="sb-item{% if page == 'groups' or page == 'group_detail' %} active{% endif %}" role="menuitem"{% if page == 'groups' or page == 'group_detail' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Groups</span>
+                <span class="sb-badge" data-nav-badge="groups" style="display:none;"></span>
+            </a>
+            <div class="sb-sep" role="separator"></div>
+            <a href="{% url 'live_data' %}" class="sb-item{% if page == 'live_data' %} active{% endif %}" role="menuitem"{% if page == 'live_data' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+                <span>Live charts</span>
+            </a>
+            <a href="{% url 'live_board' %}" class="sb-item{% if page == 'live_board' %} active{% endif %}" role="menuitem"{% if page == 'live_board' %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                <span>Live board</span>
+            </a>
+            <div class="sb-sep" role="separator"></div>
+            <a href="{% url 'landing' %}" class="sb-item sb-sub" role="menuitem"><span>Home</span></a>
+            <a href="{% url 'about' %}" class="sb-item sb-sub" role="menuitem"><span>About us</span></a>
+            <a href="{% url 'contact' %}" class="sb-item sb-sub" role="menuitem"><span>Contact us</span></a>
+            <a href="{% url 'faq' %}" class="sb-item sb-sub" role="menuitem"><span>FAQ</span></a>
+        </nav>
+    </div>
+
+    <span class="sb-slash" aria-hidden="true">/</span>
+    <div class="sb-title">{% block studio_title %}{% endblock %}</div>
+    <div class="sb-status" id="sbStatus">{% block studio_status %}{% endblock %}</div>
+
+    <div class="sb-actions" id="sbActions">{% block studio_actions %}{% endblock %}</div>
+
+    {# Same ids and classes as the main navbar, so navbar.js keeps working #}
+    <div class="nv-user" id="nvUser">
+        <button type="button" class="nv-trigger" id="nvTrigger" aria-haspopup="menu" aria-expanded="false" aria-controls="nvMenu" title="{{ user.username }}">
+            <span class="nv-avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span>
+            <span class="nv-name">{{ user.username }}</span>
+            <svg class="nv-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nv-menu" id="nvMenu" role="menu" aria-labelledby="nvTrigger">
+            <div class="nv-menu-head">
+                <span class="nv-avatar nv-avatar-lg" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span>
+                <div class="nv-menu-id">
+                    <span class="nv-menu-name">{{ user.username }}</span>
+                    {% if user.email %}<span class="nv-menu-email">{{ user.email }}</span>{% endif %}
+                </div>
+            </div>
+            <a href="{% url 'profile' %}" class="nv-item" role="menuitem">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+            </a>
+            <div class="nv-sep" role="separator"></div>
+            <a href="{% url 'logout' %}" class="nv-item nv-item-danger" role="menuitem">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                Logout
+            </a>
+        </div>
+    </div>
+</header>
+{% endwith %}
+<script src="{% static 'js/studio_bar.js' %}"></script>
+{% endblock %}
+
+{% block footer %}{% endblock %}

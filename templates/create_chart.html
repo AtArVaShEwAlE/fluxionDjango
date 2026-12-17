@@ -1,9 +1,11 @@
-{% extends "base.html" %}
+{% extends "studio_base.html" %}
 {% load static %}
 
 {% block title %}Create Chart - Fluxion{% endblock %}
 
-{% block body_class %}page-app page-create-chart{% endblock %}
+{% block page_class %}page-create-chart{% endblock %}
+
+{% block studio_title %}Create chart{% endblock %}
 
 {% block content %}
 <div class="container">
@@ -432,6 +434,7 @@
 <link rel="stylesheet" href="{% static 'css/create_chart.css' %}">
 <link rel="stylesheet" href="{% static 'css/file_viewer.css' %}">
 <link rel="stylesheet" href="{% static 'css/chart_options.css' %}">
+<link rel="stylesheet" href="{% static 'css/studio.css' %}">
 {% endblock %}
 
 {% block extra_js %}

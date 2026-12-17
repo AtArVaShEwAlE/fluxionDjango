@@ -1,0 +1,49 @@
+# Fluxion UI rules
+
+Goal: calm, professional tools. Think Figma, Notion, Photoshop. Not a template.
+Follow these rules on every page. Change a rule here first, then in code.
+
+## Where things live
+- Workspace pages (Create Chart, Live Chart, Live Board, Create Report, Create Board): extend `studio_base.html`. Styles: `static/css/studio.css`, scoped under `body.page-studio`.
+- Other pages: extend `base.html`. Styles: `app-theme.css` (`body.page-app`) or `landing.css` (`body.page-landing`).
+- Always scope page CSS with a `body.page-*` class. Load `studio.css` LAST.
+
+## Layout of a workspace page
+- Slim bar on top (44px): logo menu, page name, status, actions, user menu.
+- Under the bar: left panel (about 280px), canvas on the right. No footer.
+- Panel: one scroll area. Main action (Start, Update, Save) stays pinned at the bottom of the panel.
+- Phone: panel becomes a drawer. Bottom tab bar stays.
+
+## Colour
+- Surfaces are neutral: white panels, light gray canvas (`--st-canvas`).
+- Green `#1F9D6E` only for: the one primary button, focus ring, selected state, live status dot.
+- No green tinted boxes. No gradients. No colored shadows.
+- Hover = light gray background. Never lift or scale.
+
+## Type
+- One family: Inter. Sizes: 12px (hints, status), 13px (UI text, labels, inputs), 15px (panel titles).
+- Labels: sentence case, 12px, gray. No ALL CAPS. No letter spacing.
+- No big page titles inside workspace pages. The bar shows the page name.
+
+## Shape and spacing
+- Spacing steps: 4, 8, 12, 16, 24.
+- Radius: 6px for controls, 8px for menus and cards.
+- 1px borders (`--st-line`). No shadows, except menus and popovers.
+- Controls are 28px (buttons) or 30px (inputs, menu rows) high.
+
+## Components
+- Section in a panel: title row that folds open and closed. Closed row shows a one-line summary.
+- Rare options go in an "Advanced" fold. Basic fields stay visible.
+- Numbers on sections (1, 2, 3) only when the order really matters.
+- Empty state: one short line plus one action.
+- Icons: 16px line icons, `stroke-width` 1.8.
+
+## Motion
+- Only motion that answers a click (menu opens, section folds). 120ms or less.
+- No entrance animations on load. Respect `prefers-reduced-motion`.
+
+## Text that users read (ASD-STE100 style)
+- Short active sentences. Simple words. One idea per sentence.
+- Buttons say what happens: "Save chart", not "Submit".
+- Errors say what went wrong and how to fix it. No apology.
+- Keep the same name for a thing on every page (it is "Live board", always).

@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="{% static 'css/mobile-public.css' %}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
+    {% block navbar %}
     <!-- Navigation Container -->
     <div class="navbar-container">
         <!-- Left: Logo Section -->
@@ -98,6 +99,7 @@
             {% endif %}
         </div>
     </div>
+{% endblock %}
 {% include 'partials/tabbar.html' %}
 {% include 'partials/messages.html' %}
     <!-- Main Content -->
@@ -106,7 +108,7 @@
     </main>
 
     <!-- Footer -->
-    {% include 'partials/footer.html' %}
+    {% block footer %}{% include 'partials/footer.html' %}{% endblock %}
 
     <!-- Scripts -->
     <script src="{% static 'js/base.js' %}?v=2"></script>

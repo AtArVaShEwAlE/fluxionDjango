@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Fluxion - Studio shell (workspace pages)
+   Scoped under body.page-studio. Used by: Create Chart now; Live Chart,
+   Live Board, Create Report, Create Board next.
+   Load order: app-theme.css, the page's own css, then this file LAST.
+   Rules: see docs/UI_RULES.md
+   ========================================================================== */
+
+body.page-studio {
+    /* Neutral surfaces. Green is only for primary action, focus and selected state. */
+    --st-bg: #FFFFFF;
+    --st-canvas: #F6F6F5;
+    --st-ink: #1B1F1D;
+    --st-ink-2: #5E6662;
+    --st-ink-3: #8E9692;
+    --st-line: #E5E7E5;
+    --st-line-2: #D4D7D4;
+    --st-hover: #F1F2F1;
+    --st-active: #E8EBE8;
+    --st-accent: #1F9D6E;
+    --st-accent-ink: #157A56;
+    --st-accent-wash: #EEF7F3;
+    --st-danger: #C8372D;
+    --st-danger-wash: #FDF1F0;
+    --st-r: 6px;
+    --st-bar-h: 44px;
+    --st-pop: 0 8px 24px rgba(16, 24, 20, 0.10), 0 1px 3px rgba(16, 24, 20, 0.06);
+    --st-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    font-family: var(--st-font);
+    color: var(--st-ink);
+}
+
+/* The page area starts right under the bar: no gutters, no min height from base.css */
+body.page-studio .main-content {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    min-height: 0;
+}
+
+body.page-studio .flash-messages {
+    top: calc(var(--st-bar-h) + 12px);
+}
+
+/* ---- Slim bar ---- */
+body.page-studio .studio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: calc(var(--st-bar-h) + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) calc(10px + env(safe-area-inset-right, 0px)) 0 calc(8px + env(safe-area-inset-left, 0px));
+    background: var(--st-bg);
+    border-bottom: 1px solid var(--st-line);
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+body.page-studio .sb-pages {
+    position: relative;
+    flex-shrink: 0;
+}
+
+body.page-studio .sb-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 6px;
+    background: transparent;
+    border: 0;
+    border-radius: var(--st-r);
+    color: var(--st-ink-2);
+    cursor: pointer;
+}
+
+body.page-studio .sb-brand img {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+body.page-studio .sb-brand:hover,
+body.page-studio .sb-pages.open .sb-brand {
+    background: var(--st-hover);
+}
+
+body.page-studio .sb-brand:focus-visible,
+body.page-studio .studio-bar .nv-trigger:focus-visible,
+body.page-studio .sb-item:focus-visible,
+body.page-studio .studio-bar .nv-item:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: -2px;
+}
+
+body.page-studio .sb-caret {
+    width: 14px;
+    height: 14px;
+}
+
+body.page-studio .sb-slash {
+    color: var(--st-line-2);
+    font-size: 16px;
+    font-weight: 300;
+}
+
+body.page-studio .sb-title {
+    flex-shrink: 0;
+    max-width: 38vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio .sb-status {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--st-ink-3);
+    font-size: 12px;
+}
+
+body.page-studio .sb-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---- Page menu (logo click) ---- */
+body.page-studio .sb-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 1100;
+    box-sizing: border-box;
+    width: 224px;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    padding: 4px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: 8px;
+    box-shadow: var(--st-pop);
+    display: none;
+}
+
+body.page-studio .sb-pages.open .sb-menu {
+    display: block;
+    animation: st-pop 0.12s ease-out;
+}
+
+body.page-studio .sb-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 5px;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+body.page-studio .sb-item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--st-ink-2);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.page-studio .sb-item:hover,
+body.page-studio .sb-item:focus-visible {
+    background: var(--st-hover);
+    color: var(--st-ink);
+}
+
+body.page-studio .sb-item.active {
+    background: var(--st-active);
+    font-weight: 500;
+}
+
+body.page-studio .sb-item.sb-sub {
+    padding-left: 32px;
+    color: var(--st-ink-2);
+}
+
+body.page-studio .sb-sep,
+body.page-studio .studio-bar .nv-sep {
+    height: 1px;
+    margin: 4px 2px;
+    background: var(--st-line);
+}
+
+body.page-studio .sb-badge {
+    margin-left: auto;
+    min-width: 18px;
+    padding: 2px 5px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: var(--st-accent);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    text-align: center;
+}
+
+/* ---- User menu (same ids as the main navbar, restyled flat) ---- */
+body.page-studio .studio-bar .nv-user {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+body.page-studio .studio-bar .nv-trigger {
+    gap: 2px;
+    padding: 3px 4px 3px 3px;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: none;
+    transform: none;
+}
+
+body.page-studio .studio-bar .nv-trigger:hover,
+body.page-studio .studio-bar .nv-user.open .nv-trigger {
+    background: var(--st-hover);
+    border: 0;
+    box-shadow: none;
+}
+
+body.page-studio .studio-bar .nv-name {
+    display: none;
+}
+
+body.page-studio .studio-bar .nv-avatar {
+    width: 24px;
+    height: 24px;
+    background: var(--st-accent);
+    font-size: 12px;
+}
+
+body.page-studio .studio-bar .nv-avatar-lg {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+body.page-studio .studio-bar .nv-caret {
+    width: 14px;
+    height: 14px;
+}
+
+body.page-studio .studio-bar .nv-menu {
+    top: calc(100% + 4px);
+    right: 0;
+    left: auto;
+    box-sizing: border-box;
+    width: 232px;
+    min-width: 0;
+    padding: 4px;
+    border: 1px solid var(--st-line);
+    border-radius: 8px;
+    box-shadow: var(--st-pop);
+    transform: none;
+    transition: opacity 0.12s ease, visibility 0s linear 0.12s;
+}
+
+body.page-studio .studio-bar .nv-user.open .nv-menu {
+    transform: none;
+    transition: opacity 0.12s ease, visibility 0s linear 0s;
+}
+
+body.page-studio .studio-bar .nv-menu::before {
+    display: none;
+}
+
+body.page-studio .studio-bar .nv-user.open .nv-menu > * {
+    animation: none;
+}
+
+body.page-studio .studio-bar .nv-menu-head {
+    padding: 6px 8px;
+    margin: 0 0 2px;
+    background: transparent;
+    border-radius: 5px;
+}
+
+body.page-studio .studio-bar .nv-menu-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio .studio-bar .nv-menu-email {
+    font-size: 12px;
+}
+
+body.page-studio .studio-bar .nv-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 5px;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    transform: none;
+    transition: none;
+}
+
+body.page-studio .studio-bar .nv-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--st-ink-2);
+    transform: none;
+}
+
+body.page-studio .studio-bar .nv-item:hover,
+body.page-studio .studio-bar .nv-item:focus-visible {
+    background: var(--st-hover);
+    color: var(--st-ink);
+    transform: none;
+}
+
+body.page-studio .studio-bar .nv-item:hover svg {
+    color: var(--st-ink-2);
+    transform: none;
+}
+
+body.page-studio .studio-bar .nv-item-danger,
+body.page-studio .studio-bar .nv-item-danger svg {
+    color: var(--st-danger);
+}
+
+body.page-studio .studio-bar .nv-item-danger:hover,
+body.page-studio .studio-bar .nv-item-danger:focus-visible {
+    background: var(--st-danger-wash);
+    color: var(--st-danger);
+}
+
+body.page-studio .studio-bar .nv-item-danger:hover svg {
+    color: var(--st-danger);
+}
+
+/* ---- Small buttons for bar actions and panels (used from the next step on) ---- */
+body.page-studio .st-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line-2);
+    border-radius: var(--st-r);
+    color: var(--st-ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+body.page-studio .st-btn:hover:not(:disabled) {
+    background: var(--st-hover);
+}
+
+body.page-studio .st-btn:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: 1px;
+}
+
+body.page-studio .st-btn:disabled {
+    color: var(--st-ink-3);
+    cursor: not-allowed;
+}
+
+body.page-studio .st-btn-primary {
+    background: var(--st-accent);
+    border-color: var(--st-accent);
+    color: #FFFFFF;
+}
+
+body.page-studio .st-btn-primary:hover:not(:disabled) {
+    background: var(--st-accent-ink);
+    border-color: var(--st-accent-ink);
+}
+
+body.page-studio .st-btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--st-ink-2);
+}
+
+@keyframes st-pop {
+    from { opacity: 0; transform: translateY(-2px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---- Narrow screens ---- */
+@media (max-width: 900px) {
+    body.page-studio .sb-title { max-width: 46vw; }
+    body.page-studio .studio-bar .nv-menu {
+        right: 0;
+        width: min(232px, calc(100vw - 1rem));
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    body.page-studio .sb-status { display: none; }
+    body.page-studio .sb-title { flex: 1 1 auto; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.page-studio .sb-pages.open .sb-menu { animation: none; }
+    body.page-studio .studio-bar .nv-menu { transition: none; }
+}
