@@ -358,56 +358,132 @@ body.page-studio .studio-bar .nv-item-danger:hover svg {
     color: var(--st-danger);
 }
 
-/* ---- Small buttons for bar actions and panels (used from the next step on) ---- */
-body.page-studio .st-btn {
+/* ---- Buttons: .st-btn, and every existing .btn on studio pages, share one flat look ---- */
+body.page-studio .st-btn,
+body.page-studio .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     height: 28px;
+    min-height: 0;
     padding: 0 10px;
     box-sizing: border-box;
     background: var(--st-bg);
     border: 1px solid var(--st-line-2);
     border-radius: var(--st-r);
+    box-shadow: none;
     color: var(--st-ink);
-    font-family: inherit;
+    font-family: var(--st-font);
     font-size: 12.5px;
     font-weight: 500;
-    line-height: 1;
+    line-height: 26px;
+    text-decoration: none;
     white-space: nowrap;
+    transform: none;
     cursor: pointer;
 }
 
-body.page-studio .st-btn:hover:not(:disabled) {
-    background: var(--st-hover);
+body.page-studio .btn-block {
+    display: flex;
+    width: 100%;
 }
 
-body.page-studio .st-btn:focus-visible {
+body.page-studio .st-btn:hover:not(:disabled),
+body.page-studio .btn:hover:not(:disabled) {
+    background: var(--st-hover);
+    border-color: var(--st-line-2);
+    box-shadow: none;
+    transform: none;
+}
+
+body.page-studio .st-btn:focus-visible,
+body.page-studio .btn:focus-visible {
     outline: 2px solid var(--st-accent);
     outline-offset: 1px;
 }
 
-body.page-studio .st-btn:disabled {
+body.page-studio .st-btn:disabled,
+body.page-studio .btn:disabled {
     color: var(--st-ink-3);
     cursor: not-allowed;
 }
 
-body.page-studio .st-btn-primary {
+body.page-studio .st-btn-primary,
+body.page-studio .btn-primary {
     background: var(--st-accent);
     border-color: var(--st-accent);
     color: #FFFFFF;
 }
 
-body.page-studio .st-btn-primary:hover:not(:disabled) {
+body.page-studio .st-btn-primary:hover:not(:disabled),
+body.page-studio .btn-primary:hover:not(:disabled) {
     background: var(--st-accent-ink);
     border-color: var(--st-accent-ink);
+}
+
+body.page-studio .st-btn-primary:disabled,
+body.page-studio .btn-primary:disabled {
+    background: var(--st-active);
+    border-color: var(--st-line-2);
+    color: var(--st-ink-3);
 }
 
 body.page-studio .st-btn-ghost {
     border-color: transparent;
     background: transparent;
     color: var(--st-ink-2);
+}
+
+/* ---- Form controls: 30px, 6px radius, flat ---- */
+body.page-studio .form-input,
+body.page-studio .form-select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    background-color: var(--st-bg);
+    border: 1px solid var(--st-line-2);
+    border-radius: var(--st-r);
+    box-shadow: none;
+    color: var(--st-ink);
+    font-family: var(--st-font);
+    font-size: 13px;
+}
+
+body.page-studio .form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E6662' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+}
+
+body.page-studio .form-input::placeholder {
+    color: var(--st-ink-3);
+}
+
+body.page-studio .form-input:focus,
+body.page-studio .form-select:focus {
+    outline: none;
+    border-color: var(--st-accent);
+    box-shadow: 0 0 0 1px var(--st-accent);
+}
+
+body.page-studio h1,
+body.page-studio h2,
+body.page-studio h3,
+body.page-studio h4,
+body.page-studio h5,
+body.page-studio h6 {
+    font-family: var(--st-font);
+}
+
+body.page-studio .card {
+    border-radius: 8px;
+    box-shadow: none;
 }
 
 @keyframes st-pop {
@@ -427,8 +503,10 @@ body.page-studio .st-btn-ghost {
 }
 
 @media (max-width: 600px) {
-    body.page-studio .sb-status { display: none; }
-    body.page-studio .sb-title { flex: 1 1 auto; max-width: none; }
+    body.page-studio .sb-status,
+    body.page-studio .sb-slash,
+    body.page-studio .sb-title { display: none; }
+    body.page-studio .sb-actions { flex: 1 1 auto; justify-content: flex-end; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,6 +10,7 @@ Follow these rules on every page. Change a rule here first, then in code.
 
 ## Layout of a workspace page
 - Slim bar on top (44px): logo menu, page name, status, actions, user menu.
+- Page actions live in the bar (`studio_actions` block). Keep the same element ids when you move a button.
 - Under the bar: left panel (about 280px), canvas on the right. No footer.
 - Panel: one scroll area. Main action (Start, Update, Save) stays pinned at the bottom of the panel.
 - Phone: panel becomes a drawer. Bottom tab bar stays.
@@ -47,3 +48,5 @@ Follow these rules on every page. Change a rule here first, then in code.
 - Buttons say what happens: "Save chart", not "Submit".
 - Errors say what went wrong and how to fix it. No apology.
 - Keep the same name for a thing on every page (it is "Live board", always).
+- Spelling: British (Colour, Customise). Sentence case for labels and buttons.
+- One button, one name. "Update preview" redraws the chart. "Save chart" or "Save changes" stores it.

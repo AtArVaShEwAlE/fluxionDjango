@@ -1,0 +1,631 @@
+/* ==========================================================================
+   Fluxion - Create Chart on the studio shell
+   Load order: app-theme.css, create_chart.css, ..., studio.css, then this file.
+   Only restyles. Layout order stays: dataset, chart type, title, data, preview.
+   ========================================================================== */
+
+/* ---- No dataset yet ---- */
+body.page-studio.page-create-chart .no-data-state {
+    max-width: 520px;
+    margin: 48px auto;
+    padding: 0;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+body.page-studio.page-create-chart .no-data-state .empty-state {
+    padding: 16px;
+}
+
+body.page-studio.page-create-chart .no-data-bar .empty-icon {
+    width: auto;
+    height: auto;
+    background: none;
+    color: var(--st-ink-3);
+}
+
+body.page-studio.page-create-chart .no-data-text h4 {
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .no-data-text p {
+    color: var(--st-ink-2);
+    font-size: 12.5px;
+}
+
+body.page-studio.page-create-chart .recent-datasets {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--st-line);
+}
+
+body.page-studio.page-create-chart .recent-datasets h5 {
+    margin: 0 0 4px;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-create-chart .recent-item {
+    padding: 6px 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--st-line);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.page-studio.page-create-chart .recent-item:first-child {
+    border-top: 0;
+}
+
+body.page-studio.page-create-chart .recent-name {
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .recent-meta {
+    color: var(--st-ink-3);
+    font-size: 12px;
+}
+
+/* ---- Bar actions (Update preview / Save chart) ---- */
+body.page-studio .cc-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.page-studio .cc-actions[hidden] {
+    display: none;
+}
+
+/* Once the chart can be saved, Save is the main button and Update preview steps back */
+body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #updateChartBtn {
+    background: var(--st-bg);
+    border-color: var(--st-line-2);
+    color: var(--st-ink);
+}
+
+body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #updateChartBtn:hover:not(:disabled) {
+    background: var(--st-hover);
+}
+
+body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #updateChartBtn:disabled {
+    color: var(--st-ink-3);
+}
+
+body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #saveChartBtn:not(:disabled) {
+    background: var(--st-accent);
+    border-color: var(--st-accent);
+    color: #FFFFFF;
+}
+
+body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #saveChartBtn:hover:not(:disabled) {
+    background: var(--st-accent-ink);
+    border-color: var(--st-accent-ink);
+}
+
+/* old action row is empty now; keep the element, hide it */
+body.page-studio.page-create-chart .chart-actions {
+    display: none;
+}
+
+/* ---- Top block: dataset, chart type, title ---- */
+body.page-studio.page-create-chart .chart-config-top {
+    padding: 12px 16px;
+    background: var(--st-bg);
+    border: 0;
+    border-bottom: 1px solid var(--st-line);
+    border-radius: 0;
+}
+
+body.page-studio.page-create-chart .edit-banner {
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    gap: 8px;
+    background: var(--st-canvas);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-r);
+    color: var(--st-ink);
+    font-size: 13px;
+}
+
+body.page-studio.page-create-chart .edit-banner svg {
+    width: 14px;
+    height: 14px;
+    color: var(--st-ink-2);
+}
+
+body.page-studio.page-create-chart .dataset-info {
+    margin: 0 0 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.page-studio.page-create-chart .dataset-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 0 0 2px;
+}
+
+body.page-studio.page-create-chart .dataset-title-row h4 {
+    margin: 0;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .dataset-meta {
+    color: var(--st-ink-3);
+    font-size: 12px;
+}
+
+body.page-studio.page-create-chart .dataset-info .chart-suggest {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--st-line);
+}
+
+body.page-studio.page-create-chart .chart-suggest h5 {
+    margin: 0 0 6px;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-create-chart .chart-suggest-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body.page-studio.page-create-chart .suggest-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    max-width: 100%;
+    padding: 4px 8px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-r);
+    box-shadow: none;
+    text-align: left;
+    transform: none;
+}
+
+body.page-studio.page-create-chart .suggest-chip:hover {
+    background: var(--st-hover);
+    border-color: var(--st-line-2);
+    transform: none;
+}
+
+body.page-studio.page-create-chart .suggest-chip strong {
+    flex-shrink: 0;
+    color: var(--st-ink);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .suggest-chip span {
+    overflow: hidden;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---- Chart type: folds to one row after a pick ---- */
+body.page-studio.page-create-chart .config-section {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+body.page-studio.page-create-chart .type-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+body.page-studio.page-create-chart .type-head .config-label {
+    display: inline-block;
+    margin: 0;
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .type-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    padding: 0 8px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line-2);
+    border-radius: var(--st-r);
+    color: var(--st-ink);
+    font-family: var(--st-font);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.page-studio.page-create-chart .type-toggle:hover {
+    background: var(--st-hover);
+}
+
+body.page-studio.page-create-chart .type-toggle:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: 1px;
+}
+
+body.page-studio.page-create-chart .type-action {
+    color: var(--st-ink-3);
+    font-weight: 400;
+}
+
+body.page-studio.page-create-chart .type-caret {
+    width: 12px;
+    height: 12px;
+    color: var(--st-ink-2);
+    transform: rotate(180deg);
+}
+
+body.page-studio.page-create-chart .config-section.is-collapsed .type-caret {
+    transform: none;
+}
+
+body.page-studio.page-create-chart .config-section.is-collapsed .chart-type-grid {
+    display: none;
+}
+
+body.page-studio.page-create-chart .chart-type-suggestion {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--st-ink-3);
+    font-size: 12px;
+}
+
+body.page-studio.page-create-chart .chart-type-grid.chart-type-groups {
+    gap: 8px 16px;
+}
+
+body.page-studio.page-create-chart .chart-type-group h6 {
+    margin: 0 0 4px;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-create-chart .chart-type-row {
+    gap: 4px;
+}
+
+body.page-studio.page-create-chart .chart-type-btn {
+    gap: 6px;
+    height: 26px;
+    padding: 0 8px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-r);
+    box-shadow: none;
+    color: var(--st-ink);
+    transform: none;
+}
+
+body.page-studio.page-create-chart .chart-type-btn:hover {
+    background: var(--st-hover);
+    border-color: var(--st-line-2);
+    transform: none;
+}
+
+body.page-studio.page-create-chart .chart-type-btn.active {
+    background: var(--st-accent-wash);
+    border-color: var(--st-accent);
+    color: var(--st-accent-ink);
+}
+
+body.page-studio.page-create-chart .chart-type-btn span {
+    color: inherit;
+    font-size: 12.5px;
+    font-weight: 400;
+}
+
+body.page-studio.page-create-chart .chart-type-btn.active span {
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .chart-type-btn .icon-lg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---- Guide: quiet gray note ---- */
+body.page-studio.page-create-chart .chart-guide {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: var(--st-canvas);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-r);
+    color: var(--st-ink-2);
+}
+
+body.page-studio.page-create-chart .chart-guide-head {
+    margin-bottom: 2px;
+    font-size: 12.5px;
+}
+
+body.page-studio.page-create-chart .chart-guide-head strong {
+    color: var(--st-ink);
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .chart-guide-head span {
+    color: var(--st-ink-3);
+}
+
+body.page-studio.page-create-chart .chart-guide dl {
+    font-size: 12px;
+}
+
+body.page-studio.page-create-chart .chart-guide dt {
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-create-chart .chart-guide dd {
+    color: var(--st-ink);
+}
+
+/* ---- Title ---- */
+body.page-studio.page-create-chart .chart-title-section {
+    margin-top: 10px;
+    padding: 0;
+}
+
+body.page-studio.page-create-chart .chart-title-section label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .chart-title-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    height: 30px;
+    padding: 0 8px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line-2);
+    border-radius: var(--st-r);
+    box-shadow: none;
+    color: var(--st-ink);
+    font-family: var(--st-font);
+    font-size: 13px;
+}
+
+body.page-studio.page-create-chart .chart-title-input:focus {
+    outline: none;
+    border-color: var(--st-accent);
+    box-shadow: 0 0 0 1px var(--st-accent);
+}
+
+/* ---- Data strip ---- */
+body.page-studio.page-create-chart .axis-config-panel {
+    padding: 12px 16px;
+    background: var(--st-bg);
+    border: 0;
+    border-bottom: 1px solid var(--st-line);
+    border-radius: 0;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0 12px;
+}
+
+body.page-studio.page-create-chart .axis-config-panel .config-label {
+    margin-bottom: 8px;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .field-group {
+    margin-bottom: 8px;
+}
+
+body.page-studio.page-create-chart .field-group label {
+    margin-bottom: 4px;
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-create-chart .axis-config-panel .form-select,
+body.page-studio.page-create-chart .axis-config-panel .form-input {
+    height: 30px;
+    padding: 0 8px;
+    border-radius: var(--st-r);
+    font-size: 13px;
+}
+
+body.page-studio.page-create-chart .axis-config-panel .form-select {
+    padding-right: 26px;
+}
+
+body.page-studio.page-create-chart .axis-config-panel .btn-add-y,
+body.page-studio.page-create-chart .btn-add-y {
+    margin-top: 4px;
+    padding: 2px 0;
+    background: none;
+    border: 0;
+    color: var(--st-accent-ink);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .btn-add-y:hover:not(:disabled) {
+    background: none;
+    text-decoration: underline;
+}
+
+/* ---- Customise ---- */
+body.page-studio.page-create-chart .customise-panel {
+    margin-top: 4px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-r);
+    box-shadow: none;
+}
+
+body.page-studio.page-create-chart .axis-config-panel .customise-panel > summary {
+    min-height: 30px;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.page-studio.page-create-chart .axis-config-panel .customise-panel > summary:hover {
+    background: var(--st-hover);
+}
+
+body.page-studio.page-create-chart .customise-body {
+    border-top: 1px solid var(--st-line);
+}
+
+body.page-studio.page-create-chart .customise-body label {
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio.page-create-chart .customise-body .opt-check {
+    color: var(--st-ink);
+    font-size: 12.5px;
+    font-weight: 400;
+}
+
+body.page-studio.page-create-chart .customise-body .form-input,
+body.page-studio.page-create-chart .customise-body .form-select {
+    height: 30px;
+    padding: 0 8px;
+    border-radius: var(--st-r);
+    font-size: 13px;
+}
+
+body.page-studio.page-create-chart .customise-body .form-select {
+    padding-right: 26px;
+}
+
+/* ---- Preview ---- */
+body.page-studio.page-create-chart .preview-panel {
+    padding: 12px 16px 16px;
+    background: var(--st-canvas);
+}
+
+body.page-studio.page-create-chart .chart-preview-card {
+    padding: 12px 16px;
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+body.page-studio.page-create-chart .chart-preview-card .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+}
+
+body.page-studio.page-create-chart .chart-preview-card .card-title {
+    margin: 0;
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .chart-preview-card .preview-actions {
+    gap: 6px;
+}
+
+body.page-studio.page-create-chart .chart-preview-card .preview-actions label {
+    color: var(--st-ink-2);
+}
+
+body.page-studio.page-create-chart .chart-preview-card .preview-actions .btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--st-r);
+    font-size: 12.5px;
+    line-height: 26px;
+}
+
+body.page-studio.page-create-chart .chart-preview-card .preview-actions .btn .icon {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+}
+
+body.page-studio.page-create-chart .no-chart-state h4 {
+    color: var(--st-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-studio.page-create-chart .no-chart-state p {
+    color: var(--st-ink-3);
+    font-size: 12.5px;
+}
+
+@media (max-width: 600px) {
+    body.page-studio.page-create-chart .chart-config-top,
+    body.page-studio.page-create-chart .axis-config-panel {
+        padding: 10px 12px;
+    }
+
+    body.page-studio.page-create-chart .preview-panel {
+        padding: 8px;
+    }
+
+    body.page-studio.page-create-chart .chart-preview-card {
+        padding: 10px;
+    }
+}

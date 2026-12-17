@@ -192,7 +192,7 @@ async function loadChartForEditing(chartId) {
         }
 
         // Switch Save button into "update" mode
-        saveChartBtn.textContent = 'Update Chart';
+        saveChartBtn.textContent = 'Save changes';
         saveChartBtn.style.display = 'block';
         downloadBtn.style.display = 'block';
 
@@ -627,10 +627,10 @@ function validateSelections() {
     FluxionOptionsPanel.refresh();
     updateChartBtn.disabled = !isValid;
     if (!isValid) {
-        updateChartBtn.textContent = 'Select Data to Update Chart';
+        updateChartBtn.textContent = 'Pick columns first';
         updateChartBtn.style.opacity = '0.6';
     } else {
-        updateChartBtn.textContent = 'Update Chart';
+        updateChartBtn.textContent = 'Update preview';
         updateChartBtn.style.opacity = '1';
     }
     return isValid;
@@ -804,7 +804,7 @@ function handleSaveChart() {
     })
     .finally(() => {
         saveChartBtn.disabled = false;
-        saveChartBtn.textContent = editingChartId ? 'Update Chart' : 'Save Chart';
+        saveChartBtn.textContent = editingChartId ? 'Save changes' : 'Save chart';
     });
 }
 
@@ -819,7 +819,7 @@ function handleUpdateExistingChart(force) {
     const chartConfig = buildChartConfigPayload();
 
     saveChartBtn.disabled = true;
-    saveChartBtn.textContent = 'Updating...';
+    saveChartBtn.textContent = 'Saving...';
 
     fetch(editGroupId ? `/group-chart-update/${editGroupId}/${editingChartId}` : `/update-chart/${editingChartId}`, {
         method: 'PUT',
@@ -836,14 +836,14 @@ function handleUpdateExistingChart(force) {
             if (data.conflict && confirm(data.error + '\n\nSave anyway and overwrite their changes? You can bring theirs back from History.')) { handleUpdateExistingChart(true); return; }
             alert('Error updating chart: ' + (data.error || 'Unknown error'));
             saveChartBtn.disabled = false;
-            saveChartBtn.textContent = 'Update Chart';
+            saveChartBtn.textContent = 'Save changes';
         }
     })
     .catch(error => {
         console.error('Error updating chart:', error);
         alert('Error updating chart: ' + error.message);
         saveChartBtn.disabled = false;
-        saveChartBtn.textContent = 'Update Chart';
+        saveChartBtn.textContent = 'Save changes';
     });
 }
 

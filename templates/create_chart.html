@@ -7,6 +7,13 @@
 
 {% block studio_title %}Create chart{% endblock %}
 
+{% block studio_actions %}
+<div class="cc-actions" id="ccActions" hidden>
+    <button type="button" class="st-btn st-btn-primary" id="updateChartBtn">Update preview</button>
+    <button type="button" class="st-btn" id="saveChartBtn" style="display: none;">Save chart</button>
+</div>
+{% endblock %}
+
 {% block content %}
 <div class="container">
 
@@ -65,15 +72,22 @@
                     <span id="datasetCols">0 columns</span>
                 </div>
                 <div class="chart-suggest" id="chartSuggest" hidden>
-                    <h5>Suggested charts (click one to try it)</h5>
+                    <h5>Suggested charts</h5>
                     <div class="chart-suggest-list" id="chartSuggestList"></div>
                 </div>
             </div>
 
             <!-- Chart Type Selection -->
-            <div class="config-section">
-                <label class="config-label">Select Chart Type</label>
-                <span class="chart-type-suggestion" id="chartTypeSuggestion" style="display: none;"></span>
+            <div class="config-section" id="typeSection">
+                <div class="type-head">
+                    <label class="config-label">Chart type</label>
+                    <button type="button" class="type-toggle" id="typeToggle" aria-expanded="true">
+                        <span class="type-current" id="typeCurrent">Bar Chart</span>
+                        <span class="type-action" id="typeAction">Hide</span>
+                        <svg class="type-caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <span class="chart-type-suggestion" id="chartTypeSuggestion" style="display: none;"></span>
+                </div>
                 <div class="chart-type-grid">
                     <button class="chart-type-btn active" data-type="bar">
                         <div class="icon-lg"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-bar-big-icon lucide-chart-bar-big"><path d="M3 3v16a2 2 0 0 0 2 2h16"/>
@@ -136,8 +150,8 @@
                 </dl>
             </div>
             <div class="chart-title-section">
-                <label for="chartTitle">Chart Title</label>
-                <input type="text" id="chartTitle" class="chart-title-input" placeholder="Enter your chart title...">
+                <label for="chartTitle">Chart title</label>
+                <input type="text" id="chartTitle" class="chart-title-input" placeholder="Name this chart">
             </div>
         </div>
 
@@ -145,11 +159,11 @@
         <div class="chart-content-grid">
             <!-- Left Panel: Axis Configuration -->
             <div class="axis-config-panel">
-                <label class="config-label">Data Configuration</label>
+                <label class="config-label">Data</label>
                 
                 <!-- X-Axis Selection -->
                 <div class="field-group">
-                    <label for="xAxisSelect">X-Axis (Categories)</label>
+                    <label for="xAxisSelect">X axis (categories)</label>
                     <select id="xAxisSelect" class="form-select">
                         <option value="">Select X-Axis column...</option>
                     </select>
@@ -157,7 +171,7 @@
 
                 <!-- Y-Axis Selection -->
                 <div class="field-group" id="yAxisGroup">
-                    <label for="yAxisSelect">Y-Axis (Values)</label>
+                    <label for="yAxisSelect">Y axis (values)</label>
                     <select id="yAxisSelect" class="form-select">
                         <option value="">Select Y-Axis column...</option>
                     </select>
@@ -215,7 +229,7 @@
                 <!-- Color Scheme -->
                 <div class="color-scheme-section">
                     <div class="field-group">
-                        <label for="colorScheme">Color Scheme</label>
+                        <label for="colorScheme">Colour scheme</label>
                         <select id="colorScheme" class="form-select">
                             <option value="default">Default (Green)</option>
                             <option value="blue">Blue Tones</option>
@@ -385,21 +399,14 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="chart-actions">
-                    <button class="btn btn-primary btn-block" id="updateChartBtn">
-                        Update Chart
-                    </button>
-                    <button class="btn btn-secondary btn-block" id="saveChartBtn" style="display: none;">
-                        Save Chart
-                    </button>
-                </div>
+                <div class="chart-actions" hidden></div>
             </div>
 
             <!-- Right Panel: Chart Preview -->
             <div class="preview-panel">
                 <div class="card chart-preview-card">
                     <div class="card-header">
-                        <h3 class="card-title">Chart Preview</h3>
+                        <h3 class="card-title">Preview</h3>
                         <div class="preview-actions">
                             <label style="display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="exportWhiteBg" checked> White background</label>
                             <button type="button" class="btn btn-secondary btn-sm anim-btn" id="gifBtn" title="Replay the entrance and save an animated GIF">GIF</button>
@@ -417,7 +424,7 @@
                         <!-- No Chart State -->
                         <div class="no-chart-state" id="noChartState">
                             <h4>No chart yet</h4>
-                            <p>Configure your chart settings and click "Update Chart" to see the preview</p>
+                            <p>Pick columns. Then press Update preview.</p>
                         </div>
                     </div>
                 </div>
@@ -435,6 +442,7 @@
 <link rel="stylesheet" href="{% static 'css/file_viewer.css' %}">
 <link rel="stylesheet" href="{% static 'css/chart_options.css' %}">
 <link rel="stylesheet" href="{% static 'css/studio.css' %}">
+<link rel="stylesheet" href="{% static 'css/create_chart_studio.css' %}">
 {% endblock %}
 
 {% block extra_js %}
@@ -442,6 +450,7 @@
 <script src="{% static 'js/chart_options.js' %}"></script>
 <script src="{% static 'js/chart_guide.js' %}"></script>
 <script src="{% static 'js/file_viewer.js' %}"></script>
+<script src="{% static 'js/create_chart_studio.js' %}"></script>
 <script src="{% static 'js/chart_filters.js' %}"></script>
 <script src="{% static 'js/create_chart.js' %}"></script>
 <script src="{% static 'js/chart_history.js' %}"></script>
