@@ -187,6 +187,8 @@ try:
     check('outsider range 404', C['d'].get(FILE(vid['id']), HTTP_RANGE='bytes=0-9').status_code, 404)
 
     # ---- delete ----
+    import gc
+    gc.collect()     # Windows cannot delete a file that an unclosed test response still holds open
     path = os.path.join(media.folder(gid), GroupMedia.objects.get(pk=made['png']['id']).stored_name)
     check('outsider delete 404', C['d'].post(DEL(made['png']['id'])).status_code, 404)
     check('viewer delete 403', C['c'].post(DEL(made['png']['id'])).status_code, 403)
