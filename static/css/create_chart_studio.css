@@ -53,7 +53,7 @@ body.page-studio.page-create-chart .recent-datasets h5 {
 }
 
 body.page-studio.page-create-chart .recent-item {
-    padding: 6px 0;
+    padding: 6px 6px;
     background: none;
     border: 0;
     border-top: 1px solid var(--st-line);
