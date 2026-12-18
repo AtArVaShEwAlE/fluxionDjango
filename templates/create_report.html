@@ -1,66 +1,66 @@
-{% extends "base.html" %}
+{% extends "studio_base.html" %}
 {% load static %}
 
 {% block title %}Create report - Fluxion{% endblock %}
 
-{% block body_class %}page-app page-create-report{% endblock %}
+{% block page_class %}page-create-report{% endblock %}
+
+{% block studio_title %}Create report{% endblock %}
+
+{% block studio_actions %}{% if charts %}
+<div class="bd-bar-actions">
+    <a href="{% url 'reports' %}" class="st-btn">Cancel</a>
+    <button type="button" class="st-btn st-btn-primary" id="saveReportBtn">Save report</button>
+</div>
+{% endif %}{% endblock %}
 
 {% block content %}
-<div class="container">
-    <div class="page-header">
-        <h1>Create report</h1>
-        <p>Select the charts to combine. They show in the order you select them.</p>
-    </div>
-
+<div class="container bd-page">
     {% if not charts %}
         <div class="card no-data-state">
             <div class="empty-state">
-                <div class="empty-icon">
-                    <svg class="icon-xl" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="7" y="13" width="9" height="4" rx="1"/><rect x="7" y="5" width="12" height="4" rx="1"/></svg>
-                </div>
                 <h4>No saved charts</h4>
                 <p>Save at least one chart before you make a report.</p>
                 <a href="{% url 'create_chart' %}" class="btn btn-primary">Create chart</a>
             </div>
         </div>
     {% else %}
-        <div class="report-builder-grid">
-            <!-- Left: chart picker -->
-            <div class="card report-picker-card">
-                <div class="card-header">
-                    <h3 class="card-title">Select charts</h3>
+        <div class="bd-layout">
+            <!-- Left: report details -->
+            <aside class="bd-side">
+                <div class="bd-panel">
+                    <h3 class="bd-panel-title">Details</h3>
+                    <div class="field-group">
+                        <label for="reportTitle">Report title</label>
+                        <input type="text" id="reportTitle" class="form-input" placeholder="Example: Weekly sales summary">
+                    </div>
+                    <div class="report-selected-summary" id="reportSelectedSummary">
+                        No charts selected
+                    </div>
+                    <p class="form-help">Charts show in the order you tick them.</p>
+                </div>
+            </aside>
+
+            <!-- Right: chart picker -->
+            <section class="bd-main">
+                <div class="bd-toolbar">
+                    <input type="search" id="pickerSearch" class="form-input bd-search" placeholder="Search charts" aria-label="Search charts" autocomplete="off">
+                    <span class="bd-count" id="pickerCount"></span>
                 </div>
                 <div class="chart-picker-list" id="chartPickerList">
                     {% for chart in charts %}
                         <label class="chart-picker-item" data-chart-id="{{ chart.id }}" data-chart-title="{{ chart.title }}">
                             <input type="checkbox" class="chart-picker-checkbox" value="{{ chart.id }}">
-                            <span class="chart-picker-order" id="order-{{ chart.id }}"></span>
                             <div class="chart-picker-info">
                                 <span class="chart-picker-title">{{ chart.title }}</span>
                                 <span class="chart-picker-meta">{{ chart.get_chart_type_display }} &middot; {{ chart.created_at|date:"M d, Y" }}</span>
                             </div>
+                            <span class="chart-picker-order" id="order-{{ chart.id }}"></span>
                         </label>
                     {% endfor %}
                 </div>
-            </div>
-
-            <!-- Right: report details -->
-            <div class="card report-details-card">
-                <div class="card-header">
-                    <h3 class="card-title">Report details</h3>
-                </div>
-                <div class="field-group">
-                    <label for="reportTitle">Report title</label>
-                    <input type="text" id="reportTitle" class="form-input" placeholder="Example: Weekly sales summary">
-                </div>
-                <div class="report-selected-summary" id="reportSelectedSummary">
-                    No charts selected
-                </div>
-                <div class="report-actions">
-                    <button class="btn btn-primary btn-block" id="saveReportBtn">Save report</button>
-                    <a href="{% url 'reports' %}" class="btn btn-secondary btn-block">Cancel</a>
-                </div>
-            </div>
+                <p class="bd-none" id="pickerNone" hidden>No chart matches your search.</p>
+            </section>
         </div>
     {% endif %}
 </div>
@@ -71,8 +71,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/create_report.css' %}">
+<link rel="stylesheet" href="{% static 'css/studio.css' %}">
+<link rel="stylesheet" href="{% static 'css/builder_studio.css' %}">
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/create_report.js' %}"></script>
+<script src="{% static 'js/builder_studio.js' %}"></script>
 {% endblock %}

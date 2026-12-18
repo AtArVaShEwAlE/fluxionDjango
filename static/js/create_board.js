@@ -76,7 +76,7 @@ function loadExistingBoard() {
     });
 
     const saveBtn = document.getElementById('saveBoardBtn');
-    if (saveBtn) saveBtn.textContent = 'Save Changes';
+    if (saveBtn) saveBtn.textContent = 'Save changes';
 }
 
 function rowButton(label, title, disabled, onClick) {
@@ -101,7 +101,7 @@ function renderLayout() {
     if (boardItems.length === 0) {
         const hint = document.createElement('p');
         hint.className = 'board-layout-empty';
-        hint.textContent = 'Tick charts on the left to add tiles';
+        hint.textContent = 'Tick charts to add tiles.';
         list.appendChild(hint);
     }
 
@@ -166,11 +166,11 @@ function removeItem(chartId) {
 
 async function handleSaveBoard() {
     const saveBtn = document.getElementById('saveBoardBtn');
-    const title = document.getElementById('boardTitle').value.trim() || 'Untitled Board';
+    const title = document.getElementById('boardTitle').value.trim() || 'Untitled board';
     const refresh = parseInt(document.getElementById('boardRefresh').value, 10) || 0;
 
     if (boardItems.length === 0) {
-        alert('Please select at least one chart for the board');
+        alert('Select at least one chart.');
         return;
     }
 
