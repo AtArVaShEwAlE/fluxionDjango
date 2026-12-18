@@ -141,3 +141,101 @@ html body.page-library.page-app .modal-footer.mf .btn { display: inline-flex; al
     html body.page-library.page-app .mf-main { margin-left: 0; }
     html body.page-library.page-app .modal-chart-container { height: 320px; }
 }
+
+
+/* ---------- Phase 35 (UI step 6b): flat library look ----------
+   Same prefix as above, placed last, so it wins by order. Narrow-screen resets are re-declared at the end. */
+
+/* header: one compact row (title, count, primary button). Subtitle hidden. */
+html body.page-library.page-app .lib-head { align-items: center; flex-wrap: wrap; padding: 1.25rem 0 .9rem; }
+html body.page-library.page-app .lib-head h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
+html body.page-library.page-app .lib-head p { display: none; }
+html body.page-library.page-app .lib-head-r { gap: .85rem; }
+html body.page-library.page-app .lib-count { font-size: .82rem; font-weight: 500; color: var(--pa-ink-faint); }
+html body.page-library.page-app .lib-head .btn { height: 34px; padding: 0 .9rem; border-radius: 8px; font-size: .88rem; }
+
+/* toolbar: no box */
+html body.page-library.page-app .lib-toolbar { gap: .5rem; padding: 0; margin: 0 0 1rem; background: none; border: none; border-radius: 0; }
+html body.page-library.page-app .lib-search input { height: 36px; border-radius: 8px; font-size: .88rem; }
+html body.page-library.page-app .lib-toolbar .list-sort-select { height: 36px; min-width: 140px; border-radius: 8px; font-size: .88rem; }
+html body.page-library.page-app .lib-chip { height: 28px; padding: 0 .7rem; border-radius: 6px; font-weight: 500; }
+html body.page-library.page-app .lib-chip:hover { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); }
+html body.page-library.page-app .lib-chip.active { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); font-weight: 600; }
+html body.page-library.page-app .lib-view { border-radius: 8px; }
+html body.page-library.page-app .lib-view-btn { width: 34px; height: 34px; }
+html body.page-library.page-app .lib-view-btn.active { background: var(--pa-bg-soft); color: var(--pa-ink); }
+
+/* cards: 1px border, 8px radius, no shadow, no lift */
+html body.page-library.page-app .card { border-radius: 8px; box-shadow: none; }
+html body.page-library.page-app .chart-card,
+html body.page-library.page-app .report-card { border-radius: 8px; box-shadow: none; transition: border-color .15s ease; }
+html body.page-library.page-app .chart-card:hover,
+html body.page-library.page-app .report-card:hover { border-color: var(--pa-border-strong); box-shadow: none; transform: none; }
+html body.page-library.page-app .chart-card:hover .thumb-art svg { transform: none; }
+html body.page-library.page-app .chart-card-info,
+html body.page-library.page-app .report-card-info { gap: .5rem; padding: .75rem .9rem .8rem; }
+html body.page-library.page-app .chart-card-info .chart-title,
+html body.page-library.page-app .report-card-info .report-title { font-size: .92rem; font-weight: 600; }
+html body.page-library.page-app .chart-type-tag,
+html body.page-library.page-app .report-chart-count { border-radius: 6px; background: var(--pa-bg-soft); color: var(--pa-ink-soft); font-weight: 600; }
+
+/* action buttons: icon buttons plain, main button (View) outlined */
+html body.page-library.page-app .chart-act,
+html body.page-library.page-app .report-act { width: 32px; height: 32px; border-radius: 6px; background: none; color: var(--pa-ink-soft); }
+html body.page-library.page-app .chart-act:hover,
+html body.page-library.page-app .report-act:hover { background: var(--pa-bg-soft); color: var(--pa-ink); }
+html body.page-library.page-app .chart-act-danger:hover,
+html body.page-library.page-app .report-act-danger:hover { background: var(--pa-danger-soft); color: var(--pa-danger); }
+html body.page-library.page-app .has-label { width: auto; padding: 0 .75rem; border: 1px solid var(--pa-border); background: #fff; color: var(--pa-ink); font-size: .82rem; font-weight: 600; }
+html body.page-library.page-app .has-label:hover { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); }
+
+/* list view: fixed title column, meta next to it, actions on the right */
+html body.page-library.page-app .charts-grid.is-list,
+html body.page-library.page-app .reports-grid.is-list { gap: .5rem; }
+html body.page-library.page-app .is-list .chart-thumb,
+html body.page-library.page-app .is-list .report-thumb { flex: 0 0 150px; min-height: 84px; }
+html body.page-library.page-app .is-list .chart-card-info,
+html body.page-library.page-app .is-list .report-card-info { gap: 1rem; padding: .6rem 1rem; }
+html body.page-library.page-app .is-list .chart-title,
+html body.page-library.page-app .is-list .report-title { flex: 0 1 240px; }
+html body.page-library.page-app .is-list .chart-card-row,
+html body.page-library.page-app .is-list .report-card-row { flex: 1 1 260px; }
+
+/* empty state */
+html body.page-library.page-app .card .empty-state { padding: 3rem 1.5rem; }
+html body.page-library.page-app .card .empty-state h3 { margin-bottom: .4rem; font-size: 1.05rem; font-weight: 600; }
+html body.page-library.page-app .card .empty-state p { max-width: 420px; margin-bottom: 1.25rem; font-size: .92rem; }
+html body.page-library.page-app .card .empty-icon svg { width: 32px; height: 32px; color: var(--pa-ink-faint); }
+
+/* modals: flat bands, 10px radius */
+html body.page-library.page-app .modal-content { border-radius: 10px; }
+html body.page-library.page-app .modal-header { padding: .9rem 1.25rem; background: #fff; border-radius: 10px 10px 0 0; }
+html body.page-library.page-app .modal-header h2 { font-size: 1.05rem; font-weight: 600; }
+html body.page-library.page-app .modal-body { padding: 1.25rem; }
+html body.page-library.page-app .modal-footer.mf { padding: .8rem 1.25rem; background: #fff; border-radius: 0 0 10px 10px; }
+html body.page-library.page-app .report-chart-panel { border-radius: 8px; }
+
+/* narrow screens: re-declare, because the rules above come after the earlier media blocks */
+@media (max-width: 900px) {
+    html body.page-library.page-app .chart-act,
+    html body.page-library.page-app .report-act { width: 38px; height: 38px; }
+    html body.page-library.page-app .has-label { width: auto; }
+}
+@media (max-width: 768px) {
+    html body.page-library.page-app .modal-header,
+    html body.page-library.page-app .modal-body,
+    html body.page-library.page-app .modal-footer.mf { padding-left: 1rem; padding-right: 1rem; }
+}
+@media (max-width: 700px) {
+    html body.page-library.page-app .has-label { width: 38px; padding: 0; }
+    html body.page-library.page-app .is-list .chart-thumb,
+    html body.page-library.page-app .is-list .report-thumb { flex: none; min-height: 0; }
+    html body.page-library.page-app .is-list .chart-card-info,
+    html body.page-library.page-app .is-list .report-card-info { flex-direction: column; align-items: stretch; gap: .5rem; padding: .75rem .9rem .8rem; }
+    html body.page-library.page-app .is-list .chart-title,
+    html body.page-library.page-app .is-list .report-title { flex: none; }
+    html body.page-library.page-app .is-list .chart-card-row,
+    html body.page-library.page-app .is-list .report-card-row { flex: none; flex-direction: column; align-items: stretch; gap: .7rem; }
+    html body.page-library.page-app .is-list .chart-acts,
+    html body.page-library.page-app .is-list .report-acts { padding-top: .7rem; border-top: 1px solid var(--pa-bg-soft); }
+}

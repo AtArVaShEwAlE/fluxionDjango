@@ -594,3 +594,36 @@ body.page-app.page-dashboard .dataset-name { overflow: hidden; text-overflow: el
     body.page-app.page-dashboard .file-types { justify-content: center; }
     body.page-app.page-dashboard .dataset-stats { gap: .6rem; }
 }
+
+/* ---------- Phase 35 (UI step 6b): flat dashboard ---------- */
+/* upload: one dashed zone, no outer card, no gradient, small icon */
+body.page-app.page-dashboard .upload-card-compact { padding: 0; margin-bottom: 1.25rem; background: none; border: none; box-shadow: none; }
+body.page-app.page-dashboard .upload-area-compact { padding: 1.1rem 1.4rem; background: #ffffff; border: 1px dashed var(--pa-border-strong); border-radius: 8px; }
+body.page-app.page-dashboard .upload-area-compact:hover { border-color: var(--pa-accent); background: var(--pa-bg-soft); }
+body.page-app.page-dashboard .upload-area-compact.drag-over { border-color: var(--pa-accent); background: var(--pa-accent-soft); }
+body.page-app.page-dashboard .upload-content-compact { column-gap: 1rem; row-gap: 0; }
+body.page-app.page-dashboard .upload-icon-compact { width: 40px; height: 40px; border-radius: 8px; }
+body.page-app.page-dashboard .upload-icon-compact .icon { width: 20px; height: 20px; }
+body.page-app.page-dashboard .upload-content-compact h4 { font-size: 1rem; font-weight: 600; }
+body.page-app.page-dashboard .upload-content-compact p { font-size: .88rem; }
+body.page-app.page-dashboard .file-type { padding: .2rem .6rem; border-radius: 6px; background: #ffffff; font-size: .78rem; font-weight: 500; }
+
+/* recent datasets: table sits in the card, no second box */
+body.page-app.page-dashboard .table-wrapper { background: transparent; border: none; border-radius: 0; }
+body.page-app.page-dashboard .datasets-table th { padding: .6rem .9rem; font-size: .78rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--pa-ink-soft); }
+body.page-app.page-dashboard .datasets-table td { padding: .7rem .9rem; font-size: .9rem; }
+body.page-app.page-dashboard .dataset-name { font-weight: 500; }
+body.page-app.page-dashboard .btn-icon { border-radius: 6px; background: var(--pa-bg-soft); color: var(--pa-ink); }
+body.page-app.page-dashboard .btn-icon:hover { background: var(--pa-border); color: var(--pa-ink); transform: none; }
+body.page-app.page-dashboard .btn-icon-danger { background: transparent; color: var(--pa-ink-soft); }
+body.page-app.page-dashboard .btn-icon-danger:hover { background: var(--pa-danger-soft); color: var(--pa-danger); }
+
+/* file view: smaller radii */
+body.page-app.page-dashboard .dataset-stats .stat-item,
+body.page-app.page-dashboard .stat-chip,
+body.page-app.page-dashboard .clean-data-panel,
+body.page-app.page-dashboard .data-table-container { border-radius: 8px; }
+
+@media (max-width: 768px) {
+    body.page-app.page-dashboard .upload-area-compact { padding: 1rem; text-align: center; }
+}
