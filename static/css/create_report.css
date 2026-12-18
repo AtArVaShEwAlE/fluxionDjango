@@ -130,6 +130,54 @@ body.page-app .report-selected-summary.has-selection {
     font-weight: 600;
 }
 
+
+/* Form input */
+body.page-app .report-details-card .form-input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--pa-ink);
+    background: #ffffff;
+    border: 1.5px solid var(--pa-border);
+    border-radius: 9px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.page-app .report-details-card .form-input::placeholder {
+    color: var(--pa-ink-soft);
+}
+
+body.page-app .report-details-card .form-input:focus {
+    outline: none;
+    border-color: var(--pa-accent);
+    box-shadow: 0 0 0 3px var(--pa-accent-soft);
+}
+
+/* Actions: stacked, full width */
+body.page-app .report-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+body.page-app .report-actions .btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* Hide badge when row not selected */
+body.page-app .chart-picker-order:empty {
+    display: none;
+}
+
+/* Details panel stays in view */
+body.page-app .report-details-card {
+    position: sticky;
+    top: 5rem;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
     body.page-app .report-builder-grid {
@@ -138,5 +186,9 @@ body.page-app .report-selected-summary.has-selection {
 
     body.page-app .chart-picker-list {
         max-height: 400px;
+    }
+
+    body.page-app .report-details-card {
+        position: static;
     }
 }

@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Create Report - Fluxion{% endblock %}
+{% block title %}Create report - Fluxion{% endblock %}
 
 {% block body_class %}page-app page-create-report{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="page-header">
-        <h1>Create Report</h1>
-        <p>Pick the charts to combine — they'll appear in the order you select them</p>
+        <h1>Create report</h1>
+        <p>Select the charts to combine. They show in the order you select them.</p>
     </div>
 
     {% if not charts %}
@@ -18,9 +18,9 @@
                 <div class="empty-icon">
                     <svg class="icon-xl" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="7" y="13" width="9" height="4" rx="1"/><rect x="7" y="5" width="12" height="4" rx="1"/></svg>
                 </div>
-                <h4>No saved charts yet</h4>
-                <p>Create and save at least one chart before building a report</p>
-                <a href="{% url 'create_chart' %}" class="btn btn-primary">Create a Chart</a>
+                <h4>No saved charts</h4>
+                <p>Save at least one chart before you make a report.</p>
+                <a href="{% url 'create_chart' %}" class="btn btn-primary">Create chart</a>
             </div>
         </div>
     {% else %}
@@ -28,7 +28,7 @@
             <!-- Left: chart picker -->
             <div class="card report-picker-card">
                 <div class="card-header">
-                    <h3 class="card-title">Select Charts</h3>
+                    <h3 class="card-title">Select charts</h3>
                 </div>
                 <div class="chart-picker-list" id="chartPickerList">
                     {% for chart in charts %}
@@ -47,21 +47,19 @@
             <!-- Right: report details -->
             <div class="card report-details-card">
                 <div class="card-header">
-                    <h3 class="card-title">Report Details</h3>
+                    <h3 class="card-title">Report details</h3>
                 </div>
                 <div class="field-group">
-                    <label for="reportTitle">Report Title</label>
-                    <input type="text" id="reportTitle" class="form-input" placeholder="e.g. Weekly Sales Summary">
+                    <label for="reportTitle">Report title</label>
+                    <input type="text" id="reportTitle" class="form-input" placeholder="Example: Weekly sales summary">
                 </div>
                 <div class="report-selected-summary" id="reportSelectedSummary">
-                    No charts selected yet
+                    No charts selected
                 </div>
-                <button class="btn btn-primary btn-block" id="saveReportBtn">
-                    Save Report
-                </button>
-                <a href="{% url 'reports' %}" class="btn btn-secondary btn-block" style="margin-top: 0.75rem;">
-                    Cancel
-                </a>
+                <div class="report-actions">
+                    <button class="btn btn-primary btn-block" id="saveReportBtn">Save report</button>
+                    <a href="{% url 'reports' %}" class="btn btn-secondary btn-block">Cancel</a>
+                </div>
             </div>
         </div>
     {% endif %}

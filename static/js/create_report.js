@@ -53,7 +53,7 @@ function renderSummary() {
     if (!summary) return;
 
     if (selectedChartIds.length === 0) {
-        summary.textContent = 'No charts selected yet';
+        summary.textContent = 'No charts selected';
         summary.classList.remove('has-selection');
     } else {
         summary.textContent = `${selectedChartIds.length} chart${selectedChartIds.length !== 1 ? 's' : ''} selected`;
@@ -63,16 +63,16 @@ function renderSummary() {
 
 function handleSaveReport() {
     const titleInput = document.getElementById('reportTitle');
-    const title = titleInput.value.trim() || 'Untitled Report';
+    const title = titleInput.value.trim() || 'Untitled report';
     const saveBtn = document.getElementById('saveReportBtn');
 
     if (selectedChartIds.length === 0) {
-        alert('Please select at least one chart for the report');
+        alert('Select at least one chart.');
         return;
     }
 
     saveBtn.disabled = true;
-    saveBtn.textContent = 'Saving...';
+    saveBtn.textContent = 'Saving…';
 
     fetch('/save-report', {
         method: 'POST',
@@ -87,15 +87,15 @@ function handleSaveReport() {
         if (data.success) {
             window.location.href = '/reports';
         } else {
-            alert('Error saving report: ' + (data.error || 'Unknown error'));
+            alert('Could not save the report: ' + (data.error || 'Unknown error'));
             saveBtn.disabled = false;
-            saveBtn.textContent = 'Save Report';
+            saveBtn.textContent = 'Save report';
         }
     })
     .catch(error => {
         console.error('Error saving report:', error);
-        alert('Error saving report: ' + error.message);
+        alert('Could not save the report: ' + error.message);
         saveBtn.disabled = false;
-        saveBtn.textContent = 'Save Report';
+        saveBtn.textContent = 'Save report';
     });
 }
