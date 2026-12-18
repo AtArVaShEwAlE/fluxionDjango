@@ -36,7 +36,8 @@ Follow these rules on every page. Change a rule here first, then in code.
 ## Components
 - Section in a panel: title row that folds open and closed (`.ls-head`, `.ls-summary`, `.ls-body`). Closed row shows a one-line summary.
 - "About this chart" note: small gray box inside the Chart section. Shared style `.chart-guide` in `studio.css`.
-- Rare options go in an "Advanced" fold. Basic fields stay visible.
+- Rare options go in a fold inside the section (`<details class="ls-more">`). Basic fields stay visible.
+- Elements that use the `hidden` attribute stay hidden. `studio.css` forces this, so no component rule can undo it.
 - Numbers on sections (1, 2, 3) only when the order really matters.
 - Empty state: one short line plus one action.
 - Icons: 16px line icons, `stroke-width` 1.8.

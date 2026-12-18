@@ -501,6 +501,125 @@ body.page-studio .card {
     box-shadow: none;
 }
 
+/* ---- hidden attribute always wins over component display rules ---- */
+body.page-studio [hidden] {
+    display: none !important;
+}
+
+/* ---- Folding panel sections (Live Chart, Live Board) ---- */
+body.page-studio .live-section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--st-line);
+}
+
+body.page-studio .ls-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 12px;
+    background: none;
+    border: 0;
+    color: var(--st-ink);
+    font-family: var(--st-font);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+body.page-studio .ls-head:hover {
+    background: var(--st-hover);
+}
+
+body.page-studio .ls-head:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: -2px;
+}
+
+body.page-studio .ls-title {
+    flex-shrink: 0;
+}
+
+body.page-studio .ls-summary {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    font-weight: 400;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-studio .live-section.is-open .ls-summary {
+    visibility: hidden;
+}
+
+body.page-studio .ls-caret {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--st-ink-2);
+    transform: rotate(-90deg);
+}
+
+body.page-studio .live-section.is-open .ls-caret {
+    transform: none;
+}
+
+body.page-studio .ls-body {
+    display: none;
+    padding: 4px 12px 12px;
+}
+
+body.page-studio .live-section.is-open .ls-body {
+    display: block;
+}
+
+body.page-studio .ls-more {
+    margin: 0 0 8px;
+}
+
+body.page-studio .ls-more > summary {
+    padding: 4px 0;
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.page-studio .ls-more[open] > summary {
+    margin-bottom: 6px;
+}
+
+body.page-studio .control-group {
+    margin: 0 0 8px;
+}
+
+body.page-studio .control-label {
+    display: block;
+    margin: 0 0 4px;
+    color: var(--st-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-studio .form-help {
+    display: block;
+    margin-top: 4px;
+    color: var(--st-ink-3);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
 /* ---- "About this chart" note (Create Chart and Live Chart) ---- */
 body.page-studio .chart-guide {
     margin: 8px 0 0;
