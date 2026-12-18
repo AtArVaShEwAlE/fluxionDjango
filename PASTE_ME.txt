@@ -33,3 +33,7 @@ from . import chart_edit, chat, discuss, group_items, public_items, sharing, unr
     path('group-message-send/<int:group_id>', chat.message_send, name='group_message_send'),
     path('group-chat-delete/<int:group_id>/<int:message_id>', chat.message_delete, name='group_chat_delete'),
     path('group-chat-seen/<int:group_id>', chat.chat_seen, name='group_chat_seen'),
+
+
+$s = Read-Host "DB password" -AsSecureString
+$env:FLUXION_DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s))
