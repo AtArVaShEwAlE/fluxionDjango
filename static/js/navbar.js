@@ -6,9 +6,9 @@
     if (!root || !trigger || !menu) return;
 
     function items() {
-        var phone = window.matchMedia && window.matchMedia('(max-width: 1319px)').matches;
+        // only items that are shown (the public links are hidden on some pages and widths)
         return Array.from(menu.querySelectorAll('.nv-item')).filter(function (el) {
-            return phone || !el.classList.contains('nv-mobile-only');
+            return window.getComputedStyle(el).display !== 'none';
         });
     }
 

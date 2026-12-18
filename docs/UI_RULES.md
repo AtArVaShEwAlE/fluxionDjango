@@ -15,6 +15,7 @@ Follow these rules on every page. Change a rule here first, then in code.
 - Panel: one scroll area, made of folding sections. A closed section shows a one-line summary. Section titles have no numbers.
 - Run and save buttons (Start stream, Update preview, Save chart) live in the top bar, never at the bottom of a long panel.
 - Builder pages (Create Report, Create Board): same shell. Settings panel on the left, chart picker (cards, with search) on the right. Save and Cancel in the bar.
+- Main navbar (all other logged-in app pages): 48px, white, 1px bottom border, 8 links (Dashboard, Create chart, My charts, Reports, Boards, Groups, Live charts, Live board). Active link = gray background, not green. Home, About us, Contact us and FAQ live in the avatar menu.
 - Phone: panel becomes a drawer. Bottom tab bar stays.
 
 ## Colour

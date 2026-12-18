@@ -41,20 +41,20 @@
         <nav class="navbar-center">
             <ul class="navbar-links navbar-links-left">
                 <li><a href="{% url 'landing' %}" class="{% if request.resolver_match.url_name == 'landing' %}active{% endif %}">Home</a></li>
-                <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a></li>
-                <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact Us</a></li>
+                <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About us</a></li>
+                <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact us</a></li>
                 <li><a href="{% url 'faq' %}" class="{% if request.resolver_match.url_name == 'faq' %}active{% endif %}">FAQ</a></li>
             </ul>
             {% if user.is_authenticated %}
             <ul class="navbar-links navbar-links-right">
                 <li><a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a></li>
-                <li><a href="{% url 'create_chart' %}" class="{% if request.resolver_match.url_name == 'create_chart' %}active{% endif %}">Create Chart</a></li>
-                <li><a href="{% url 'charts' %}" class="{% if request.resolver_match.url_name == 'charts' %}active{% endif %}">My Charts</a></li>
+                <li><a href="{% url 'create_chart' %}" class="{% if request.resolver_match.url_name == 'create_chart' %}active{% endif %}">Create chart</a></li>
+                <li><a href="{% url 'charts' %}" class="{% if request.resolver_match.url_name == 'charts' %}active{% endif %}">My charts</a></li>
                 <li><a href="{% url 'reports' %}" class="{% if request.resolver_match.url_name == 'reports' %}active{% endif %}">Reports</a></li>
                 <li><a href="{% url 'boards' %}" class="{% if request.resolver_match.url_name == 'boards' %}active{% endif %}">Boards</a></li>
                 <li><a href="{% url 'groups' %}" class="{% if request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'group_detail' %}active{% endif %}">Groups<span data-nav-badge="groups" style="display:none;margin-left:.35rem;background:#1F9D6E;color:#fff;border-radius:999px;padding:0 .45rem;font-size:.7rem;font-weight:600;line-height:1.5;"></span></a></li>
-                <li><a href="{% url 'live_data' %}" class="{% if request.resolver_match.url_name == 'live_data' %}active{% endif %}">Live Charts</a></li>
-                <li><a href="{% url 'live_board' %}" class="{% if request.resolver_match.url_name == 'live_board' %}active{% endif %}">Live Board</a></li>
+                <li><a href="{% url 'live_data' %}" class="{% if request.resolver_match.url_name == 'live_data' %}active{% endif %}">Live charts</a></li>
+                <li><a href="{% url 'live_board' %}" class="{% if request.resolver_match.url_name == 'live_board' %}active{% endif %}">Live board</a></li>
             </ul>
             {% endif %}
         </nav>        
@@ -76,8 +76,8 @@
                             </div>
                         </div>
                         <a href="{% url 'landing' %}" class="nv-item nv-mobile-only" role="menuitem">Home</a>
-                        <a href="{% url 'about' %}" class="nv-item nv-mobile-only" role="menuitem">About Us</a>
-                        <a href="{% url 'contact' %}" class="nv-item nv-mobile-only" role="menuitem">Contact Us</a>
+                        <a href="{% url 'about' %}" class="nv-item nv-mobile-only" role="menuitem">About us</a>
+                        <a href="{% url 'contact' %}" class="nv-item nv-mobile-only" role="menuitem">Contact us</a>
                         <a href="{% url 'faq' %}" class="nv-item nv-mobile-only" role="menuitem">FAQ</a>
                         <div class="nv-sep nv-mobile-only" role="separator"></div>
                         <a href="{% url 'profile' %}" class="nv-item" role="menuitem">
