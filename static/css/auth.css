@@ -564,3 +564,26 @@ body.page-auth .btn-secondary:hover {
 .au-pw-toggle svg { width: 18px; height: 18px; }
 
 @media (prefers-reduced-motion: reduce) { .au-panel-bars div { animation: none; } }
+
+/* ---------- Phase 35 (UI step 7a): flat auth. Placed last, same specificity, wins by order. ---------- */
+.au-panel { padding: 3rem; justify-content: center; background: var(--au-accent-dark); }
+.au-panel::after { content: none; }
+.au-panel-mid { max-width: 400px; }
+.au-panel-mid h2 { margin-bottom: 1.5rem; font-size: 2rem; }
+.au-panel-list li { color: #FFFFFF; }
+.au-panel-list li svg { color: #FFFFFF; }
+.au-step-badge { background: rgba(255, 255, 255, 0.2); }
+
+.auth-card { padding: 2rem; border-radius: 8px; box-shadow: none; }
+.au-form-col .auth-card { max-width: 400px; padding: 0; border: none; }
+.au-form-col .auth-card.auth-card-wide { max-width: 480px; }
+.auth-header { margin-bottom: 1.5rem; text-align: left; }
+.auth-header h1 { margin-bottom: 0.25rem; font-size: 1.5rem; }
+.auth-header p { font-size: 0.95rem; }
+.form-group { margin-bottom: 1rem; }
+.form-fields-horizontal { gap: 0 1rem; margin-bottom: 0; }
+.form-control { height: 40px; border-width: 1px; border-radius: 8px; font-size: 0.95rem; }
+.form-submit-group .btn { height: 42px; border-radius: 8px; font-size: 0.95rem; }
+body.page-auth .btn-primary:hover { box-shadow: none; }
+body.page-auth .btn-secondary { border-width: 1px; }
+.auth-footer { padding-top: 1rem; text-align: left; }
