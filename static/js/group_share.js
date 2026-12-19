@@ -29,13 +29,13 @@ window.FluxionGroupShare = (function () {
         const st = document.createElement('style');
         st.textContent = [
             '.gs-overlay{position:fixed;inset:0;z-index:10000;background:rgba(16,32,26,.55);display:flex;align-items:center;justify-content:center;padding:1rem;}',
-            '.gs-box{background:#fff;color:#10201A;border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:Inter,sans-serif;}',
-            '.gs-box h3{margin:0 0 .35rem;font-size:1.15rem;}',
+            '.gs-box{background:#fff;color:#10201A;border-radius:10px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:1.5rem;box-shadow:0 16px 40px rgba(16,32,26,.18);font-family:Inter,sans-serif;}',
+            '.gs-box h3{margin:0 0 .35rem;font-size:1.05rem;}',
             '.gs-note{font-size:.85rem;color:#55655F;margin:0 0 1rem;line-height:1.45;}',
             '.gs-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.7rem 0;border-top:1px solid #E3E9E6;}',
             '.gs-name{flex:1 1 140px;font-weight:600;min-width:0;}',
             '.gs-name small{display:block;font-weight:400;color:#55655F;}',
-            '.gs-box select,.gs-box button{font-family:inherit;font-size:.85rem;height:34px;border-radius:9px;border:1px solid #CBD6D1;background:#fff;padding:0 .7rem;cursor:pointer;}',
+            '.gs-box select,.gs-box button{font-family:inherit;font-size:.85rem;height:34px;border-radius:6px;border:1px solid #CBD6D1;background:#fff;padding:0 .7rem;cursor:pointer;}',
             '.gs-box button.gs-go{background:#1F9D6E;border-color:#1F9D6E;color:#fff;font-weight:600;}',
             '.gs-box button.gs-stop{color:#C4342C;border-color:#F6C6C2;}',
             '.gs-foot{display:flex;justify-content:flex-end;margin-top:1rem;}'

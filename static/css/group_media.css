@@ -58,3 +58,10 @@ body.page-group-detail .gm-folders[hidden] { display: none; }
 body.page-group-detail .gm-flabel { margin-right: .2rem; font-weight: 700; }
 body.page-group-detail .gm-folders .gm-chip { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.page-group-detail .gm-move { height: 30px; max-width: 100%; font-size: .8rem; }
+
+/* ---------- Phase 35 (UI step 7c): flat media ---------- */
+body.page-group-detail .gm-drop { padding: 1rem; border-width: 1px; border-radius: 8px; }
+body.page-group-detail .gm-chip { border-radius: 6px; font-weight: 500; }
+body.page-group-detail .gm-chip.active { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); font-weight: 600; }
+body.page-group-detail .gm-card { border-radius: 8px; }
+body.page-group-detail .gm-acts .btn { height: 28px; padding: 0 0.6rem; border-radius: 6px; font-size: 0.78rem; }

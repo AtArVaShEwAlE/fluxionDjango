@@ -121,3 +121,46 @@ body.page-group-detail .gd-panel { margin: 0 0.75rem 0.75rem; border-radius: 10p
     body.page-group-detail .gd-panel { margin: 0 0.5rem 0.5rem; padding: 1.1rem; }
 }
 
+
+/* ---------- Phase 35 (UI step 7c): flat groups. Same selectors, placed last, wins by order. ---------- */
+body.page-groups-list .site-footer, body.page-group-detail .site-footer { margin-top: 0; }
+
+/* avatars: one brand colour, no random hue */
+body.page-groups .gl-avatar { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+
+/* shared controls in groups */
+body.page-groups .gr-input, body.page-groups .gr-select { height: 38px; border-radius: 8px; font-size: 0.9rem; }
+body.page-groups .gr-form .btn { height: 38px; padding: 0 1rem; border-radius: 8px; font-size: 0.9rem; }
+body.page-groups .btn.btn-sm { height: 32px; padding: 0 0.8rem; border-radius: 6px; }
+body.page-groups .gr-card { padding: 1.25rem; border-radius: 8px; }
+body.page-groups .gr-card .card-title { font-size: 1rem; font-weight: 600; }
+body.page-groups .gr-role { border-radius: 6px; font-weight: 600; }
+body.page-groups .gr-role-owner { background: var(--pa-accent-soft); color: var(--pa-accent-dark); border-color: var(--pa-accent-soft); }
+body.page-groups .gr-perm { border-radius: 6px; font-weight: 600; }
+body.page-groups .gr-perm-copy { background: var(--pa-bg-soft); color: var(--pa-ink-soft); border-color: var(--pa-border); }
+
+/* groups list */
+body.page-groups-list .gl-main { padding: 1rem 1.25rem; background: #ffffff; }
+body.page-groups-list .gl-list { border-radius: 8px; }
+body.page-groups-list .gl-item { padding: 0.7rem 1rem; }
+body.page-groups-list .gl-item:hover .gl-chev { transform: none; }
+body.page-groups-list .gl-avatar { width: 40px; height: 40px; font-size: 0.85rem; }
+body.page-groups-list .gl-name { font-size: 0.95rem; font-weight: 600; }
+body.page-groups-list .gl-search { height: 36px; }
+
+/* group detail: rail, header, tabs, panels */
+body.page-group-detail .gd-rail-head { font-size: 0.8rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+body.page-group-detail .gd-rail-item { border-radius: 6px; }
+body.page-group-detail .gd-rail-item .gl-avatar { width: 30px; height: 30px; font-size: 0.7rem; }
+body.page-group-detail .gd-avatar { width: 40px; height: 40px; }
+body.page-group-detail .gd-title h1 { font-size: 1.15rem; font-weight: 700; }
+body.page-group-detail .gd-tab { padding: 0.7rem 0.8rem; }
+body.page-group-detail .gd-tab.active { color: var(--pa-ink); border-bottom-color: var(--pa-ink); }
+body.page-group-detail .gd-tab-danger.active { color: var(--pa-danger); border-bottom-color: var(--pa-danger); }
+body.page-group-detail .gd-n { border-radius: 6px; font-weight: 600; }
+body.page-group-detail .gd-tab.active .gd-n { background: var(--pa-bg-soft); border-color: var(--pa-border); color: var(--pa-ink-soft); }
+body.page-group-detail .gd-panel { min-height: 0; padding: 1.25rem 1.5rem; border-radius: 8px; box-shadow: none; }
+body.page-group-detail .gd-panel .gr-row { padding: 0.75rem 0; }
+@media (max-width: 1000px) {
+    body.page-group-detail .gd-panel { padding: 1.1rem; }
+}

@@ -59,3 +59,13 @@ html body.page-gpage.page-app .gb-foot .btn { display: inline-flex; align-items:
     html body.page-gpage.page-app .gi-actions { justify-content: flex-start; }
     html body.page-gpage.page-app .gi-chart { height: 300px; }
 }
+
+/* ---------- Phase 35 (UI step 7c): flat group item pages. Same prefix, placed last. ---------- */
+html body.page-gpage.page-app .gi-top { padding: 1.25rem 0 0.9rem; }
+html body.page-gpage.page-app .gi-titles h1 { margin-bottom: 0.15rem; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
+html body.page-gpage.page-app .gi-titles p { font-size: 0.88rem; }
+html body.page-gpage.page-app .gi-actions .btn { height: 34px; padding: 0 0.9rem; border-radius: 8px; font-size: 0.85rem; }
+html body.page-gpage.page-app .gi-panel { padding: 1.25rem; border-radius: 8px; box-shadow: none; }
+html body.page-gpage.page-app #grcList > * { border-radius: 8px; }
+html body.page-gpage.page-app .gb-title { height: 42px; border-radius: 8px; }
+html body.page-gpage.page-app .gb-col { padding: 1rem; border-radius: 8px; }
