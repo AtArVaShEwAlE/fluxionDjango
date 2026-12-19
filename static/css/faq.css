@@ -255,3 +255,24 @@ body.page-faq .fq-help p {
         align-items: flex-start;
     }
 }
+
+/* ---------- Phase 35 (UI step 7d): flat FAQ ---------- */
+body.page-faq .fq-header { padding: 2.25rem 1rem 0.5rem; }
+body.page-faq .fq-header h1 { margin-bottom: 0.35rem; font-size: 2rem; font-weight: 700; letter-spacing: 0; }
+body.page-faq .fq-search { margin-top: 1.25rem; }
+body.page-faq .fq-search input { height: 42px; padding: 0 2.75rem; border-width: 1px; border-radius: 8px; font-size: 0.95rem; }
+body.page-faq .fq-search input:focus { transform: none; box-shadow: 0 0 0 3px var(--in-accent-soft); }
+body.page-faq .fq-clear { border-radius: 6px; }
+body.page-faq .fq-chip { padding: 0.3rem 0.8rem; border-width: 1px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+body.page-faq .fq-chip:hover { transform: none; border-color: var(--in-border-strong); background: var(--in-bg-soft); color: var(--in-ink); }
+body.page-faq .fq-chip.active { border-color: var(--in-border-strong); background: var(--in-bg-soft); box-shadow: none; color: var(--in-ink); font-weight: 600; }
+body.page-faq .faq-list { gap: 0.5rem; }
+body.page-faq .faq-item { padding: 0.9rem 1.1rem; border-radius: 8px; }
+body.page-faq .faq-item:hover { border-color: var(--in-border-strong); box-shadow: none; }
+body.page-faq .faq-item[open] { border-color: var(--in-border-strong); box-shadow: none; }
+body.page-faq .faq-item summary { font-family: inherit; font-size: 0.98rem; font-weight: 600; }
+body.page-faq .faq-item summary::before { border-radius: 6px; }
+body.page-faq .fq-empty { border-radius: 8px; }
+body.page-faq .fq-reset { padding: 0.5rem 1.1rem; border-radius: 8px; }
+body.page-faq .fq-reset:hover { transform: none; }
+body.page-faq .fq-help { padding: 1.5rem; border-radius: 8px; background: none; }

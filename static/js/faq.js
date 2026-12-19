@@ -32,9 +32,12 @@
         });
 
         if (countEl) {
-            countEl.textContent = shown === items.length
-                ? `${items.length} questions`
-                : `${shown} of ${items.length} questions`;
+            // pool = what the current topic chip would show without a search; "All" hides the chart-type entries until you search
+            const pool = activeCat === 'all'
+                ? (query ? items.length : items.filter(function (i) { return i.getAttribute('data-cat') !== 'types'; }).length)
+                : items.filter(function (i) { return i.getAttribute('data-cat') === activeCat; }).length;
+            const noun = pool === 1 ? 'question' : 'questions';
+            countEl.textContent = shown === pool ? `${pool} ${noun}` : `${shown} of ${pool} ${noun}`;
         }
         if (emptyEl) emptyEl.hidden = shown !== 0;
         if (clearBtn) clearBtn.hidden = !query;

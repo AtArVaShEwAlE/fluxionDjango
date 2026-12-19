@@ -507,3 +507,31 @@ body.page-contact .ct-again:hover {
         transform: none;
     }
 }
+
+/* ---------- Phase 35 (UI step 7d): flat contact ---------- */
+body.page-contact .ct-hero { padding: 3rem 1.5rem 1.5rem; background: none; }
+body.page-contact .ct-blob { display: none; }
+body.page-contact .ct-title { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: 0; }
+body.page-contact .ct-accent,
+html.motion-ready body.page-contact .ct-accent { background: none; -webkit-text-fill-color: var(--in-accent-dark); color: var(--in-accent-dark); animation: none; opacity: 1; }
+body.page-contact .ct-lead { font-size: 1rem; }
+body.page-contact .ct-wrap { gap: 1.25rem; padding-top: 0.5rem; }
+body.page-contact .ct-side { gap: 0.75rem; }
+body.page-contact .ct-card { padding: 1.1rem 1.25rem; border-radius: 8px; transform: none; transition: border-color 0.15s ease; }
+body.page-contact .ct-card::after { display: none; }
+body.page-contact .ct-card:hover { border-color: var(--in-border-strong); box-shadow: none; }
+body.page-contact .ct-icon { width: 36px; height: 36px; margin-bottom: 0.6rem; border-radius: 8px; }
+body.page-contact .ct-card:hover .ct-icon { transform: none; background: var(--in-accent-soft); color: var(--in-accent-dark); }
+body.page-contact .ct-card h3 { font-size: 1rem; }
+body.page-contact .ct-card p { font-size: 0.9rem; }
+body.page-contact .ct-form-card { padding: 1.5rem; border-radius: 8px; box-shadow: none; }
+body.page-contact .ct-form-card::before { display: none; }
+body.page-contact .ct-field input,
+body.page-contact .ct-field textarea { padding: 1.35rem 0.9rem 0.45rem; border-width: 1px; border-radius: 8px; }
+body.page-contact .ct-field label { top: 0.95rem; left: 0.95rem; }
+body.page-contact .ct-field input:focus,
+body.page-contact .ct-field textarea:focus { box-shadow: 0 0 0 3px var(--in-accent-soft); }
+body.page-contact .ct-submit { height: 44px; padding: 0 1.25rem; border-radius: 8px; background: var(--in-accent); font-size: 0.95rem; }
+body.page-contact .ct-submit::after { display: none; }
+body.page-contact .ct-submit:hover:not(:disabled) { transform: none; box-shadow: none; background: var(--in-accent-dark); }
+body.page-contact .ct-again { border-width: 1px; border-radius: 8px; }
