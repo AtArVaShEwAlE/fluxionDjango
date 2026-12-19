@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}About Us - Fluxion{% endblock %}
+{% block title %}About us - Fluxion{% endblock %}
 
 {% block head_meta %}
 <script>document.documentElement.classList.add('motion-ready');setTimeout(function(){if(!window.__infoMotion){document.documentElement.classList.remove('motion-ready');}},3000);</script>
@@ -21,7 +21,7 @@
         <p class="ab-lead" data-reveal>Fluxion is a data visualization tool that gets out of your way. Upload a file, pick your columns, share a link.</p>
         <div class="ab-cta-row" data-reveal data-reveal-delay="120">
             {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}" class="btn btn-primary ab-btn">Go to Dashboard</a>
+                <a href="{% url 'dashboard' %}" class="btn btn-primary ab-btn">Go to dashboard</a>
             {% else %}
                 <a href="{% url 'signup' %}" class="btn btn-primary ab-btn">Get started free</a>
             {% endif %}

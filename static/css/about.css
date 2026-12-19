@@ -604,3 +604,66 @@ body.page-about .ab-btn-ghost:hover {
         transform: none;
     }
 }
+
+/* ---------- Phase 35 (UI step 7d): flat about page. Same selectors, placed last, wins by order. ---------- */
+body.page-about .ab-hero { padding: 3.5rem 1.5rem 0; background: none; }
+body.page-about .ab-blob { display: none; }
+body.page-about .ab-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: 0; }
+body.page-about .ab-accent,
+html.motion-ready body.page-about .ab-accent { background: none; -webkit-text-fill-color: var(--in-accent-dark); color: var(--in-accent-dark); animation: none; opacity: 1; }
+body.page-about .ab-lead { font-size: 1.05rem; }
+body.page-about .ab-btn { padding: 0.7rem 1.5rem; border-radius: 8px; }
+body.page-about .ab-link:hover { transform: none; }
+
+/* hero chart: static, one green */
+body.page-about .ab-hero-chart { width: min(560px, 92%); margin-top: 2rem; }
+body.page-about .ab-bar { fill: var(--in-accent); animation: none; transform: none; }
+body.page-about .ab-line { animation: none; stroke-dashoffset: 0; }
+body.page-about .ab-pt { animation: none; opacity: 1; }
+
+/* stats: no overlap, flat */
+body.page-about .ab-stats { margin-top: 1.5rem; }
+body.page-about .ab-stat { padding: 1.1rem 1rem; border-radius: 8px; box-shadow: none; transition: none; }
+body.page-about .ab-stat:hover { transform: none; box-shadow: none; }
+body.page-about .ab-stat-num { font-size: 1.9rem; font-weight: 700; }
+
+/* sections */
+body.page-about .ab-section { padding-top: 3.5rem; }
+body.page-about .ab-head { margin-bottom: 1.75rem; }
+body.page-about .ab-kicker { font-size: 0.85rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--in-accent-dark); }
+body.page-about .ab-head h2,
+body.page-about .ab-story h2 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); font-weight: 700; }
+body.page-about .ab-story p { font-size: 1rem; }
+body.page-about .ab-quote { padding: 1.75rem 1.5rem; border: 1px solid var(--in-border); border-radius: 8px; background: #FFFFFF; box-shadow: none; animation: none; }
+body.page-about .ab-quote p { font-size: 1.25rem; }
+
+/* pillars */
+body.page-about .ab-card { padding: 1.4rem 1.25rem; border-radius: 8px; transform: none; transition: border-color 0.15s ease; }
+body.page-about .ab-card::after { display: none; }
+body.page-about .ab-card:hover { border-color: var(--in-border-strong); box-shadow: none; }
+body.page-about .ab-icon { width: 40px; height: 40px; margin-bottom: 0.8rem; border-radius: 8px; }
+body.page-about .ab-card:hover .ab-icon { transform: none; background: var(--in-accent-soft); color: var(--in-accent-dark); }
+body.page-about .ab-card h3 { font-size: 1.05rem; }
+
+/* steps: plain line, no draw animation */
+body.page-about .ab-steps::before,
+html.motion-ready body.page-about .ab-steps::before,
+html.motion-ready body.page-about .ab-steps.is-visible::before { top: 22px; height: 2px; background: var(--in-border-strong); transform: none; transition: none; }
+body.page-about .ab-step-num { width: 44px; height: 44px; border-width: 2px; font-size: 1.1rem; font-weight: 700; transition: none; }
+body.page-about .ab-step:hover .ab-step-num { transform: none; background: #FFFFFF; color: var(--in-accent-dark); }
+body.page-about .ab-step h3 { font-size: 1.05rem; }
+
+/* chart-type chips */
+body.page-about .ab-chip { padding: 0.4rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+
+/* closing call to action */
+body.page-about .ab-cta { margin-top: 3.5rem; }
+body.page-about .ab-cta-card { padding: 2.5rem 1.5rem; border-radius: 8px; background: var(--in-accent-dark); }
+body.page-about .ab-cta-card::before,
+body.page-about .ab-cta-card::after { display: none; }
+body.page-about .ab-cta-card h2 { font-size: clamp(1.4rem, 3.5vw, 1.8rem); }
+body.page-about .ab-btn-light,
+body.page-about .ab-btn-ghost { padding: 0.65rem 1.5rem; border-radius: 8px; transition: background 0.15s ease; }
+body.page-about .ab-btn-light:hover { transform: none; box-shadow: none; background: var(--in-accent-soft); }
+body.page-about .ab-btn-ghost { border-width: 1px; }
+body.page-about .ab-btn-ghost:hover { transform: none; }
