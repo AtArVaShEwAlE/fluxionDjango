@@ -8,18 +8,14 @@
 {% block content %}
 <div class="container">
     <div class="profile-header">
-        <h1>
-            <svg class="icon-xl" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            My Profile
-        </h1>
-        <p>Manage your account settings and view your activity</p>
+        <h1>Profile</h1>
     </div>
 
     <div class="profile-grid">
         <!-- Profile Info Card -->
         <div class="card profile-card">
             <div class="card-header">
-                <h3 class="card-title">Profile Information</h3>
+                <h3 class="card-title">Profile information</h3>
             </div>
             
             <form method="POST" class="profile-form">
@@ -28,7 +24,7 @@
                 <div class="form-group">
                     <label for="{{ form.username.id_for_label }}" class="form-label">{{ form.username.label }}</label>
                         {{ form.username }}
-                    <small class="form-help">Username cannot be changed</small>
+                    <small class="form-help">You cannot change your username.</small>
                 </div>
 
                 <div class="form-group">
@@ -46,9 +42,9 @@
                 </div>
 
                 <div class="form-group">
-                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                    <button type="submit" class="btn btn-primary">Update profile</button>
                     <a href="{% url 'change_password' %}" class="btn btn-secondary">
-                        Change Password
+                        Change password
                     </a>
                 </div>
             </form>
@@ -57,7 +53,7 @@
         <!-- Account Stats Card -->
         <div class="card stats-card">
             <div class="card-header">
-                <h3 class="card-title">Account Statistics</h3>
+                <h3 class="card-title">Account statistics</h3>
             </div>
             
             <div class="stats-grid">
@@ -71,7 +67,7 @@
                 </div>
                 <div class="stat-item">
                     <div class="stat-number">{{ days_since_joined }}</div>
-                    <div class="stat-label">Days Active</div>
+                    <div class="stat-label">Days active</div>
                 </div>
             </div>
 
@@ -83,7 +79,7 @@
         <!-- Recent Activity Card -->
         <div class="card activity-card">
             <div class="card-header">
-                <h3 class="card-title">Recent Activity</h3>
+                <h3 class="card-title">Recent activity</h3>
             </div>
             
             <div class="activity-list">
@@ -105,52 +101,12 @@
                             <svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-network-icon lucide-chart-network"><path d="m13.11 7.664 1.78 2.672"/><path d="m14.162 12.788-3.324 1.424"/><path d="m20 4-6.06 1.515"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="15" r="2"/></svg>
                         </div>
                         <p>No recent activity</p>
-                        <a href="{% url 'dashboard' %}" class="btn btn-primary btn-sm">Upload Your First Dataset</a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-primary btn-sm">Upload your first dataset</a>
                     </div>
                 {% endif %}
             </div>
         </div>
 
-        <!-- Quick Actions Card -->
-        <div class="card actions-card">
-            <div class="card-header">
-                <h3 class="card-title">Quick Actions</h3>
-            </div>
-            
-            <div class="actions-list">
-                <a href="{% url 'dashboard' %}" class="action-button">
-                    <div class="action-icon">
-                        <svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-up-icon lucide-folder-up"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3-3 3 3"/></svg>
-                    </div>
-                    <div class="action-content">
-                        <h4>Upload Dataset</h4>
-                        <p>Add new data to visualize</p>
-                    </div>
-                </a>
-                
-                <a href="{% url 'charts' %}" class="action-button">
-                    <div class="action-icon">
-                        <svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-pie-icon lucide-chart-pie"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>
-                    </div>
-                    <div class="action-content">
-                        <h4>View Charts</h4>
-                        <p>Browse your saved visualizations</p>
-                    </div>
-                </a>
-                
-                <a href="{% url 'create_chart' %}" class="action-button">
-                    <div class="action-icon">
-                        <svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette-icon lucide-palette"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-                    </div>
-                    <div class="action-content">
-                        <h4>Create Chart</h4>
-                        <p>Build new visualizations</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
 {% endblock %}
 
 {% block extra_css %}

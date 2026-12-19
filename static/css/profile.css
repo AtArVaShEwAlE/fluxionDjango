@@ -346,3 +346,59 @@ body.page-app .btn-sm {
         gap: 0.5rem;
     }
 }
+
+/* ---------- Phase 35 (UI step 7b): flat profile. Same selectors, placed last, wins by order. ---------- */
+body.page-app.page-profile .container { max-width: 1320px; padding: 0 2rem; }
+body.page-app .profile-header { margin: 0; padding: 1.25rem 0 0.9rem; text-align: left; }
+body.page-app .profile-header h1 { display: block; margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
+
+body.page-app .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-bottom: 2rem; }
+body.page-app .profile-card { grid-column: auto; }
+body.page-app.page-profile .card { border-radius: 8px; box-shadow: none; }
+body.page-app.page-profile .card-title { font-size: 1rem; font-weight: 600; }
+
+/* form */
+body.page-app .profile-form .form-group { margin-bottom: 1.1rem; }
+body.page-app .profile-form .form-group:last-child { gap: 0.5rem; }
+body.page-app .form-control,
+body.page-app .profile-form input:not([type="checkbox"]):not([type="submit"]):not([type="hidden"]) { height: 40px; padding: 0 0.9rem; border-width: 1px; border-radius: 8px; font-size: 0.95rem; }
+body.page-app .profile-form .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 1rem; border-radius: 8px; font-size: 0.9rem; }
+
+/* stats: plain card, no dark panel */
+body.page-app .stats-card { background: #ffffff; border: 1px solid var(--pa-border); color: var(--pa-ink); }
+body.page-app .stats-card .card-header { border-bottom-color: var(--pa-border); }
+body.page-app .stats-card .card-title { color: var(--pa-ink); }
+body.page-app .stats-grid { margin-bottom: 1rem; }
+body.page-app .stats-card .stat-item { text-align: left; }
+body.page-app .stats-card .stat-number { margin-bottom: 0.25rem; font-size: 1.75rem; font-weight: 700; color: var(--pa-ink); }
+body.page-app .stats-card .stat-label { font-size: 0.85rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--pa-ink-soft); }
+body.page-app .member-since { border-top-color: var(--pa-border); text-align: left; }
+body.page-app .member-since p { color: var(--pa-ink-soft); }
+body.page-app .member-since strong { color: var(--pa-ink); }
+
+/* activity + quick actions: plain rows */
+body.page-app .activity-item { gap: 0.85rem; padding: 0.75rem 0; }
+body.page-app .activity-icon { width: 32px; height: 32px; border-radius: 6px; background: var(--pa-bg-soft); color: var(--pa-ink-soft); }
+body.page-app .activity-text { font-size: 0.92rem; overflow-wrap: anywhere; }
+body.page-app .actions-list { gap: 0.5rem; }
+body.page-app .action-button { gap: 0.85rem; padding: 0.7rem 0.9rem; background: #ffffff; border: 1px solid var(--pa-border); border-radius: 8px; }
+body.page-app .action-button:hover { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); transform: none; }
+body.page-app .action-icon { width: 32px; height: 32px; border: none; border-radius: 6px; background: var(--pa-bg-soft); color: var(--pa-ink-soft); }
+body.page-app .action-icon svg { width: 18px; height: 18px; }
+body.page-app .action-content h4 { margin: 0 0 0.1rem; font-size: 0.92rem; font-weight: 600; }
+body.page-app .action-content p { font-size: 0.82rem; color: var(--pa-ink-soft); }
+body.page-app .activity-card .empty-state { padding: 1.25rem 1rem; }
+body.page-app .activity-card .empty-icon svg { width: 32px; height: 32px; color: var(--pa-ink-faint); }
+
+/* narrow screens: re-declare, because the rules above come after the earlier media blocks */
+@media (max-width: 1024px) {
+    body.page-app .profile-grid { grid-template-columns: minmax(0, 1fr); }
+    body.page-app .stats-card .stat-number { font-size: 1.75rem; }
+}
+@media (max-width: 768px) {
+    body.page-app.page-profile .container { padding: 0 1rem; }
+    body.page-app .profile-header { padding: 1rem 0 0.75rem; margin-bottom: 0; }
+    body.page-app .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; text-align: left; }
+    body.page-app .stats-card .stat-item { padding: 0; background: none; border-radius: 0; }
+    body.page-app .action-button { flex-direction: row; gap: 0.85rem; text-align: left; }
+}
