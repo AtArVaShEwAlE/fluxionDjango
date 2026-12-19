@@ -246,3 +246,10 @@ body.page-boards .live-msg { margin: 0 0 1rem; font-size: 0.9rem; color: var(--p
 body.page-boards .live-msg:empty { display: none; }
 body.page-boards .live-msg.live-bad { color: #b42318; }
 body.page-boards .live-card .report-thumb-icon { color: var(--pa-accent); }
+
+/* ---------- Phase 35 (UI step 6b): flat tabs ---------- */
+body.page-boards .lib-tabs { margin-bottom: 0.9rem; }
+body.page-boards .lib-tab { padding: 0.55rem 0.9rem; font-size: 0.9rem; }
+body.page-boards .lib-tab.active { color: var(--pa-ink); border-bottom-color: var(--pa-ink); }
+body.page-boards .lib-tab-n { border-radius: 6px; font-weight: 600; }
+body.page-boards .lib-tab.active .lib-tab-n { background: var(--pa-bg-soft); border-color: var(--pa-border); color: var(--pa-ink-soft); }

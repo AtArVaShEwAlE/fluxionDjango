@@ -1,16 +1,16 @@
 // Chart thumbnails: a small drawn picture for every chart type, so a card shows WHICH chart it is.
 // Pure SVG: no data and no server requests. Also builds the report mosaic and the board layout picture.
 window.FluxionThumbs = (function () {
-    // one soft colour set per chart group (same groups as the Create Chart page)
+    // one soft colour set per chart group. All groups use the brand green; tables stay slate.
     const SETS = {
         compare:  { a: '#1F9D6E', b: '#6FC1A3', c: '#BFE5D5', bg: '#EAF7F1' },
-        trend:    { a: '#2563EB', b: '#60A5FA', c: '#BFDBFE', bg: '#EEF4FF' },
-        parts:    { a: '#7C3AED', b: '#A78BFA', c: '#DDD6FE', bg: '#F4F0FF' },
-        spread:   { a: '#0D9488', b: '#5EEAD4', c: '#B8F1E6', bg: '#EDFBF8' },
-        relation: { a: '#E11D48', b: '#FB7185', c: '#FECDD3', bg: '#FFF1F3' },
-        plan:     { a: '#D97706', b: '#FBBF24', c: '#FDE68A', bg: '#FFF8E6' },
+        trend:    { a: '#1F9D6E', b: '#6FC1A3', c: '#BFE5D5', bg: '#EAF7F1' },
+        parts:    { a: '#1F9D6E', b: '#6FC1A3', c: '#BFE5D5', bg: '#EAF7F1' },
+        spread:   { a: '#1F9D6E', b: '#6FC1A3', c: '#BFE5D5', bg: '#EAF7F1' },
+        relation: { a: '#1F9D6E', b: '#6FC1A3', c: '#BFE5D5', bg: '#EAF7F1' },
+        plan:     { a: '#1F9D6E', b: '#6FC1A3', c: '#BFE5D5', bg: '#EAF7F1' },
         tables:   { a: '#475569', b: '#94A3B8', c: '#E2E8F0', bg: '#F4F6F9' },
-        flow:     { a: '#4F46E5', b: '#818CF8', c: '#C7D2FE', bg: '#F0F1FF' }
+        flow:     { a: '#1F9D6E', b: '#6FC1A3', c: '#BFE5D5', bg: '#EAF7F1' }
     };
     const GROUP = {
         bar: 'compare', hbar: 'compare', stacked: 'compare', combo: 'compare', radar: 'compare', bullet: 'compare',

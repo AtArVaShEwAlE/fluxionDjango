@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}My Charts - Fluxion{% endblock %}
+{% block title %}My charts - Fluxion{% endblock %}
 
 {% block body_class %}page-app page-charts page-library{% endblock %}
 
@@ -10,8 +10,7 @@
     <!-- Page Header -->
     <div class="lib-head">
         <div class="lib-head-l">
-            <h1>My Charts</h1>
-            <p>Everything you have saved, ready to open, share or edit.</p>
+            <h1>My charts</h1>
         </div>
         <div class="lib-head-r">
             <span class="lib-count" id="libCount"></span>
@@ -84,14 +83,14 @@
                 <div class="empty-icon">
                     <svg class="icon icon-xl" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-network-icon lucide-chart-network"><path d="m13.11 7.664 1.78 2.672"/><path d="m14.162 12.788-3.324 1.424"/><path d="m20 4-6.06 1.515"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="15" r="2"/></svg>
                 </div>
-                <h3>No Charts Yet</h3>
-                <p>You haven't created any charts yet. Upload a dataset and create your first visualization!</p>
+                <h3>No charts yet</h3>
+                <p>You have no saved charts. Upload a dataset, then make your first chart.</p>
                 <div class="empty-actions">
                     <a href="{% url 'dashboard' %}" class="btn btn-primary">
-                        Upload Dataset
+                        Upload dataset
                     </a>
                     <a href="{% url 'create_chart' %}" class="btn btn-secondary">
-                        Create Chart
+                        Create chart
                     </a>
                 </div>
             </div>
