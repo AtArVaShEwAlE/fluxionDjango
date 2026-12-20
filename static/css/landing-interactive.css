@@ -185,3 +185,138 @@ body.page-landing .lf-card[data-cat="live"] .lf-tag { background: rgba(255, 255,
 body.page-landing .lf-card[data-cat="live"] .lf-ico { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
 body.page-landing .lf-card[data-cat="live"].is-hover .lf-in { border-color: #ffffff; }
 body.page-landing .lf-card[data-cat="live"].is-hover .lf-tag { background: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }
+
+/* ---------- Phase 35 (UI step 7g): flat landing + one tone per card family. Same selectors, placed last, wins by order. ----------
+   Root cause of the "white box around the card": landing_interactive.js adds the class lf-in to the OUTER .lf-card
+   (reveal), and the old .lf-in box rules then hit the outer card too. The outer card is now a bare wrapper.
+   Tones: white, grey #F1F4F2, soft green #E6F5EF, brand green #157A56, deep #1A362C. */
+
+body.page-landing { --ln-font-display: 'Inter', sans-serif; }
+
+/* ---- hero: no blobs, no gradient text, no tilt, no floating motion ---- */
+body.page-landing .lx-hero { background: #FFFFFF; }
+body.page-landing .lx-blob { display: none; }
+body.page-landing .lx-ping { animation: none; }
+html.lx-motion body.page-landing [data-split] .word { opacity: 1; transform: none; animation: none; }
+html.lx-motion body.page-landing .lx-grad,
+body.page-landing .lx-grad { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #157A56; color: #157A56; opacity: 1; animation: none; }
+body.page-landing .lx-window { border-radius: 8px; box-shadow: none; transform: none; transition: none; }
+body.page-landing .lx-tabs { border-radius: 8px; }
+body.page-landing .lx-tab { border-radius: 6px; box-shadow: none; }
+body.page-landing .lx-tab[aria-selected="true"] { box-shadow: none; }
+body.page-landing .lx-float { border-radius: 8px; box-shadow: none; animation: none; }
+
+/* ---- buttons ---- */
+body.page-landing .ln-btn { min-height: 40px; padding: 0.55rem 1.25rem; border-radius: 8px; font-size: 0.95rem; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+body.page-landing .ln-btn-lg { min-height: 46px; padding: 0.7rem 1.6rem; border-radius: 8px; font-size: 1rem; }
+body.page-landing .ln-btn-primary,
+body.page-landing .ln-btn-primary:hover { box-shadow: none; transform: none; }
+body.page-landing .ln-btn-ghost:hover { transform: none; }
+body.page-landing .lx-cta-card .ln-btn-primary,
+body.page-landing .lx-cta-card .ln-btn-primary:hover { box-shadow: none; }
+
+/* ---- eyebrows: sentence case, plain text ---- */
+body.page-landing .lf-eyebrow,
+body.page-landing .lg-eyebrow,
+body.page-landing .ln-section-head .ln-eyebrow,
+body.page-landing .lx-section:not(.lx-live-sec) .lx-split-copy .ln-eyebrow,
+body.page-landing .lx-live-sec .ln-eyebrow { padding: 0; background: none; border: 0; border-radius: 0; font-size: 0.9rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #157A56; }
+body.page-landing .lx-live-sec .ln-eyebrow { color: #9AD9BC; }
+body.page-landing .lx-ctl-label,
+body.page-landing .lg-rail-h { letter-spacing: 0; text-transform: none; }
+
+/* ---- facts strip: soft green ---- */
+body.page-landing .lx-strip-inner { background: #BFE5D5; border-color: #BFE5D5; border-radius: 8px; box-shadow: none; }
+body.page-landing .lx-fact { background: #E6F5EF; }
+body.page-landing .lx-fact-num { font-weight: 700; }
+
+/* ---- demo: controls soft green, chart stage white ---- */
+body.page-landing .lx-demo-controls,
+body.page-landing .lx-demo-stage { border-radius: 8px; box-shadow: none; }
+body.page-landing .lx-demo-controls { background: #E6F5EF; border-color: #BFE5D5; }
+body.page-landing .lx-seg-btn { min-height: 38px; border-width: 1px; border-radius: 6px; transition: none; }
+body.page-landing .lx-seg-btn.active { background: #FFFFFF; border-color: #157A56; color: #157A56; }
+body.page-landing .lx-sw { border-width: 2px; box-shadow: 0 0 0 1px #CBD6D1; transition: none; }
+body.page-landing .lx-sw:hover { transform: none; }
+body.page-landing .lx-sw.active { box-shadow: 0 0 0 2px #157A56; }
+body.page-landing .lx-shuffle { min-height: 40px; border-radius: 8px; box-shadow: none; transition: background-color 0.15s ease; }
+body.page-landing .lx-shuffle:hover { transform: none; box-shadow: none; }
+body.page-landing .lx-badge,
+body.page-landing .lx-val { border-radius: 6px; }
+
+/* ---- features: white section, one tone per family, no outer box, no tilt, no glow ---- */
+body.page-landing .lf-sec { background: #FFFFFF; }
+body.page-landing .lf-filter { height: 34px; border-width: 1px; border-radius: 8px; transition: none; }
+body.page-landing .lf-filter span { border-radius: 6px; }
+body.page-landing .lf-filter:hover { transform: none; }
+body.page-landing .lf-filter.active { box-shadow: none; }
+
+body.page-landing .lf-card.lf-in { height: auto; overflow: visible; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; will-change: auto; }
+body.page-landing .lf-card.lf-in::before,
+body.page-landing .lf-card.lf-in::after,
+body.page-landing .lf-card > .lf-in::before,
+body.page-landing .lf-card > .lf-in::after { content: none; }
+
+body.page-landing .lf-card[data-cat="build"] { --t-bg: #FFFFFF; --t-bd: #E3E9E6; --t-bdh: #CBD6D1; --t-h: #10201A; --t-p: #55655F; --t-ico-bg: #E6F5EF; --t-ico: #157A56; --t-tag-bg: #F6F9F7; --t-tag-bd: #E3E9E6; --t-tag-ink: #55655F; }
+body.page-landing .lf-card[data-cat="team"] { --t-bg: #F1F4F2; --t-bd: #DDE4E0; --t-bdh: #BCC8C2; --t-h: #10201A; --t-p: #55655F; --t-ico-bg: #FFFFFF; --t-ico: #157A56; --t-tag-bg: #FFFFFF; --t-tag-bd: #DDE4E0; --t-tag-ink: #55655F; }
+body.page-landing .lf-card[data-cat="share"] { --t-bg: #E6F5EF; --t-bd: #BFE5D5; --t-bdh: #8FD0B5; --t-h: #10201A; --t-p: #3F4F49; --t-ico-bg: #FFFFFF; --t-ico: #157A56; --t-tag-bg: #FFFFFF; --t-tag-bd: #BFE5D5; --t-tag-ink: #157A56; }
+body.page-landing .lf-card[data-cat="live"] { --t-bg: #157A56; --t-bd: #157A56; --t-bdh: #0F5F43; --t-h: #FFFFFF; --t-p: rgba(255, 255, 255, 0.92); --t-ico-bg: rgba(255, 255, 255, 0.18); --t-ico: #FFFFFF; --t-tag-bg: rgba(255, 255, 255, 0.16); --t-tag-bd: rgba(255, 255, 255, 0.35); --t-tag-ink: #FFFFFF; }
+
+body.page-landing .lf-card[data-cat] > .lf-in { padding: 1.5rem; background: var(--t-bg); border: 1px solid var(--t-bd); border-radius: 8px; box-shadow: none; transform: none; transition: border-color 0.15s ease; will-change: auto; }
+body.page-landing .lf-card[data-cat].is-hover > .lf-in { background: var(--t-bg); border-color: var(--t-bdh); box-shadow: none; transform: none; transition: border-color 0.15s ease; }
+
+body.page-landing .lf-card[data-cat] .lf-tag,
+body.page-landing .lf-card[data-cat].is-hover .lf-tag { top: 1.25rem; right: 1.25rem; padding: 0.1rem 0.55rem; background: var(--t-tag-bg); border: 1px solid var(--t-tag-bd); border-radius: 6px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--t-tag-ink); transition: none; }
+
+body.page-landing .lf-card[data-cat] .lf-ico,
+body.page-landing .lf-card[data-cat].is-hover .lf-ico { width: 40px; height: 40px; margin-bottom: 1rem; background: var(--t-ico-bg); border-radius: 8px; color: var(--t-ico); transform: none; transition: none; }
+body.page-landing .lf-card[data-cat] .lf-ico svg { width: 22px; height: 22px; }
+body.page-landing .lf-card[data-cat].is-hover .lf-ico svg * { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+
+body.page-landing .lf-card[data-cat] > .lf-in h3 { margin: 0 0 0.4rem; font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--t-h); }
+body.page-landing .lf-card[data-cat] > .lf-in p { font-size: 0.93rem; color: var(--t-p); }
+
+/* ---- live data section: deep green, darker card ---- */
+body.page-landing .lx-live-sec { background: #1A362C; }
+body.page-landing .lx-live { background: #10201A; border-color: rgba(255, 255, 255, 0.12); border-radius: 8px; box-shadow: none; }
+body.page-landing .lx-live:hover { box-shadow: none; }
+
+/* ---- groups mock: white window, one avatar colour, no dot backdrop ---- */
+body.page-landing .lg-demo::before { display: none; }
+body.page-landing .lg-win { border-radius: 8px; box-shadow: none; }
+body.page-landing .lg-ri,
+body.page-landing .lg-row,
+body.page-landing .lg-tl li,
+body.page-landing .lg-bub { border-radius: 8px; }
+body.page-landing .lg-ri i,
+body.page-landing .lg-av,
+body.page-landing .lg-msg > i { background: #157A56; }
+body.page-landing .lg-compose { border-radius: 8px; }
+body.page-landing .lg-compose em,
+body.page-landing .lg-perm,
+body.page-landing .lg-ri em { border-radius: 6px; }
+body.page-landing .lg-chip-ico,
+body.page-landing .lg-pt-ico { border-radius: 8px; }
+body.page-landing .lg-perm.copy { background: #F6F9F7; border-color: #E3E9E6; color: #55655F; }
+body.page-landing .lg-points li:hover .lg-pt-ico { background: var(--ln-accent-soft, #E6F5EF); color: var(--ln-accent-dark, #157A56); transform: none; }
+
+/* ---- chart types strip: flat chips ---- */
+body.page-landing .lx-chip { padding: 0.4rem 0.9rem; border-width: 1px; border-radius: 8px; box-shadow: none; font-weight: 500; }
+body.page-landing .lx-chip::before { background: #1F9D6E; }
+body.page-landing .lx-chip:nth-child(even) { border-color: #BFE5D5; }
+body.page-landing .lx-chip:hover { transform: none; box-shadow: none; border-color: #1F9D6E; }
+
+/* ---- FAQ: white, soft green when open ---- */
+body.page-landing .lx-q { border-radius: 8px; box-shadow: none; }
+body.page-landing .lx-q[open] { background: #E6F5EF; border-color: #BFE5D5; box-shadow: none; }
+body.page-landing .lx-q summary::after { width: 24px; height: 24px; border-radius: 6px; }
+body.page-landing .lx-q[open] summary::after { background: #157A56; }
+body.page-landing .lx-more .auth-link { border-width: 1px; border-radius: 8px; }
+body.page-landing .lx-more .auth-link:hover { transform: none; }
+
+/* ---- final CTA: solid deep green ---- */
+body.page-landing .lx-cta-card { background: #1A362C; border-radius: 8px; box-shadow: none; }
+body.page-landing .lx-cta-blob,
+body.page-landing .lx-cta-btn::after { display: none; }
+
+body.page-landing .lf-card[data-cat] { --t-bg: #FFFFFF; --t-bd: #E3E9E6; --t-bdh: #CBD6D1; --t-h: #10201A; --t-p: #55655F; --t-ico-bg: #E6F5EF; --t-ico: #157A56; --t-tag-bg: #F6F9F7; --t-tag-bd: #E3E9E6; --t-tag-ink: #55655F; }
