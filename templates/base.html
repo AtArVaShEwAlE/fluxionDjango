@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="{% static 'css/footer.css' %}?v=2">
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/public-navbar.css' %}?v=1">
-    <link rel="stylesheet" href="{% static 'css/mobile-nav.css' %}">
-    <link rel="stylesheet" href="{% static 'css/mobile-app.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mobile-nav.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/mobile-app.css' %}?v=2">
     <link rel="stylesheet" href="{% static 'css/mobile-public.css' %}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -76,6 +76,9 @@
                                 {% if user.email %}<span class="nv-menu-email">{{ user.email }}</span>{% endif %}
                             </div>
                         </div>
+                        <a href="{% url 'groups' %}" class="nv-item nv-phone-only" role="menuitem">Groups</a>
+                        <a href="{% url 'live_board' %}" class="nv-item nv-phone-only" role="menuitem">Live board</a>
+                        <div class="nv-sep nv-phone-only" role="separator"></div>
                         <a href="{% url 'landing' %}" class="nv-item nv-mobile-only" role="menuitem">Home</a>
                         <a href="{% url 'about' %}" class="nv-item nv-mobile-only" role="menuitem">About us</a>
                         <a href="{% url 'contact' %}" class="nv-item nv-mobile-only" role="menuitem">Contact us</a>
