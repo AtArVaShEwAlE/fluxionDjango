@@ -52,3 +52,11 @@ body.page-group-detail .gc-bubble { border-radius: 12px 12px 12px 4px; box-shado
 body.page-group-detail .gc-msg.mine .gc-bubble { border-radius: 12px 12px 4px 12px; }
 body.page-group-detail .gc-composer textarea { min-height: 40px; border-radius: 8px; }
 body.page-group-detail .gc-composer .btn { height: 40px; padding: 0 1.1rem; border-radius: 8px; }
+
+/* ---------- UI step 7h: chat height follows the visible screen on phones (100vh ignores the browser bars) ---------- */
+@supports (height: 100dvh) {
+    body.page-group-detail .gc-thread { height: calc(100dvh - 320px); }
+    @media (max-width: 600px) {
+        body.page-group-detail .gc-thread { height: calc(100dvh - 340px); }
+    }
+}

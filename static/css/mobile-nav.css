@@ -277,3 +277,17 @@
         display: block;
     }
 }
+
+/* ---- UI step 7h: phone nav flat + Groups and Live board in the avatar menu ----
+   The tab bar has no room for Groups and Live board. They live in the avatar menu on phones only. */
+.navbar-container .nv-phone-only { display: none; }
+
+@media (max-width: 900px) {
+    html body[class] .navbar-container .nv-phone-only { display: flex; }
+    html body[class] .navbar-container .nv-sep.nv-phone-only { display: block; }
+
+    html body[class] .navbar-container { background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .tabbar { background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+    .tabbar .tab.active { background: transparent; color: #1B1F1D; box-shadow: inset 0 2px 0 #1F9D6E; }
+    .tabbar .tab:active { background: #F1F2F1; }
+}

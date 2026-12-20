@@ -164,3 +164,9 @@ body.page-group-detail .gd-panel .gr-row { padding: 0.75rem 0; }
 @media (max-width: 1000px) {
     body.page-group-detail .gd-panel { padding: 1.1rem; }
 }
+
+/* ---------- UI step 7h: phone tap targets ---------- */
+@media (max-width: 900px) {
+    body.page-group-detail .gd-tab { min-height: 44px; }
+    body.page-group-detail .gd-back { width: 44px; height: 44px; }
+}

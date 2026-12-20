@@ -439,3 +439,10 @@ body.page-app .action-content h4 {
         margin: 0;
     }
 }
+
+/* ---- UI step 7h: flat pinned bars on phones ---- */
+@media (max-width: 900px) {
+    body.page-app .axis-config-panel .chart-actions { background: #FFFFFF; box-shadow: none; }
+    body.page-app.page-create-report #saveReportBtn,
+    body.page-app.page-create-board #saveBoardBtn { box-shadow: none; }
+}
