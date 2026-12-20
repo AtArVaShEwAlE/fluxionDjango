@@ -145,3 +145,43 @@ body.page-landing .lg-tl small { display: block; margin-top: .1rem; font-size: .
     body.page-landing .lf-card.lf-pop, body.page-landing .lg-panel.active > *, body.page-landing .lg-compose, body.page-landing .lf-card.is-hover .lf-ico svg * { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
     body.page-landing .lf-in { transform: none !important; }
 }
+
+/* ---------- Phase 35 (UI step 7e): green hero card + green feature cards. Same selectors, placed last, wins by order. ---------- */
+
+/* hero card: dark brand green */
+body.page-landing .lx-window { background: #1A362C; border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 30px 70px rgba(16, 32, 26, 0.3); }
+body.page-landing .lx-win-bar { background: #10201A; border-bottom-color: rgba(255, 255, 255, 0.1); }
+body.page-landing .lx-win-title { color: rgba(255, 255, 255, 0.85); }
+body.page-landing .lx-win-body .lx-tabs { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
+body.page-landing .lx-win-body .lx-tab { color: rgba(255, 255, 255, 0.8); }
+body.page-landing .lx-win-body .lx-tab[aria-selected="true"] { background: #ffffff; color: #157A56; }
+body.page-landing .lx-win-body .lx-file { color: rgba(255, 255, 255, 0.75); }
+body.page-landing .lx-hero-visual .lx-grid-line { stroke: rgba(255, 255, 255, 0.14); }
+body.page-landing .lx-hero-visual .lx-tick { fill: rgba(255, 255, 255, 0.7); }
+body.page-landing .lx-hero-visual .lx-xlab { fill: rgba(255, 255, 255, 0.85); }
+body.page-landing .lx-hero-visual .lx-vlab { fill: #ffffff; }
+body.page-landing .lx-hero-visual .lx-donut-total { fill: #ffffff; }
+body.page-landing .lx-hero-visual .lx-donut-sub { fill: rgba(255, 255, 255, 0.75); }
+/* the darkest palette greens vanish on a dark card: lift them */
+body.page-landing .lx-hero-visual .lx-bar,
+body.page-landing .lx-hero-visual .lx-seg-arc,
+body.page-landing .lx-hero-visual .lx-line { filter: brightness(1.5); }
+body.page-landing .lx-hero-visual .lx-chart svg .lx-bar:hover { filter: brightness(1.8); }
+
+/* feature cards: Share = soft green, Live = dark green, Build + Team stay white. One neutral tag style. */
+body.page-landing .lf-tag,
+body.page-landing .lf-card[data-cat="share"] .lf-tag,
+body.page-landing .lf-card[data-cat="team"] .lf-tag,
+body.page-landing .lf-card[data-cat="live"] .lf-tag { background: #F6F9F7; border-color: var(--ln-border, #E3E9E6); color: #55655F; }
+
+body.page-landing .lf-card[data-cat="share"] .lf-in { background: var(--ln-accent-soft, #E6F5EF); border-color: rgba(31, 157, 110, 0.28); }
+body.page-landing .lf-card[data-cat="share"] .lf-tag { background: #ffffff; border-color: rgba(31, 157, 110, 0.28); color: #157A56; }
+body.page-landing .lf-card[data-cat="share"] .lf-ico { background: #ffffff; color: #157A56; }
+
+body.page-landing .lf-card[data-cat="live"] .lf-in { background: #157A56; border-color: #157A56; }
+body.page-landing .lf-card[data-cat="live"] .lf-in h3 { color: #ffffff; }
+body.page-landing .lf-card[data-cat="live"] .lf-in p { color: rgba(255, 255, 255, 0.92); }
+body.page-landing .lf-card[data-cat="live"] .lf-tag { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #ffffff; }
+body.page-landing .lf-card[data-cat="live"] .lf-ico { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+body.page-landing .lf-card[data-cat="live"].is-hover .lf-in { border-color: #ffffff; }
+body.page-landing .lf-card[data-cat="live"].is-hover .lf-tag { background: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }

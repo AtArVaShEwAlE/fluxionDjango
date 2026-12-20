@@ -40,7 +40,7 @@
             <p class="lx-sub" data-lx>Upload a CSV or Excel file, pick a chart type, map your columns and share a link. Fluxion turns raw spreadsheets into clean charts, reports and self-refreshing boards, with no formulas and nothing to set up.</p>
             <div class="lx-actions" data-lx data-lx-delay="120">
                 {% if user.is_authenticated %}
-                    <a href="{% url 'dashboard' %}" class="ln-btn ln-btn-primary">Go to Dashboard</a>
+                    <a href="{% url 'dashboard' %}" class="ln-btn ln-btn-primary">Go to dashboard</a>
                 {% else %}
                     <a href="{% url 'signup' %}" class="ln-btn ln-btn-primary">Start free</a>
                 {% endif %}
@@ -207,7 +207,7 @@
                 <div class="lf-in">
                     <span class="lf-tag">Live</span>
                     <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
-                    <h3>Live Charts</h3>
+                    <h3>Live charts</h3>
                     <p>Stream data into 17 chart types, including line, bar, gauge, table and box plot, from simulated data, one of your datasets or an API endpoint that returns JSON.</p>
                 </div>
             </article>
@@ -215,7 +215,7 @@
                 <div class="lf-in">
                     <span class="lf-tag">Live</span>
                     <div class="lf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
-                    <h3>Live Board</h3>
+                    <h3>Live board</h3>
                     <p>Put many live charts on one board. Add up to 6 sources and 12 panels, drag panels to reorder them and drag a corner to resize. Export the board as PNG, JPEG, PDF or GIF (up to 15 s), or record video up to 1920x1080.</p>
                 </div>
             </article>
@@ -299,6 +299,43 @@
                     <p>Keep images, GIFs, videos and PDFs next to your charts. Open them full screen, rename them and sort them into folders. Files stay private to the group, up to 50 MB per file and 500 MB per group.</p>
                 </div>
             </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Live data ============ -->
+<section class="lx-section lx-live-sec" id="live">
+    <div class="lx-wrap">
+        <div class="lx-split lx-split-rev">
+            <div class="lx-live" data-lx>
+                <div class="lx-live-bar"><span class="lx-live-dot"></span>Live stream<span class="lx-live-val" id="lxLiveVal">0</span></div>
+                <svg class="lx-live-svg" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Sample live chart that keeps updating">
+                    <defs>
+                        <linearGradient id="lxLiveGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#34C08D" stop-opacity="0.45"/>
+                            <stop offset="1" stop-color="#34C08D" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="lx-live-grid" aria-hidden="true">
+                        <line x1="0" y1="50" x2="600" y2="50"/>
+                        <line x1="0" y1="100" x2="600" y2="100"/>
+                        <line x1="0" y1="150" x2="600" y2="150"/>
+                    </g>
+                    <path id="lxLiveArea" class="lx-live-area" d=""/>
+                    <path id="lxLiveLine" class="lx-live-line" d=""/>
+                </svg>
+                <div class="lx-live-foot"><span><strong id="lxLiveN">28</strong> points</span><span>average <strong id="lxLiveAvg">0</strong></span></div>
+            </div>
+            <div class="lx-split-copy" data-lx data-lx-delay="100">
+                <span class="ln-eyebrow">Live data</span>
+                <h2>Watch your data move</h2>
+                <p>Stream numbers from sample data, one of your datasets or an API that returns JSON. The chart updates by itself.</p>
+                <ul class="lx-list">
+                    <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>17 chart types work live</li>
+                    <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Save the chart as an image or record a video</li>
+                    <li><svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Put many live charts on one live board</li>
+                </ul>
+            </div>
         </div>
     </div>
 </section>
@@ -407,7 +444,7 @@
         <h2>Ready to see your data clearly?</h2>
         <p>Create a free account and turn your first spreadsheet into a chart today.</p>
         {% if user.is_authenticated %}
-            <a href="{% url 'dashboard' %}" class="ln-btn ln-btn-primary ln-btn-lg lx-cta-btn">Go to Dashboard</a>
+            <a href="{% url 'dashboard' %}" class="ln-btn ln-btn-primary ln-btn-lg lx-cta-btn">Go to dashboard</a>
         {% else %}
             <a href="{% url 'signup' %}" class="ln-btn ln-btn-primary ln-btn-lg lx-cta-btn">Start creating, it's free</a>
         {% endif %}
