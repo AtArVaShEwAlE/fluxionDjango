@@ -19,8 +19,9 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
-    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}?v=2">
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/public-navbar.css' %}?v=1">
     <link rel="stylesheet" href="{% static 'css/mobile-nav.css' %}">
     <link rel="stylesheet" href="{% static 'css/mobile-app.css' %}">
     <link rel="stylesheet" href="{% static 'css/mobile-public.css' %}">
@@ -93,8 +94,8 @@
                 </div>
             {% else %}
                 <div class="navbar-auth">
-                    <a href="{% url 'login' %}" class="auth-btn login-btn">Login</a>
-                    <a href="{% url 'signup' %}" class="auth-btn signup-btn">Sign Up</a>
+                    <a href="{% url 'login' %}" class="auth-btn login-btn">Log in</a>
+                    <a href="{% url 'signup' %}" class="auth-btn signup-btn">Sign up</a>
                 </div>
             {% endif %}
         </div>

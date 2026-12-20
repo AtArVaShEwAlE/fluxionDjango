@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Public navbar = app navbar (UI refine step 7f)
+   Info pages, auth pages and landing now use the same flat 48px bar as the
+   app pages. The rules below are the flat block from app-theme.css with the
+   body class swapped for the three public classes, so specificity is the
+   same. Logged out: Home / About us / Contact us / FAQ stay in the bar, plus
+   "Log in" (text button) and "Sign up" (green button).
+   Loaded in base.html after the page CSS and before mobile-nav.css.
+   ========================================================================== */
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container {
+    position: sticky;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+}
+
+/* ==========================================================================
+   Navbar, flat (UI refine step 6)
+   Logged-in app pages only (body:is(.page-info, .page-auth, .page-landing)). The 4 public links (Home, About,
+   Contact, FAQ) now live in the avatar menu. Studio pages use their own bar.
+   Rules: see docs/UI_RULES.md
+   ========================================================================== */
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 24px;
+    background: #FFFFFF;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid #E5E7E5;
+    box-shadow: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container.scrolled {
+    box-shadow: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-logo {
+    flex-shrink: 0;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .logo-image {
+    width: auto;
+    height: 26px;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-center {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+/* logged in: the 4 public links move into the avatar menu. Logged out: they stay in the bar. */
+body:is(.page-info, .page-auth, .page-landing) .navbar-center:has(.navbar-links-right) .navbar-links-left {
+    display: none;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-links {
+    gap: 2px;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-links li a {
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: #5E6662;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-links li a:hover {
+    background: #F1F2F1;
+    color: #1B1F1D;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-links li a.active {
+    background: #E8EBE8;
+    color: #1B1F1D;
+    font-weight: 500;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-profile {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* ---- Avatar and menu: flat, same as the studio bar ---- */
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-trigger {
+    gap: 2px;
+    padding: 3px 4px 3px 3px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-trigger:hover,
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-user.open .nv-trigger {
+    background: #F1F2F1;
+    border: 0;
+    box-shadow: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-name {
+    display: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-avatar {
+    width: 26px;
+    height: 26px;
+    background: #1F9D6E;
+    font-size: 12px;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-avatar-lg {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-caret {
+    width: 14px;
+    height: 14px;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-menu {
+    top: calc(100% + 6px);
+    box-sizing: border-box;
+    width: min(232px, calc(100vw - 2rem));
+    min-width: 0;
+    padding: 4px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(16, 24, 20, 0.10), 0 1px 3px rgba(16, 24, 20, 0.06);
+    transform: none;
+    transition: opacity 0.12s ease, visibility 0s linear 0.12s;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-user.open .nv-menu {
+    transform: none;
+    transition: opacity 0.12s ease, visibility 0s linear 0s;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-menu::before {
+    display: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-user.open .nv-menu > * {
+    animation: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-menu-head {
+    padding: 6px 8px;
+    margin: 0 0 2px;
+    background: transparent;
+    border-radius: 5px;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-menu-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-menu-email {
+    font-size: 12px;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item {
+    gap: 8px;
+    padding: 0 8px;
+    border-radius: 5px;
+    color: #1B1F1D;
+    font-size: 13px;
+    font-weight: 400;
+    transform: none;
+    transition: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item svg {
+    width: 16px;
+    height: 16px;
+    color: #5E6662;
+    transform: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item:hover,
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item:focus-visible {
+    background: #F1F2F1;
+    color: #1B1F1D;
+    transform: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item:hover svg,
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item:focus-visible svg {
+    color: #5E6662;
+    transform: none;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item-danger,
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item-danger svg {
+    color: #C8372D;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item-danger:hover,
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item-danger:focus-visible {
+    background: #FDF1F0;
+    color: #C8372D;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item-danger:hover svg {
+    color: #C8372D;
+}
+
+/* the 4 public links are always in the menu now */
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item.nv-mobile-only {
+    display: flex;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-sep.nv-mobile-only {
+    display: block;
+}
+
+body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-sep {
+    margin: 4px 2px;
+    background: #E5E7E5;
+}
+
+@media (min-width: 901px) {
+    body:is(.page-info, .page-auth, .page-landing) .navbar-container .nv-item {
+        min-height: 30px;
+    }
+}
+
+body:is(.page-info, .page-auth, .page-landing) .flash-messages {
+    top: 64px;
+}
+
+
+/* ---- Logged out: Log in / Sign up ---- */
+body:is(.page-info, .page-auth, .page-landing) .navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-auth .auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 30px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-auth .login-btn {
+    background: transparent;
+    color: #1B1F1D;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-auth .login-btn:hover {
+    background: #F1F2F1;
+    color: #1B1F1D;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-auth .signup-btn {
+    background: #1F9D6E;
+    color: #FFFFFF;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-auth .signup-btn:hover {
+    background: #157A56;
+    color: #FFFFFF;
+}
+
+html body[class]:is(.page-info, .page-auth, .page-landing) .navbar-container .navbar-auth .auth-btn:focus-visible {
+    outline: 2px solid #1F9D6E;
+    outline-offset: 2px;
+}

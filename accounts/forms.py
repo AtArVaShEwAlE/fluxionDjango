@@ -13,6 +13,8 @@ class StyledFormMixin:
         for name, field in self.fields.items():
             is_checkbox = isinstance(field.widget, forms.CheckboxInput)
             field.widget.attrs['class'] = 'form-checkbox' if is_checkbox else 'form-control'
+            if name in self.labels:
+                field.label = self.labels[name]
             if name in self.placeholders:
                 field.widget.attrs['placeholder'] = self.placeholders[name]
 
@@ -23,14 +25,14 @@ class StyledFormMixin:
                 self.fields[name].widget.attrs['class'] += ' error'
 
 class LoginForm(StyledFormMixin,AuthenticationForm):
-    remember_me = forms.BooleanField(required=False, label='Remember Me')
+    remember_me = forms.BooleanField(required=False, label='Remember me')
     placeholders = {'username': 'yourusername', 'password': '••••••••'}
 
 
 class SignupForm(StyledFormMixin, UserCreationForm):
-    labels = {'email': 'Email', 'full_name': 'Full Name',
-              'password1': 'Password', 'password2': 'Confirm Password'}
-    placeholders = {'full_name': 'Your full name (optional)'}
+    labels = {'email': 'Email', 'full_name': 'Full name',
+              'password1': 'Password', 'password2': 'Confirm password'}
+    placeholders = {'full_name': 'Full name (optional)'}
     class Meta(UserCreationForm.Meta):
         model = User
         fields = ('username', 'email', 'full_name')
@@ -65,6 +67,6 @@ class ProfileForm(forms.ModelForm):
         return email
 
 class ChangePasswordForm(StyledFormMixin, PasswordChangeForm):
-    labels = {'old_password': 'Current Password',
-              'new_password1': 'New Password',
-              'new_password2': 'Confirm New Password'}
+    labels = {'old_password': 'Current password',
+              'new_password1': 'New password',
+              'new_password2': 'Confirm new password'}

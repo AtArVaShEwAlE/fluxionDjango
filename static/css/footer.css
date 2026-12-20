@@ -1,6 +1,6 @@
 /* Phase 35 (UI step 6c): site footer (templates/partials/footer.html). Brand green, big wordmark.
    Self-contained, works on every page. To change the green, edit --sf-bg only. */
-.site-footer { --sf-bg: #1F9D6E; margin-top: 4rem; background: var(--sf-bg); color: #FFFFFF; font-family: 'Inter', sans-serif; overflow: hidden; }
+.site-footer { --sf-bg: #157A56; margin-top: 4rem; background: var(--sf-bg); color: #FFFFFF; font-family: 'Inter', sans-serif; overflow: hidden; }
 .site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
 .site-footer a { color: #FFFFFF; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
