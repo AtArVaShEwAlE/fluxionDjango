@@ -30,19 +30,35 @@
     </header>
 
     <nav class="gd-tabs" id="gdTabs" role="tablist" aria-label="Group sections">
-        <button type="button" class="gd-tab" role="tab" data-tab="chat">Chat <span class="gd-n gd-n-chat"></span></button>
-        <button type="button" class="gd-tab" role="tab" data-tab="members">Members <span class="gd-n">{{ members|length }}</span></button>
-        <button type="button" class="gd-tab" role="tab" data-tab="charts">Shared charts <span class="gd-n">{{ shares|length }}</span></button>
-        {% for sec in item_sections %}
-        <button type="button" class="gd-tab" role="tab" data-tab="{{ sec.kind }}s">{{ sec.label }} <span class="gd-n">{{ sec.rows|length }}</span></button>
-        {% endfor %}
-        <button type="button" class="gd-tab" role="tab" data-tab="liveboards">Live boards <span class="gd-n">{{ live_boards|length }}</span></button>
-        <button type="button" class="gd-tab" role="tab" data-tab="media">Media <span class="gd-n gd-n-media"></span></button>
-        <button type="button" class="gd-tab" role="tab" data-tab="activity">Activity</button>
-        {% if can_invite %}<button type="button" class="gd-tab" role="tab" data-tab="invite">Invite people</button>{% endif %}
-        {% if can_edit %}<button type="button" class="gd-tab" role="tab" data-tab="details">Group details</button>{% endif %}
-        {% if is_owner %}<button type="button" class="gd-tab gd-tab-danger" role="tab" data-tab="danger">Danger zone</button>{% endif %}
+        <button type="button" class="gd-tab gd-top" role="tab" data-group="chat">Chat <span class="gd-n gd-n-chat"></span></button>
+        <button type="button" class="gd-tab gd-top" role="tab" data-group="shared">Shared</button>
+        <button type="button" class="gd-tab gd-top" role="tab" data-group="people">People</button>
+        {% if can_edit or is_owner %}<button type="button" class="gd-tab gd-top" role="tab" data-group="settings">Settings</button>{% endif %}
     </nav>
+    <div class="gd-subs" id="gdSubs">
+        <div class="gd-sub" data-sub="chat" role="tablist" aria-label="Chat" hidden>
+            <button type="button" class="gd-sub-tab" role="tab" data-tab="chat">Chat</button>
+        </div>
+        <div class="gd-sub" data-sub="shared" role="tablist" aria-label="Shared" hidden>
+            <button type="button" class="gd-sub-tab" role="tab" data-tab="charts">Shared charts <span class="gd-n">{{ shares|length }}</span></button>
+            {% for sec in item_sections %}
+            <button type="button" class="gd-sub-tab" role="tab" data-tab="{{ sec.kind }}s">{{ sec.label }} <span class="gd-n">{{ sec.rows|length }}</span></button>
+            {% endfor %}
+            <button type="button" class="gd-sub-tab" role="tab" data-tab="liveboards">Live boards <span class="gd-n">{{ live_boards|length }}</span></button>
+            <button type="button" class="gd-sub-tab" role="tab" data-tab="media">Media <span class="gd-n gd-n-media"></span></button>
+        </div>
+        <div class="gd-sub" data-sub="people" role="tablist" aria-label="People" hidden>
+            <button type="button" class="gd-sub-tab" role="tab" data-tab="members">Members <span class="gd-n">{{ members|length }}</span></button>
+            <button type="button" class="gd-sub-tab" role="tab" data-tab="activity">Activity</button>
+            {% if can_invite %}<button type="button" class="gd-sub-tab" role="tab" data-tab="invite">Invite people</button>{% endif %}
+        </div>
+        {% if can_edit or is_owner %}
+        <div class="gd-sub" data-sub="settings" role="tablist" aria-label="Settings" hidden>
+            {% if can_edit %}<button type="button" class="gd-sub-tab" role="tab" data-tab="details">Group details</button>{% endif %}
+            {% if is_owner %}<button type="button" class="gd-sub-tab gd-sub-tab-danger" role="tab" data-tab="danger">Danger zone</button>{% endif %}
+        </div>
+        {% endif %}
+    </div>
 
     <section class="card gr-card gd-panel gc-panel" data-panel="chat" role="tabpanel">
         <div class="gc-thread" id="gcThread">
@@ -253,6 +269,7 @@
 <link rel="stylesheet" href="{% static 'css/groups.css' %}">
 <link rel="stylesheet" href="{% static 'css/group_shell.css' %}?v=5">
 <link rel="stylesheet" href="{% static 'css/group_chat.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/group_tabs.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'css/group_media.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/chart_thumbs.css' %}">
 {% endblock %}
@@ -262,7 +279,7 @@
 <script src="{% static 'js/live_socket.js' %}"></script>
 <script src="{% static 'js/group_live.js' %}"></script>
 <script src="{% static 'js/group_live_boards.js' %}"></script>
-<script src="{% static 'js/group_ui.js' %}"></script>
+<script src="{% static 'js/group_ui.js' %}?v=2"></script>
 <script src="{% static 'js/group_chat.js' %}"></script>
 <script src="{% static 'js/group_media.js' %}?v=2"></script>
 {% endblock %}
