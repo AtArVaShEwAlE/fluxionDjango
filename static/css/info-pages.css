@@ -13,8 +13,8 @@ body.page-info {
     --in-accent-soft: #E6F5EF;
     --in-border: #dbdbdb;
     --in-border-strong: #CBD6D1;
-    --in-font-display: 'Bricolage Grotesque', sans-serif;
-    --in-font-body: 'Inter', 'DM Sans', sans-serif;
+    --in-font-display: 'Inter', sans-serif;
+    --in-font-body: 'Inter', sans-serif;
 
     background: var(--in-bg);
     color: var(--in-ink);

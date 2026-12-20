@@ -137,7 +137,7 @@ body.page-landing .lx-use::before {
     margin-bottom: 1.1rem;
     background: linear-gradient(135deg, #E6F5EF 0%, #CDEEDF 100%);
     border-radius: 13px;
-    font-family: var(--ln-font-display, 'Bricolage Grotesque', sans-serif);
+    font-family: var(--ln-font-display, 'Inter', sans-serif);
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.02em;

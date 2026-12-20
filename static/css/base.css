@@ -17,7 +17,7 @@
 }
 
 body {
-    font-family: "Instrument Sans", sans-serif;
+    font-family: 'Inter', sans-serif;
     background-color: #202020;
     color: var(--text-dark);
     line-height: 1.6;
@@ -55,7 +55,7 @@ body {
 }
 
 .logo-link.logo-fallback {
-    font-family: 'Bricolage Grotesque', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 700;
     font-size: 1.4rem;
     color: #1F9D6E;

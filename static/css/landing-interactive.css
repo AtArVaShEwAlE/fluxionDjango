@@ -5,7 +5,7 @@ body.page-landing .lf-sec { padding: 5.5rem 3rem; background: var(--ln-bg-soft, 
 body.page-landing .lf-wrap { max-width: 1180px; margin: 0 auto; }
 body.page-landing .lf-head { display: grid; justify-items: center; gap: .9rem; max-width: 720px; margin: 0 auto 2rem; text-align: center; }
 body.page-landing .lf-eyebrow { display: inline-flex; padding: .35rem .9rem; border-radius: 999px; background: var(--ln-accent-soft, #E6F5EF); border: 1px solid rgba(31, 157, 110, .18); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ln-accent-dark, #157A56); }
-body.page-landing .lf-head h2 { margin: 0; font-family: var(--ln-font-display, 'Bricolage Grotesque', sans-serif); font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; color: var(--ln-ink, #10201A); }
+body.page-landing .lf-head h2 { margin: 0; font-family: var(--ln-font-display, 'Inter', sans-serif); font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; color: var(--ln-ink, #10201A); }
 body.page-landing .lf-head p { margin: 0; max-width: 560px; font-size: 1.05rem; line-height: 1.6; color: var(--ln-ink-soft, #55655F); }
 
 /* ---------- filter pills ---------- */
@@ -50,7 +50,7 @@ body.page-landing .lf-card.is-hover .lf-ico { background: linear-gradient(135deg
 body.page-landing .lf-card.is-hover .lf-ico svg * { stroke-dasharray: 70; stroke-dashoffset: 70; animation: lf-draw .85s ease forwards; }
 @keyframes lf-draw { to { stroke-dashoffset: 0; } }
 
-body.page-landing .lf-in h3 { margin: 0 0 .5rem; font-family: var(--ln-font-display, 'Bricolage Grotesque', sans-serif); font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: var(--ln-ink, #10201A); }
+body.page-landing .lf-in h3 { margin: 0 0 .5rem; font-family: var(--ln-font-display, 'Inter', sans-serif); font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: var(--ln-ink, #10201A); }
 body.page-landing .lf-in p { margin: 0; font-size: .94rem; line-height: 1.6; color: var(--ln-ink-soft, #55655F); }
 
 /* ---------- groups section ---------- */

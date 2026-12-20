@@ -17,7 +17,7 @@ body.page-app {
     --pa-border-strong: #CBD6D1;
     --pa-danger: #E1443B;
     --pa-danger-soft: #FEF1F0;
-    --pa-font-display: 'Bricolage Grotesque', sans-serif;
+    --pa-font-display: 'Inter', sans-serif;
     --pa-font-body: 'Inter', sans-serif;
 
     background: var(--pa-bg);
