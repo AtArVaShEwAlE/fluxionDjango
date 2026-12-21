@@ -169,7 +169,7 @@ else:
 
 # Sender of notification mails (group invites, mentions, shared charts)
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Fluxion <noreply@localhost>')
-
+PASSWORD_RESET_TIMEOUT = 60 * 60   # reset links work for 1 hour (Django default is 3 days)
 # Custom user model (must be set before first migrate)
 AUTH_USER_MODEL = 'accounts.User'
 

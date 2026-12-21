@@ -587,3 +587,4 @@ body.page-auth .btn-secondary:hover {
 body.page-auth .btn-primary:hover { box-shadow: none; }
 body.page-auth .btn-secondary { border-width: 1px; }
 .auth-footer { padding-top: 1rem; text-align: left; }
+.checkbox-group .auth-forgot { margin-left: auto; font-size: 0.9rem; }
