@@ -55,3 +55,74 @@ Follow these rules on every page. Change a rule here first, then in code.
 - Keep the same name for a thing on every page (it is "Live board", always).
 - Spelling: British (Colour, Customise). Sentence case for labels and buttons.
 - One button, one name. "Update preview" redraws the chart. "Save chart" or "Save changes" stores it.
+---
+
+# Final state after UI refine step 8 (December 2026)
+
+Read this part first. If it disagrees with an older part above, this part wins.
+
+## Type
+- Inter only. It loads once in `base.html` (weights 400 to 800). No other font family anywhere.
+- The footer wordmark (SVG) uses Inter 800.
+- UI text 13px, hints 12px. Marketing pages (landing, auth) may be a little bigger.
+
+## Shape
+- Radius 6px. Cards, menus and landing cards 8px.
+- 1px borders. No shadows, except menus and an open dropdown.
+- No gradients. No tilt, glow or lift. No ALL CAPS labels (sentence case).
+- No tinted boxes, except the tones in the table below.
+- Motion only when it answers a click. Two exceptions on landing: the Groups demo tabs and the chart-type strip.
+
+## Card tones on landing
+| Card | Tone |
+|---|---|
+| Hero window | deep green `#1A362C` |
+| Facts strip | soft green `#E6F5EF` |
+| Demo controls | soft green. Demo chart stage: white |
+| Feature cards (all 19) | white `#FFFFFF`, border `#E3E9E6` (owner choice, do not tone them) |
+| Live data card | `#10201A` on a `#1A362C` section |
+| Groups mock window | white |
+| FAQ item | white. Open item: soft green |
+| Final CTA | solid `#1A362C` |
+Other tones: soft grey `#F1F4F2`, brand green `#157A56`. Feature tones live in `--t-*` variables in `landing-interactive.css`. To change all cards, change those variables.
+
+## Navbar
+- One flat 48px bar on every page: app pages (`body.page-app`), info, auth and landing.
+- App rules are at the end of `app-theme.css`. Public rules are in `public-navbar.css`. It is the same block with the body class swapped for `page-info`, `page-auth` and `page-landing`. `base.html` loads it after the page CSS and before `mobile-nav.css`.
+- Logged in: app links on the right. The 4 public links (Home, About us, Contact us, FAQ) are in the avatar menu.
+- Logged out: the 4 public links stay in the bar. "Log in" is a text button. "Sign up" is the one green button.
+- Phone (900px and below): bottom tab bar (Dashboard, Create, Charts, Reports, Boards, Live). Groups and Live board are in the avatar menu with class `nv-phone-only`. That class is hidden on desktop. The active tab has a 2px green top line.
+- `navbar.js` asks the browser which menu items are shown. No breakpoint is in the JS. `tools/test_mobile.py` checks this.
+
+## Group detail
+- 4 tabs: Chat, Shared, People, Settings. A tab with more than one page shows a second row.
+  - Shared: Shared charts, Reports, Boards, Live boards, Media.
+  - People: Members, Activity, Invite people (admins).
+  - Settings: Group details, Danger zone (owner). Admin and owner only.
+- Panels keep their `data-panel` names. Links like `#media` and `#danger` still work.
+- Files: `group_ui.js`, `group_tabs.css`. The unread badge is on the top Chat tab.
+
+## Forms
+- Labels and placeholders live in `accounts/forms.py`. `StyledFormMixin` applies `labels`. Labels are sentence case.
+
+## CSS method
+- Do not rewrite old CSS. Append a flat block at the END of the page CSS file, with the same selectors. It wins by order.
+- Bump `?v=` on the `<link>` when a cached CSS or JS file changes.
+- `mobile-nav.css` uses the prefix `html body[class] ...`. Match it when you override it.
+- Edit commands for files: find and replace, or a zip with whole files. Never "change line 50".
+
+## Gotchas
+- Landing: `landing_interactive.js` adds the class `lf-in` to the OUTER `.lf-card`. Old `.lf-in` box rules then hit the outer card. Always write `.lf-card > .lf-in` for the inner box. The outer card is a bare wrapper.
+- A class that looks unused may be built in code. Do not delete it until you check. Known: `alert-*` (Django message tags), `gr-role-*`, `gr-perm-*`, `notification-*`, `gm-icon-*`.
+- `base.css` is the old dark theme. Do not trust unscoped `.btn`, `.card` and `h1` rules in it.
+
+## Tools (folder `tools/`)
+- `check_all.ps1`: runs every test. Run before each commit.
+- `css_audit.py`: read only. Lists unlinked files, dead rules and odd fonts. Writes `css_audit.txt`. Delete that file after.
+- `css_prune.py`: removes rules for a fixed list of dead classes (`DEAD` in the script). Use `--dry` first.
+- `ui_fonts.py`: changes any old font to Inter. Use `--dry` first.
+- Commit before you run a script that edits files. Git is the backup.
+
+## Not done, on purpose
+- Landing sections removed earlier: board mock, steps, flow, use cases. Their CSS is kept (`lx-board`, `lx-steps`, `lx-flow`, `lx-trio`, `lx-use`) in case they come back.
+- Later: `Ctrl+K` palette, undo and redo in the builders, dark mode.
