@@ -149,26 +149,34 @@ STORAGES = {
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-if DEBUG:
-    MAILERS = {
-        'default': {'BACKEND': "config.email_backend.ReadableConsoleBackend"},
-    }
-else:
+SMTP_USER = os.environ.get('SMTP_USER', '')
+SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
+
+# Real mail if both SMTP values are set (always SMTP when DEBUG is off)
+if (SMTP_USER and SMTP_PASSWORD) or not DEBUG:
     MAILERS = {
         'default': {
             'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
             'OPTIONS': {
-                'host': os.environ.get('SMTP_HOST', 'localhost'),
+                'host': os.environ.get('SMTP_HOST', 'smtp.gmail.com'),
                 'port': int(os.environ.get('SMTP_PORT', '587')),
-                'username': os.environ.get('SMTP_USER', ''),
-                'password': os.environ.get('SMTP_PASSWORD', ''),
+                'username': SMTP_USER,
+                'password': SMTP_PASSWORD,
                 'use_tls': True,
+                'timeout': 10,
             },
         },
     }
+else:
+    MAILERS = {
+        'default': {'BACKEND': 'config.email_backend.ReadableConsoleBackend'},
+    }
 
-# Sender of notification mails (group invites, mentions, shared charts)
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Fluxion <noreply@localhost>')
+# Sender of all mails
+DEFAULT_FROM_EMAIL = os.environ.get(
+    'DEFAULT_FROM_EMAIL',
+    f'Fluxion <{SMTP_USER}>' if SMTP_USER else 'Fluxion <noreply@localhost>',
+)
 PASSWORD_RESET_TIMEOUT = 60 * 60   # reset links work for 1 hour (Django default is 3 days)
 # Custom user model (must be set before first migrate)
 AUTH_USER_MODEL = 'accounts.User'
