@@ -151,7 +151,7 @@ STORAGES = {
 
 if DEBUG:
     MAILERS = {
-        'default': {'BACKEND': 'django.core.mail.backends.console.EmailBackend'},
+        'default': {'BACKEND': "config.email_backend.ReadableConsoleBackend"},
     }
 else:
     MAILERS = {
