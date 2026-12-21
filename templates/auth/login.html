@@ -65,6 +65,7 @@
                     <div class="checkbox-group">
                         {{ form.remember_me }}
                         <label for="{{ form.remember_me.id_for_label }}" class="checkbox-label">{{ form.remember_me.label }}</label>
+                        <a href="{% url 'password_reset' %}" class="auth-link auth-forgot">Forgot password?</a>
                     </div>
 
                     <div class="form-submit-group">
