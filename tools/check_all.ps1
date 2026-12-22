@@ -29,3 +29,4 @@ python tools\test_group_ws.py 2>$null | Select-String 'FAIL|checks,' -CaseSensit
 python tools\test_notify.py 2>$null | Select-String 'FAIL|checks,' -CaseSensitive
 Select-String -Path templates\*.html,templates\*\*.html -Pattern 'width="28"height|<pathd|<circlecx|<rectx|<polygonp|%\}/\*\*'
 git status --short
+
