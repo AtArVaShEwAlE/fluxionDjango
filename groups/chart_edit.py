@@ -211,7 +211,8 @@ def group_chart_update(request, group_id, chart_id):
     stale = conflict(chart, data)
     if stale:
         return stale
-    config = _build_config(data, (chart.config or {}).get('chart_options'), (chart.config or {}).get('filters'))
+    old = chart.config or {}
+    config = _build_config(data, old.get('chart_options'), old.get('filters'), old.get('calc_fields'))
     cols = set(chart.dataset.column_names or [])
     used = [config.get('x_axis'), config.get('y_axis'), config.get('value_column'), config.get('label_column'),
             *(config.get('y_axes') or []), *(f.get('c') for f in config.get('filters') or [])]

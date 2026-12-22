@@ -84,3 +84,17 @@
         }).observe(banner, { attributes: true, attributeFilter: ['style'] });
     }
 })();
+
+// Change file: forget the remembered dataset and open the picker again
+(function () {
+    const btn = document.getElementById('changeFileBtn');
+    if (!btn) return;
+    // A saved chart keeps its dataset, so no button in edit mode
+    if (new URLSearchParams(window.location.search).has('edit')) {
+        btn.hidden = true;
+    }
+    btn.addEventListener('click', function () {
+        sessionStorage.removeItem('currentDataset');
+        window.location.assign(window.location.pathname);
+    });
+})();

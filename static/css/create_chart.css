@@ -948,3 +948,13 @@ body.page-app .chart-preview-card .preview-actions label { white-space: nowrap; 
     body.page-app .chart-preview-card .card-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
     body.page-app .chart-preview-card .preview-actions { justify-content: flex-start; }
 }
+
+/* Calculated fields */
+.calc-form, .calc-slot { display: flex; flex-direction: column; gap: 0.4rem; }
+.calc-form { margin-top: 0.6rem; }
+.calc-form [hidden] { display: none; }
+.calc-error { margin: 0; font-size: 0.85rem; }
+
+#calcFields .y-row { align-items: center; gap: 0.5rem; }
+#calcFields .y-row span { font-size: 0.9rem; white-space: nowrap; }
+#calcFields > .btn { margin-top: 0.4rem; }

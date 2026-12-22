@@ -34,8 +34,13 @@ def _owned_chart(request, chart_id):
         return None, JsonResponse({'error': 'Unauthorized'}, status=403)
     return chart, None
 
+def _clean_calc(raw):
+    """Size cap only. charts/calc.py checks every operation when the query runs."""
+    if not isinstance(raw, list) or len(json.dumps(raw)) > 4000:
+        return []
+    return raw[:5]
 
-def _build_config(data, keep_options=None, keep_filters=None):
+def _build_config(data, keep_options=None, keep_filters=None, keep_calc=None):
     y_axes = clean_y_axes(data.get('y_axes'))
     return {
         **widget_config(data),
@@ -48,6 +53,7 @@ def _build_config(data, keep_options=None, keep_filters=None):
         'chart_options': (clean_options(data['chart_options']) if 'chart_options' in data
                           else (keep_options or {})),
         'filters': compact_filters(data['filters']) if 'filters' in data else list(keep_filters or []),
+        'calc_fields': _clean_calc(data['calc_fields']) if 'calc_fields' in data else (keep_calc or []),
     }
 
 def _public_chart(chart):
@@ -134,7 +140,8 @@ def update_chart(request, chart_id):
         before = chart_edit.snapshot(chart)
         chart.title = data.get('title', chart.title)
         chart.chart_type = chart_type
-        chart.config = _build_config(data, (chart.config or {}).get('chart_options'), (chart.config or {}).get('filters'))
+        old = chart.config or {}
+        chart.config = _build_config(data, old.get('chart_options'), old.get('filters'), old.get('calc_fields'))
         chart.save()
         chart_edit.record(chart, request.user, before)
         return JsonResponse({'success': True, 'chart_id': chart.id,

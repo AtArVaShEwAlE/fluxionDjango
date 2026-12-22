@@ -159,6 +159,7 @@ async function loadChartForEditing(chartId) {
 
         showChartBuilder();
         initializeChartBuilder();
+        FluxionCalc.load((chart.config || {}).calc_fields);   // before the dropdowns are filled
 
         // Prefill title
         chartTitle.value = chart.title;
@@ -246,6 +247,7 @@ function setNoDataStatus(message, isError) {
 function openDataset(dataset) {
     editingChartId = null;   // a failed edit load must not turn this into an update
     currentDataset = dataset;
+    FluxionCalc.load([]);   // new dataset = no fields
     sessionStorage.setItem('currentDataset', JSON.stringify(dataset));
     FluxionOptionsPanel.load({});   // new dataset = fresh customisation
     showChartBuilder();
@@ -311,6 +313,7 @@ async function uploadDataset(fileInput) {
 }
 
 function initializeChartBuilder() {
+    FluxionCalc.init(currentDataset.column_names, function () { validateSelections(); });
     populateColumnSelects();
     FluxionFilters.init(currentDataset.column_names, function (col) {
         return (editGroupId ? `/group-chart-column-options/${editGroupId}/${editingChartId}` : `/dataset-column-options/${currentDataset.id}`) + '?column=' + encodeURIComponent(col);
@@ -354,7 +357,7 @@ function initializeChartBuilder() {
 }
 
 function populateColumnSelects() {
-    const columns = currentDataset.column_names;
+    const columns = FluxionCalc.columns(currentDataset.column_names);
     clearSelectOptions([xAxisSelect, yAxisSelect, valueSelect, labelSelect]);
     addDefaultOption([xAxisSelect, yAxisSelect, valueSelect, labelSelect]);
     columns.forEach(column => {
@@ -405,7 +408,7 @@ function slotRow(text, value) {
     blank.value = '';
     blank.textContent = 'Select ' + text + ' column...';
     select.appendChild(blank);
-    currentDataset.column_names.forEach(column => {
+    FluxionCalc.columns(currentDataset.column_names).forEach(column => {
         const option = document.createElement('option');
         option.value = column;
         option.textContent = column;
@@ -539,7 +542,7 @@ function addYRow(value) {
     blank.value = '';
     blank.textContent = 'Select Y-Axis column...';
     select.appendChild(blank);
-    currentDataset.column_names.forEach(column => {
+    FluxionCalc.columns(currentDataset.column_names).forEach(column => {
         const option = document.createElement('option');
         option.value = column;
         option.textContent = column;
@@ -690,6 +693,11 @@ function buildQuerySpec() {
         if (o.row_to) spec.row_to = o.row_to;
         const filters = FluxionFilters.get();
         if (filters.length) spec.filters = filters;
+    }
+    const calc = FluxionCalc.get();
+    if (calc.length) {
+        if (spec.chart_type) spec.config.calc_fields = calc;
+        else spec.calc = calc;
     }
     return spec;
 }
@@ -855,6 +863,7 @@ function buildChartConfigPayload() {
         color_scheme: colorScheme.value,
         chart_options: FluxionOptionsPanel.get(),
         filters: FluxionFilters.get(),
+        calc_fields: FluxionCalc.get(),
     };
 
     if (usesLabelValue(selectedChartType)) {

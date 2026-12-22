@@ -284,6 +284,9 @@ def run_query(df, spec):
         raise ValueError('Invalid query')
 
     from .filters import apply_filters   # board slicers (charts/views.py adds spec['filters'])
+    if spec.get('calc'):   # calculated fields first, so filters and axes can use them
+        from charts.calc import apply_calc_fields
+        df = apply_calc_fields(df, spec['calc'])
     df = _row_range(df, spec)   # Customise: Rows from / to
     from .filters import apply_filters   # board slicers (charts/views.py adds spec['filters'])
     df = apply_filters(df, spec.get('filters'))

@@ -66,6 +66,7 @@
                 <div class="dataset-title-row">
                     <h4 id="datasetName">Dataset Name</h4>
                     <button type="button" class="btn btn-secondary btn-sm" id="viewFileBtn">View file</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="changeFileBtn">Change file</button>
                 </div>
                 <div class="dataset-meta">
                     <span id="datasetRows">0 rows</span> • 
@@ -161,6 +162,8 @@
             <div class="axis-config-panel">
                 <label class="config-label">Data</label>
                 
+                <div class="field-group" id="calcFields"></div>
+
                 <!-- X-Axis Selection -->
                 <div class="field-group">
                     <label for="xAxisSelect">X axis (categories)</label>
@@ -452,6 +455,7 @@
 <script src="{% static 'js/file_viewer.js' %}"></script>
 <script src="{% static 'js/create_chart_studio.js' %}"></script>
 <script src="{% static 'js/chart_filters.js' %}"></script>
+<script src="{% static 'js/calc_fields.js' %}"></script>
 <script src="{% static 'js/create_chart.js' %}"></script>
 <script src="{% static 'js/chart_history.js' %}"></script>
 {% endblock %}

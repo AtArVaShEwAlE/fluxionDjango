@@ -23,6 +23,8 @@ def clean_y_axes(value):
 def spec_from_chart(chart_type, config):
     """Saved chart -> query spec. Adds the Customise row range (Rows from / to) to every chart."""
     spec = _spec_core(chart_type, config)
+    if isinstance(config, dict) and config.get('calc_fields'):
+        spec['calc'] = config['calc_fields']
     flt = clean_filters(config.get('filters')) if isinstance(config, dict) else []
     if flt:   # chart-level filters (Phase 29G); board slicers are added on top in charts/views.py
         spec['filters'] = flt
