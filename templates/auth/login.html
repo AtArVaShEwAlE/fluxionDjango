@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Login - Fluxion{% endblock %}
+{% block title %}Log in - Fluxion{% endblock %}
 
 {% block body_class %}page-auth{% endblock %}
 
@@ -47,8 +47,8 @@
         <div class="auth-container">
             <div class="auth-card">
                 <div class="auth-header">
-                    <h1>Welcome Back</h1>
-                    <p>Sign in to your Fluxion account</p>
+                    <h1>Welcome back</h1>
+                    <p>Log in to your Fluxion account</p>
                 </div>
 
                 <form method="POST" class="auth-form">
@@ -69,12 +69,12 @@
                     </div>
 
                     <div class="form-submit-group">
-                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                        <button type="submit" class="btn btn-primary btn-block">Log in</button>
                     </div>
                 </form>
  
                 <div class="auth-footer">
-                    <p>Don't have an account? <a href="{% url 'signup' %}" class="auth-link">Sign up here</a></p>
+                    <p>Do not have an account? <a href="{% url 'signup' %}" class="auth-link">Sign up</a></p>
                 </div>
             </div>
         </div>
