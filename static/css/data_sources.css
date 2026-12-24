@@ -1,0 +1,11 @@
+/* Dashboard cards: Google Sheets, Blend data, Database */
+#sheetImport, #blendBox, #dbBox { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem 1rem; align-items: end; }
+#sheetImport[hidden], #blendBox[hidden], #dbBox [hidden] { display: none !important; }
+#sheetImport > .card-header, #blendBox > .card-header, #dbBox > .card-header,
+#sheetImport > p, #blendBox > p, #dbBox > p, #sheetList { grid-column: 1 / -1; margin: 0; }
+#sheetImport > p:empty, #blendBox > p:empty, #dbBox > p:empty { display: none; }
+#blendBox label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; min-width: 0; }
+:is(#sheetImport, #blendBox, #dbBox) :is(input, select) { box-sizing: border-box; width: 100%; min-width: 0; height: 2.6rem; padding: 0 0.75rem; font: inherit; font-size: 0.9rem; color: inherit; background: transparent; border: 1px solid rgba(127, 127, 127, 0.35); border-radius: 8px; }
+:is(#sheetImport, #blendBox, #dbBox) select option { color: #10201a; background: #fff; }
+:is(#sheetImport, #blendBox, #dbBox) > button { justify-self: start; height: 2.6rem; }
+#sheetList p { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.4rem 0 0; }

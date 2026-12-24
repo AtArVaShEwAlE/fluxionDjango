@@ -202,7 +202,7 @@ try:
     check('unknown field', P(field='nope'), 400)
     check('unknown chart type', P(chart_type='3d-pie'), 400)
     check('missing chart type', post(A, SAVE_C, {'title': 'v', 'panels': [{'source_id': s1['id'], 'field': 'price'}]}).status_code, 400)
-    check('unknown scheme', P(scheme='neon'), 400)
+    check('unknown scheme', P(scheme='nope'), 400)
     check('panel title 121', P(title='t' * 121), 400)
     check('max_points 4', P(max_points=4), 400)
     check('max_points 101', P(max_points=101), 400)

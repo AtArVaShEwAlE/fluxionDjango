@@ -48,6 +48,25 @@ class Chart(models.Model):
         return self.title
 
 
+class SavedPalette(models.Model):
+    """A colour list that the user saved in the chart builder."""
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                              related_name='palettes')
+    name = models.CharField(max_length=40)
+    colors = models.JSONField(default=list)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['name']
+        constraints = [models.UniqueConstraint(fields=['owner', 'name'], name='palette_owner_name')]
+
+    def to_dict(self):
+        return {'id': self.id, 'name': self.name, 'colors': self.colors}
+
+    def __str__(self):
+        return self.name
+
+
 class Report(models.Model):
     """Ordered set of a user's charts, shared by one link."""
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,

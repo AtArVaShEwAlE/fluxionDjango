@@ -13,7 +13,13 @@ window.FluxionChart = (function () {
         ocean: ['#0EA5E9', '#06B6D4', '#0284C7', '#38BDF8', '#0369A1', '#67E8F9'],
         sunset: ['#F97316', '#EF4444', '#F59E0B', '#EC4899', '#B91C1C', '#FB923C'],
         pastel: ['#93C5FD', '#A7F3D0', '#FDE68A', '#FBCFE8', '#C4B5FD', '#FCA5A5'],
-        mono: ['#111827', '#4B5563', '#9CA3AF', '#D1D5DB', '#374151', '#6B7280']
+        mono: ['#111827', '#4B5563', '#9CA3AF', '#D1D5DB', '#374151', '#6B7280'],
+        forest: ['#166534', '#65A30D', '#A16207', '#15803D', '#84CC16', '#713F12'],
+        earth: ['#92400E', '#B45309', '#78716C', '#A8A29E', '#57534E', '#D97706'],
+        berry: ['#9D174D', '#DB2777', '#7E22CE', '#C026D3', '#831843', '#F472B6'],
+        corporate: ['#1E3A5F', '#2E6F9E', '#7BA7C9', '#C9A227', '#5B6770', '#A7B1B8'],
+        neon: ['#06D6A0', '#EF476F', '#FFD166', '#118AB2', '#9B5DE5', '#F15BB5'],
+        contrast: ['#1D4ED8', '#DC2626', '#059669', '#D97706', '#7C3AED', '#0891B2']
     };
     // Chart.js has no 'hbar' / 'area' type: they are bar / line plus options.
     const JS_TYPE = { hbar: 'bar', area: 'line', stacked: 'bar', combo: 'bar', histogram: 'bar' };

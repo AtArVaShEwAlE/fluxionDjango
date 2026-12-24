@@ -145,6 +145,7 @@
                         </optgroup>
                         <optgroup label="Spread">
                             <option value="histogram">Histogram</option>
+                            <option value="density">Density</option>
                             <option value="boxplot">Box plot</option>
                         </optgroup>
                         <optgroup label="Relationship">
@@ -168,8 +169,22 @@
                         <option value="purple">Purple tones</option>
                         <option value="rainbow">Rainbow</option>
                         <option value="cbsafe">Colour-blind safe</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="sunset">Sunset</option>
+                        <option value="pastel">Pastel</option>
+                        <option value="mono">Mono</option>
+                        <option value="forest">Forest</option>
+                        <option value="earth">Earth</option>
+                        <option value="berry">Berry</option>
+                        <option value="corporate">Corporate</option>
+                        <option value="neon">Neon</option>
+                        <option value="contrast">High contrast</option>
                     </select>
                 </div>
+                <details class="ls-more">
+                    <summary>Style</summary>
+                    <div id="liveStyleBox"></div>
+                </details>
             <!-- What the chosen chart is for -->
             <div class="chart-guide" id="chartGuide" hidden>
                 <div class="chart-guide-head"><strong id="guideTitle"></strong><span>about this chart</span></div>
@@ -321,6 +336,7 @@
 <script src="{% static 'js/file_viewer.js' %}"></script>
 <script src="{% static 'js/live_socket.js' %}"></script>
 <script src="{% static 'js/live_charts.js' %}"></script>
+<script src="{% static 'js/live_options.js' %}"></script>
 <script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/live_data.js' %}"></script>
 <script src="{% static 'js/live_data_studio.js' %}"></script>

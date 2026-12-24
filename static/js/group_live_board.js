@@ -78,6 +78,7 @@
             const ctl = window.LiveCharts.create(canvas);
             ctl.setType(p.chart_type);
             ctl.setScheme(p.scheme);
+            ctl.setOptions(p.options);
             ctl.setMax(p.max_points);
             ctl.setSpeed(500);
             state.controllers[index] = ctl;

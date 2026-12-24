@@ -1,8 +1,10 @@
 from django.urls import path
-from . import board_sharing, column_options, dashboards, thumbs, views
+from . import board_sharing, column_options, dashboards, palettes, thumbs, views
 urlpatterns = [
     path('create-chart', views.create_chart, name='create_chart'),
     path('charts', views.charts, name='charts'),
+    path('palettes', palettes.palettes, name='palettes'),
+    path('palettes/<int:palette_id>', palettes.delete_palette, name='delete_palette'),
     path('save-chart', views.save_chart, name='save_chart'),
     path('update-chart/<int:chart_id>', views.update_chart, name='update_chart'),
     path('delete-chart/<int:chart_id>', views.delete_chart, name='delete_chart'),

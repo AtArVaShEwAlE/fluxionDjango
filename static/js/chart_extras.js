@@ -277,7 +277,7 @@ window.FluxionExtras = (function () {
                             if (p.height < size - 2) return;
                             let x = v >= 0 ? p.x + 6 : p.x - 6;
                             let alignRight = v < 0;
-                            let fill = tok().ink;
+                            let fill = chart.$ink || tok().ink;
                             if (v >= 0 && x + tw > chart.width - 4) { x = p.x - 6; alignRight = true; fill = '#FFFFFF'; }
                             ctx.fillStyle = fill;
                             ctx.textAlign = alignRight ? 'right' : 'left';
@@ -299,7 +299,7 @@ window.FluxionExtras = (function () {
                             const neg = v < 0;
                             let y = neg ? p.y + 4 : p.y - 4;
                             let base = neg ? 'top' : 'bottom';
-                            let fill = tok().ink;
+                            let fill = chart.$ink || tok().ink;
                             if (!neg && y - size < a.top - 2) { y = p.y + 4; base = 'top'; fill = '#FFFFFF'; }
                             ctx.fillStyle = fill;
                             ctx.textAlign = 'center';
@@ -313,9 +313,9 @@ window.FluxionExtras = (function () {
                             ctx.textAlign = 'center';
                             ctx.textBaseline = base;
                             ctx.lineWidth = 3;
-                            ctx.strokeStyle = '#FFFFFF';
+                            ctx.strokeStyle = chart.$ink ? '#14201C' : '#FFFFFF';
                             ctx.strokeText(txt, p.x, y);
-                            ctx.fillStyle = tok().ink;
+                            ctx.fillStyle = chart.$ink || tok().ink;
                             ctx.fillText(txt, p.x, y);
                             reserve(chart, p.x, y, tw, size, 'center', base);
                         }
@@ -524,10 +524,10 @@ window.FluxionExtras = (function () {
                 ctx.save();
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillStyle = tok().ink;
+                ctx.fillStyle = chart.$ink || tok().ink;
                 ctx.font = '700 ' + big + 'px ' + tok().font;
                 ctx.fillText(F.tick(total), p.x, p.y - big * 0.15);
-                ctx.fillStyle = tok().soft;
+                ctx.fillStyle = chart.$soft || tok().soft;
                 ctx.font = '500 ' + Math.max(10, big * 0.42) + 'px ' + tok().font;
                 ctx.fillText('Total', p.x, p.y + big * 0.75);
                 ctx.restore();
@@ -614,7 +614,7 @@ window.FluxionExtras = (function () {
                 });
                 if (cur) lines.push(cur);
                 const shown = lines.slice(0, 2);
-                ctx.fillStyle = tok().soft;
+                ctx.fillStyle = chart.$soft || tok().soft;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'bottom';
                 shown.forEach(function (line, i) {
@@ -867,6 +867,66 @@ window.FluxionExtras = (function () {
     }
 
     // ---------- entrance animation (saved option `entrance`) ----------
+    // ---------- target line and chart background ----------
+    function targetPlugin(o, valueKey) {
+        return {
+            id: 'fxTarget',
+            afterDatasetsDraw: function (chart) {
+                const scale = chart.scales[valueKey], a = chart.chartArea;
+                if (!scale) return;
+                const p = scale.getPixelForValue(o.target);
+                const flat = valueKey === 'y';
+                if (!Number.isFinite(p) || p < (flat ? a.top : a.left) || p > (flat ? a.bottom : a.right)) return;
+                const c = chart.ctx;
+                c.save();
+                c.strokeStyle = chart.$ink || '#55655F';
+                c.setLineDash([5, 4]);
+                c.beginPath();
+                if (flat) { c.moveTo(a.left, p); c.lineTo(a.right, p); }
+                else { c.moveTo(p, a.top); c.lineTo(p, a.bottom); }
+                c.stroke();
+                c.restore();
+            }
+        };
+    }
+
+    function isDark(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        return 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 140;
+    }
+
+    // paints the background; on a dark colour, turns text and grid light
+    function backgroundPlugin(config, value) {
+        const fill = value === 'light' ? '#FFFFFF' : value === 'dark' ? '#14201C' : value;
+        const dark = isDark(fill);
+        if (dark) {
+            const ink = '#F1F7F4', soft = '#C3D2CC', line = 'rgba(255,255,255,0.14)';
+            const plugins = config.options.plugins;
+            if (plugins.title) plugins.title.color = ink;
+            if (plugins.legend) plugins.legend.labels = Object.assign({}, plugins.legend.labels, { color: soft });
+            Object.values(config.options.scales || {}).forEach(function (ax) {
+                ax.ticks = Object.assign({}, ax.ticks, { color: soft, backdropColor: 'transparent' });
+                ax.grid = Object.assign({}, ax.grid, { color: line });
+                if (ax.angleLines) ax.angleLines = Object.assign({}, ax.angleLines, { color: line });
+                if (ax.pointLabels) ax.pointLabels = Object.assign({}, ax.pointLabels, { color: soft });
+                if (ax.title) ax.title = Object.assign({}, ax.title, { color: soft });
+            });
+        }
+        return {
+            id: 'fxBackground',
+            beforeInit: function (chart) {
+                if (dark) { chart.$ink = '#F1F7F4'; chart.$soft = '#C3D2CC'; }
+            },
+            beforeDraw: function (chart) {
+                const c = chart.ctx;
+                c.save();
+                c.fillStyle = fill;
+                c.fillRect(0, 0, chart.width, chart.height);
+                c.restore();
+            }
+        };
+    }
+
     const ENT_OK = ['bar', 'hbar', 'stacked', 'combo', 'histogram', 'line', 'area', 'radar', 'pie', 'doughnut', 'scatter'];
     // fade / draw: Chart.js own animation is off (duration 0); this plugin redraws the chart each frame
     // with rising opacity (fade) or a left-to-right reveal (draw). Skips when animation === false
@@ -1056,7 +1116,7 @@ window.FluxionExtras = (function () {
                 }
             });
         }
-
+        
         // ---------- style options: bars, lines, slices, area, grid ----------
         if (ENT_OK.indexOf(type) !== -1) {
             config.data.datasets.forEach(function (ds) {
@@ -1092,7 +1152,28 @@ window.FluxionExtras = (function () {
                 if (ax.angleLines) ax.angleLines = Object.assign({}, ax.angleLines, { borderDash: dash });
             });
         }
-        
+
+        // ---------- colour by value (first series) ----------
+        const TARGET_OK = ['bar', 'hbar', 'histogram', 'combo', 'line', 'area', 'scatter'];
+        if (o.target !== undefined && TARGET_OK.indexOf(type) !== -1 && config.data.datasets[0]) {
+            const ds = config.data.datasets[0];
+            const above = o.color_above || '#1F9D6E', below = o.color_below || '#E5484D';
+            const pick = v => (v >= o.target ? above : below);
+            const values = ds.data.map(d => Number(d !== null && typeof d === 'object' ? d.y : d));
+            const colors = values.map(pick);
+            if ((ds.type || config.type) === 'bar') {
+                ds.backgroundColor = colors;
+                ds.hoverBackgroundColor = colors;
+            } else if (type === 'scatter') {
+                ds.backgroundColor = colors;
+                ds.pointHoverBackgroundColor = colors;
+            } else {
+                ds.pointBorderColor = colors;
+                ds.pointHoverBackgroundColor = colors;
+                ds.segment = { borderColor: c => pick(c.p1.parsed.y) };
+            }
+        }
+
         if (o.insight) {
             opt.layout = opt.layout || {};
             opt.layout.padding = Object.assign({}, opt.layout.padding, { bottom: 38 });
@@ -1108,6 +1189,11 @@ window.FluxionExtras = (function () {
         if (type === 'scatter' && o.gradient !== false) list.push(scatterGlowPlugin());
         if (o.zoom && ZOOM_OK.indexOf(type) !== -1) list.push(zoomPlugin());
         if (o.shadow && ENT_OK.indexOf(type) !== -1) list.push(shadowPlugin());
+        if (o.target !== undefined && TARGET_OK.indexOf(type) !== -1) list.push(targetPlugin(o, valueKey));
+        // gauge, funnel, box plot etc. draw their own dark text: no dark background for them
+        const DARK_OK = ENT_OK.concat(['waterfall', 'pareto', 'density']);
+        const darkFill = o.background && o.background !== 'light' && isDark(o.background === 'dark' ? '#14201C' : o.background);
+        if (o.background && (!darkFill || DARK_OK.indexOf(type) !== -1)) list.push(backgroundPlugin(config, o.background));
         list.push(hiResPlugin());
         if (entPlugin) list.push(entPlugin);
         config.plugins = (config.plugins || []).concat([resetPlugin], list);

@@ -52,6 +52,11 @@
     </div>
 
     <!-- Data Preview Section -->
+    <link rel="stylesheet" href="{% static 'css/data_sources.css' %}">
+    <div class="card" id="sheetImport"></div>
+    <div class="card" id="blendBox"></div>
+    <div class="card" id="dbBox"></div>
+
     <div class="card data-preview-card" id="dataPreview" style="display: none;">
         <div class="card-header">
             <h3 class="card-title" id="datasetTitle">
@@ -186,4 +191,7 @@
 
 {% block extra_js %}
 <script src="{% static 'js/dashboard.js' %}"></script>
+<script src="{% static 'js/sheets.js' %}"></script>
+<script src="{% static 'js/blend.js' %}?v=2"></script>
+<script src="{% static 'js/database.js' %}"></script>
 {% endblock %}

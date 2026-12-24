@@ -153,6 +153,10 @@
                     <select id="lbPScheme" class="form-select"></select>
                 </div>
                     <details class="ls-more">
+                        <summary>Style</summary>
+                        <div id="lbStyleBox"></div>
+                    </details>
+                    <details class="ls-more">
                         <summary>Title, size and points</summary>
                 <div class="control-group">
                     <label class="control-label" for="lbPTitle">Panel title (optional)</label>
@@ -227,7 +231,8 @@
 {% include 'partials/chart_scripts.html' %}
 <script src="{% static 'js/live_socket.js' %}"></script>
 <script src="{% static 'js/live_charts.js' %}"></script>
-<script src="{% static 'js/live_board.js' %}?v=5"></script>
+<script src="{% static 'js/live_options.js' %}"></script>
+<script src="{% static 'js/live_board.js' %}?v=6"></script>
 <script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/chart_anim_export.js' %}"></script>
 <script src="{% static 'js/live_board_export.js' %}"></script>

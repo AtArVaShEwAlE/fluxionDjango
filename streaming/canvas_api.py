@@ -13,6 +13,7 @@ from django.views.decorators.http import require_http_methods
 
 from datasets.models import Dataset
 
+from charts.options import clean_options
 from .models import LiveCanvas, LivePanel, LiveSource
 
 MAX_SOURCES_PER_USER = 20
@@ -30,7 +31,8 @@ CHART_TYPES = {
     'bar', 'hbar', 'radar', 'line', 'area', 'sparkline', 'pie', 'doughnut', 'funnel', 'waterfall',
     'pareto', 'histogram', 'density', 'boxplot', 'scatter', 'gauge', 'table',
 }                                                                   # same list as LiveCharts.SUPPORTED
-SCHEMES = {'default', 'blue', 'purple', 'rainbow', 'cbsafe'}
+SCHEMES = {'default', 'blue', 'purple', 'rainbow', 'cbsafe', 'ocean', 'sunset', 'pastel', 'mono',
+           'forest', 'earth', 'berry', 'corporate', 'neon', 'contrast'}      # chart_render.js
 CONTROL = re.compile(r'[\x00-\x1f\x7f]')
 
 
@@ -264,7 +266,7 @@ def _clean_panels(user, raw):
             'source': source, 'field': field, 'chart_type': chart_type, 'scheme': scheme,
             'title': _text(item, 'title', 'Panel title', 120, required=False),
             'max_points': _int(item, 'max_points', 'Max points', 5, 100, 20),
-            'options': _json_dict(item, 'options', 'Panel options'),
+            'options': clean_options(_json_dict(item, 'options', 'Panel options')),
             'grid_x': x, 'grid_w': w,
             'grid_y': _int(item, 'y', 'Grid y', 0, GRID_MAX_Y, 0),
             'grid_h': _int(item, 'h', 'Grid height', 1, GRID_MAX_H, 4),

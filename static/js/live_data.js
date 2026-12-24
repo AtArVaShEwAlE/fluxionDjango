@@ -481,6 +481,9 @@
         };
         controller.setType(typeSelect.value);
         controller.setScheme(schemeSelect.value);
+        const styleForm = window.LiveOptions.mount($('liveStyleBox'), options => controller.setOptions(options));
+        styleForm.setType(typeSelect.value);
+        typeSelect.addEventListener('change', () => styleForm.setType(typeSelect.value));
         controller.setMax(maxInput.value);
         controller.setSpeed(speedSelect.value);
         onSourceChange();

@@ -165,7 +165,7 @@ def group_live_board(request, group_id, item_id):
         # only what the page needs: never the source URL or dataset
         'sources': {str(p.source_id): p.source.name for p in panels},
         'panels': [{'source_id': p.source_id, 'field': p.field, 'chart_type': p.chart_type, 'scheme': p.scheme,
-                    'title': p.title, 'max_points': p.max_points, 'x': p.grid_x, 'y': p.grid_y,
+                    'title': p.title, 'max_points': p.max_points, 'options': p.options, 'x': p.grid_x, 'y': p.grid_y,
                     'w': p.grid_w, 'h': p.grid_h} for p in panels],
     }
     return render(request, 'group_live_board.html', {'group': mine.group, 'item': item, 'board_json': board,

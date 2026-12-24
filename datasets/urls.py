@@ -1,9 +1,13 @@
 from django.urls import path
-from . import views
+from . import blend, database, sheets, views
 
 urlpatterns = [
     path('dashboard', views.dashboard, name='dashboard'),
     path('upload', views.upload_file, name='upload'),
+    path('sheets', sheets.sheets, name='sheets'),
+    path('blend', blend.blend, name='blend'),
+    path('database-import', database.database_import, name='database_import'),
+    path('refresh-sheet/<int:dataset_id>', sheets.refresh_sheet, name='refresh_sheet'),
     path('clean-dataset/<int:dataset_id>', views.clean_dataset, name='clean_dataset'),
     path('download-dataset/<int:dataset_id>', views.download_dataset, name='download_dataset'),
     path('get-dataset-columns/<int:dataset_id>', views.get_dataset_columns, name='get_dataset_columns'),

@@ -8,6 +8,41 @@ let refreshing = false;
 let pending = false;        // a refresh was asked for while one was running
 let activeFilters = [];     // slicers: [{c, v} | {c, min, max}]
 let lastRefresh = 0;
+let cross = null;           // cross-filter: {c, value, chartId}, set by a click on a chart
+
+const CROSS_TYPES = ['bar', 'hbar', 'pie', 'doughnut', 'line', 'area', 'radar', 'funnel'];
+
+// The column a click on this tile filters by, or '' when clicks do nothing.
+function crossColumn(tile) {
+    const cfg = tile.spec.config || {};
+    const col = cfg.x_axis;
+    if (!col || !CROSS_TYPES.includes(tile.spec.chart_type) || (cfg.bucket && cfg.bucket !== 'none')) return '';
+    // public boards: the server accepts only the owner's filter columns
+    const isPublic = !String(tile.spec.data_url || '/chart-data/').startsWith('/chart-data/');
+    return !isPublic || (boardData.slicers || []).includes(col) ? col : '';
+}
+
+// Slicers plus the cross-filter. The clicked chart itself is not filtered by its own click.
+function filtersFor(tile) {
+    if (!cross || cross.chartId === tile.spec.chart_id) return activeFilters;
+    return [{ c: cross.c, v: [cross.value] }].concat(activeFilters.filter(f => f.c !== cross.c));
+}
+
+function setCross(next) {
+    cross = next;
+    let chip = document.getElementById('crossChip');
+    if (!chip) {
+        chip = document.createElement('button');
+        chip.type = 'button';
+        chip.id = 'crossChip';
+        chip.className = 'board-filter-clear';
+        chip.addEventListener('click', () => setCross(null));
+        document.getElementById('boardGrid').before(chip);
+    }
+    chip.hidden = !cross;
+    chip.textContent = cross ? `${cross.c}: ${cross.value}  \u00D7` : '';
+    refreshAll(false);
+}
 
 document.addEventListener('DOMContentLoaded', initBoard);
 
@@ -80,7 +115,8 @@ async function loadTile(tile, animate) {
     let result;
     try {
         const base = tile.spec.data_url || `/chart-data/${tile.spec.chart_id}`;
-        const response = await fetch(activeFilters.length ? base + '?f=' + encodeURIComponent(JSON.stringify(activeFilters)) : base);
+        const filters = filtersFor(tile);
+        const response = await fetch(filters.length ? base + '?f=' + encodeURIComponent(JSON.stringify(filters)) : base);
         result = await response.json();
         if (!response.ok || !result.success) {
             throw new Error(result.error || `Server error (${response.status})`);
@@ -99,6 +135,17 @@ async function loadTile(tile, animate) {
             chartTitle: tile.spec.title
         });
         if (!animate) config.options.animation = false;
+        const column = crossColumn(tile);
+        if (column) {
+            config.options.onHover = (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; };
+            config.options.onClick = (e, els, chart) => {
+                if (!els.length) return;
+                const value = String(chart.data.labels[els[0].index]);
+                if (value === 'Other') return;   // a group of small values, not a real one
+                const same = cross && cross.c === column && cross.value === value;
+                setCross(same ? null : { c: column, value: value, chartId: tile.spec.chart_id });
+            };
+        }
         if (tile.chart) tile.chart.destroy();
         tile.chart = new Chart(tile.canvas.getContext('2d'), config);
         showNote(tile, '');

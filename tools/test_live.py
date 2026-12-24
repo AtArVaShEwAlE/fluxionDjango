@@ -83,7 +83,7 @@ check('shapes smoke: box plot, 8 values', smoke.get('box'), {'labels': ['Last 8 
 check('shapes smoke: box plot, window of 5', smoke.get('window5'), {'labels': ['Last 5 values'], 'stats': [11, 12, 13, 14, 14], 'outliers': [[50]]})
 check('shapes smoke: table, newest first', smoke.get('table3'), {'labels': ['8', '7', '6'], 'cols': ['Label', 'Value'], 'label': ['L8', 'L7', 'L6'], 'value': [50, 11, 14]})
 
-check('consumers.py: row range', "row_from" in cons and "_row_range" in cons, True)
+check('consumers.py: row range', "row_from" in cons and "to_row_number" in cons, True)
 check('consumers.py: tells the browser when a stream ends', cons.count("'stream_finished'") >= 2, True)
 check('file_viewer.js works on the Live page', 'getViewFileDataset' in viewer, True)
 

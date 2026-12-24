@@ -122,3 +122,22 @@ body.page-app .customise-body > .btn {
         width: 100%;
     }
 }
+
+/* saved palettes and background picker */
+body.page-app .pal-row, body.page-app .pal-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+body.page-app .pal-row input, body.page-app #optBackgroundColor { width: 2.2rem; height: 2.2rem; padding: 0; border: 1px solid var(--pa-border); border-radius: 6px; background: none; cursor: pointer; }
+body.page-app #optBackgroundColor { margin-top: 0.4rem; }
+body.page-app #palName { margin-bottom: 0.4rem; }
+body.page-app .pal-item { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+body.page-app .pal-item span.pal-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.page-app .pal-swatch { display: inline-block; width: 0.7rem; height: 0.9rem; }
+body.page-app #customisePanel .opt-section { grid-column: 1 / -1; flex: 0 0 100%; width: 100%; column-span: all; }
+
+/* Customise panel: collapsible sections, controls in an even grid */
+body.page-app .opt-section { border: 1px solid var(--pa-border); border-radius: 8px; margin: 0 0 0.6rem; }
+body.page-app .opt-section > summary { cursor: pointer; padding: 0.65rem 0.9rem; font-weight: 600; }
+body.page-app .opt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem 1.25rem; align-items: start; padding: 0.25rem 0.9rem 1rem; }
+body.page-app .opt-grid > .opt-group { min-width: 0; margin: 0; }
+body.page-app .opt-grid > .opt-group:not([data-opt]):has(#optGradient) { display: contents; }
+body.page-app .opt-grid > .opt-group[data-opt="palettes"] { grid-column: span 2; }
+@media (max-width: 600px) { body.page-app .opt-grid > .opt-group[data-opt="palettes"] { grid-column: auto; } }

@@ -243,6 +243,12 @@
                             <option value="sunset">Sunset</option>
                             <option value="pastel">Pastel</option>
                             <option value="mono">Mono</option>
+                            <option value="forest">Forest</option>
+                            <option value="earth">Earth</option>
+                            <option value="berry">Berry</option>
+                            <option value="corporate">Corporate</option>
+                            <option value="neon">Neon</option>
+                            <option value="contrast">High contrast</option>
                         </select>
                     </div>
                 </div>
@@ -251,6 +257,9 @@
                 <details class="customise-panel" id="customisePanel">
                     <summary>Customise</summary>
                     <div class="customise-body">
+                        <details class="opt-section" open>
+                            <summary>Titles and labels</summary>
+                            <div class="opt-grid">
                         <div class="opt-group" data-opt="title">
                             <label class="opt-check"><input type="checkbox" id="optShowTitle"> Show title on chart</label>
                             <input type="text" id="optTitleText" class="form-input" maxlength="120" placeholder="Uses chart title">
@@ -277,58 +286,9 @@
                             <label for="optYTitle">Y-axis title</label>
                             <input type="text" id="optYTitle" class="form-input" maxlength="60">
                         </div>
-                        <div class="opt-group" data-opt="grid">
-                            <label class="opt-check"><input type="checkbox" id="optGrid" checked> Grid lines</label>
-                        </div>
-                        <div class="opt-group" data-opt="smooth">
-                            <label class="opt-check"><input type="checkbox" id="optSmooth" checked> Smooth curves</label>
-                        </div>
                         <div class="opt-group" data-opt="font">
                             <label for="optFontSize">Font size (10-24)</label>
                             <input type="number" id="optFontSize" class="form-input" min="10" max="24" placeholder="Auto">
-                        </div>
-                        <div class="opt-group" data-opt="colors">
-                            <label>Series colors</label>
-                            <div id="optColors"></div>
-                            <button type="button" class="btn-add-y" id="optColorsReset">Reset colors</button>
-                        </div>
-                        <div class="opt-group">
-                            <label class="opt-check" data-opt="vlabels"><input type="checkbox" id="optValueLabels"> Value labels</label>
-                            <label class="opt-check" data-opt="highlight"><input type="checkbox" id="optHighlight"> Highlight max / min</label>
-                            <label class="opt-check" data-opt="trend"><input type="checkbox" id="optTrend"> Trendline</label>
-                            <label class="opt-check" data-opt="log"><input type="checkbox" id="optLog"> Log scale</label>
-                        </div>
-                        <div class="opt-group" data-opt="reflines">
-                            <label>Reference lines</label>
-                            <label class="opt-check"><input type="checkbox" id="optRefAvg"> Average</label>
-                            <label class="opt-check"><input type="checkbox" id="optRefMin"> Minimum</label>
-                            <label class="opt-check"><input type="checkbox" id="optRefMax"> Maximum</label>
-                        </div>
-                        <div class="opt-group" data-opt="sort">
-                            <label for="optSort">Sort</label>
-                            <select id="optSort" class="form-select">
-                                <option value="">As in data</option>
-                                <option value="desc">High to low</option>
-                                <option value="asc">Low to high</option>
-                            </select>
-                        </div>
-                        <div class="opt-group" data-opt="topn">
-                            <label for="optTopN">Show top (3-20)</label>
-                            <input type="number" id="optTopN" class="form-input" min="3" max="20" placeholder="All">
-                        </div>
-                        <div class="opt-group" data-opt="lastn">
-                            <label for="optLastN">Show last points (3-200)</label>
-                            <input type="number" id="optLastN" class="form-input" min="3" max="200" placeholder="All">
-                        </div>
-                        <div class="opt-group" data-opt="rows">
-                            <label for="optRowFrom">Rows from / to (row numbers)</label>
-                            <input type="number" id="optRowFrom" class="form-input" min="1" step="1" placeholder="First row">
-                            <input type="number" id="optRowTo" class="form-input" min="1" step="1" placeholder="Last row" style="margin-top: 0.4rem;">
-                        </div>
-                        <div class="opt-group" data-opt="xrange">
-                            <label for="optXMin">Value range (min / max)</label>
-                            <input type="number" id="optXMin" class="form-input" step="any" placeholder="Min">
-                            <input type="number" id="optXMax" class="form-input" step="any" placeholder="Max" style="margin-top: 0.4rem;">
                         </div>
                         <div class="opt-group">
                             <label for="optNumFormat">Number format</label>
@@ -342,6 +302,51 @@
                                 <option value="gbp">Pound</option>
                             </select>
                         </div>
+                            </div>
+                        </details>
+                        <details class="opt-section" open>
+                            <summary>Colours</summary>
+                            <div class="opt-grid">
+                        <div class="opt-group" data-opt="background">
+                            <label for="optBackground">Chart background</label>
+                            <select id="optBackground" class="form-select">
+                                <option value="">None (default)</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="custom">Custom colour</option>
+                            </select>
+                            <input type="color" id="optBackgroundColor" aria-label="Background colour">
+                        </div>
+                        <div class="opt-group" data-opt="colors">
+                            <label>Series colors</label>
+                            <div id="optColors"></div>
+                            <button type="button" class="btn-add-y" id="optColorsReset">Reset colors</button>
+                        </div>
+                        <div class="opt-group" data-opt="target">
+                            <label for="optTarget">Colour by target value</label>
+                            <input type="number" id="optTarget" class="form-input" step="any" placeholder="No target">
+                            <div class="opt-color-row"><input type="color" id="optColorAbove" aria-label="Colour at or above target"><span>At or above target</span></div>
+                            <div class="opt-color-row"><input type="color" id="optColorBelow" aria-label="Colour below target"><span>Below target</span></div>
+                        </div>
+                        <div class="opt-group" data-opt="palettes">
+                            <label for="palName">My palettes</label>
+                            <div class="pal-row" id="palEditor"></div>
+                            <div class="pal-actions">
+                                <button type="button" class="btn btn-secondary btn-sm" id="palAdd">Add colour</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="palRemove">Remove colour</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="palApply">Use on chart</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="palClear">Clear from chart</button>
+                            </div>
+                            <input type="text" id="palName" class="form-input" maxlength="40" placeholder="Palette name">
+                            <button type="button" class="btn btn-secondary btn-sm" id="palSave">Save palette</button>
+                            <div id="palList"></div>
+                            <p id="palMessage" role="status"></p>
+                        </div>
+                            </div>
+                        </details>
+                        <details class="opt-section">
+                            <summary>Style</summary>
+                            <div class="opt-grid">
                         <div class="opt-group">
                             <label class="opt-check" data-opt="gradient"><input type="checkbox" id="optGradient" checked> Gradient fill</label>
                             <label class="opt-check"><input type="checkbox" id="optAnimate" checked> Animation</label>
@@ -418,7 +423,6 @@
                                 <label for="optAreaOpacity">Area opacity % (5-100)</label>
                                 <input type="number" id="optAreaOpacity" class="form-input" min="5" max="100" placeholder="Default">
                             </div>
-                            
                             <label class="opt-check" data-opt="shadow"><input type="checkbox" id="optShadow"> Soft shadow</label>
                             <label class="opt-check" data-opt="axis2"><input type="checkbox" id="optAxis2"> Second Y axis for lines</label>
                             <label class="opt-check" data-opt="total"><input type="checkbox" id="optTotal"> Centre total</label>
@@ -428,6 +432,62 @@
                             <label class="opt-check" data-opt="spark3"><input type="checkbox" id="optSparkMinMax"> Mark highest and lowest</label>
                             <label class="opt-check"><input type="checkbox" id="optInsight"> Insight caption</label>
                         </div>
+                            </div>
+                        </details>
+                        <details class="opt-section">
+                            <summary>Lines and markers</summary>
+                            <div class="opt-grid">
+                        <div class="opt-group" data-opt="grid">
+                            <label class="opt-check"><input type="checkbox" id="optGrid" checked> Grid lines</label>
+                        </div>
+                        <div class="opt-group" data-opt="smooth">
+                            <label class="opt-check"><input type="checkbox" id="optSmooth" checked> Smooth curves</label>
+                        </div>
+                        <div class="opt-group">
+                            <label class="opt-check" data-opt="vlabels"><input type="checkbox" id="optValueLabels"> Value labels</label>
+                            <label class="opt-check" data-opt="highlight"><input type="checkbox" id="optHighlight"> Highlight max / min</label>
+                            <label class="opt-check" data-opt="trend"><input type="checkbox" id="optTrend"> Trendline</label>
+                            <label class="opt-check" data-opt="log"><input type="checkbox" id="optLog"> Log scale</label>
+                        </div>
+                        <div class="opt-group" data-opt="reflines">
+                            <label>Reference lines</label>
+                            <label class="opt-check"><input type="checkbox" id="optRefAvg"> Average</label>
+                            <label class="opt-check"><input type="checkbox" id="optRefMin"> Minimum</label>
+                            <label class="opt-check"><input type="checkbox" id="optRefMax"> Maximum</label>
+                        </div>
+                            </div>
+                        </details>
+                        <details class="opt-section">
+                            <summary>Data</summary>
+                            <div class="opt-grid">
+                        <div class="opt-group" data-opt="sort">
+                            <label for="optSort">Sort</label>
+                            <select id="optSort" class="form-select">
+                                <option value="">As in data</option>
+                                <option value="desc">High to low</option>
+                                <option value="asc">Low to high</option>
+                            </select>
+                        </div>
+                        <div class="opt-group" data-opt="topn">
+                            <label for="optTopN">Show top (3-20)</label>
+                            <input type="number" id="optTopN" class="form-input" min="3" max="20" placeholder="All">
+                        </div>
+                        <div class="opt-group" data-opt="lastn">
+                            <label for="optLastN">Show last points (3-200)</label>
+                            <input type="number" id="optLastN" class="form-input" min="3" max="200" placeholder="All">
+                        </div>
+                        <div class="opt-group" data-opt="rows">
+                            <label for="optRowFrom">Rows from / to (row numbers)</label>
+                            <input type="number" id="optRowFrom" class="form-input" min="1" step="1" placeholder="First row">
+                            <input type="number" id="optRowTo" class="form-input" min="1" step="1" placeholder="Last row" style="margin-top: 0.4rem;">
+                        </div>
+                        <div class="opt-group" data-opt="xrange">
+                            <label for="optXMin">Value range (min / max)</label>
+                            <input type="number" id="optXMin" class="form-input" step="any" placeholder="Min">
+                            <input type="number" id="optXMax" class="form-input" step="any" placeholder="Max" style="margin-top: 0.4rem;">
+                        </div>
+                            </div>
+                        </details>
                         <button type="button" class="btn btn-secondary btn-block btn-sm" id="optReset">Reset customisation</button>
                     </div>
                 </details>
@@ -481,14 +541,15 @@
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/create_chart.css' %}">
 <link rel="stylesheet" href="{% static 'css/file_viewer.css' %}">
-<link rel="stylesheet" href="{% static 'css/chart_options.css' %}">
+<link rel="stylesheet" href="{% static 'css/chart_options.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/studio.css' %}">
 <link rel="stylesheet" href="{% static 'css/create_chart_studio.css' %}">
 {% endblock %}
 
 {% block extra_js %}
 {% include 'partials/chart_scripts.html' %}
-<script src="{% static 'js/chart_options.js' %}"></script>
+<script src="{% static 'js/chart_options.js' %}?v=3"></script>
+<script src="{% static 'js/chart_palettes.js' %}?v=3"></script>
 <script src="{% static 'js/chart_guide.js' %}"></script>
 <script src="{% static 'js/file_viewer.js' %}"></script>
 <script src="{% static 'js/create_chart_studio.js' %}"></script>

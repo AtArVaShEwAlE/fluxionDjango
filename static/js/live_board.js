@@ -10,7 +10,8 @@
         histogram: 'Histogram', density: 'Density', boxplot: 'Box plot', scatter: 'Scatter', gauge: 'Gauge', table: 'Table'
     };
     const SCHEMES = [['default', 'Default green'], ['blue', 'Blue tones'], ['purple', 'Purple tones'],
-                     ['rainbow', 'Rainbow'], ['cbsafe', 'Colour-blind safe']];
+                     ['rainbow', 'Rainbow'], ['cbsafe', 'Colour-blind safe'], ['ocean', 'Ocean'], ['sunset', 'Sunset'], ['pastel', 'Pastel'], ['mono', 'Mono'],
+        ['forest', 'Forest'], ['earth', 'Earth'], ['berry', 'Berry'], ['corporate', 'Corporate'], ['neon', 'Neon'], ['contrast', 'High contrast']];
     const WIDTHS = [[3, 'Quarter'], [4, 'Third'], [6, 'Half'], [8, 'Two thirds'], [12, 'Full width']];
     const HEIGHTS = [[3, 'Short'], [4, 'Medium'], [5, 'Tall'], [6, 'Taller']];
     const MAX_FIELDS = 8;
@@ -172,6 +173,7 @@
         const ctl = window.LiveCharts.create(card.querySelector('canvas'));
         ctl.setType(p.chart_type);
         ctl.setScheme(p.scheme);
+        ctl.setOptions(p.options);
         ctl.setMax(p.max_points);
         ctl.setSpeed(500);
         return ctl;
@@ -428,12 +430,16 @@
 
     function resetPanelForm() {
         state.editPanel = -1;
+        styleForm.set({});
+        styleForm.setType($('lbPType').value);
         $('lbPAdd').textContent = 'Add panel';
         $('lbPCancel').hidden = true;
         $('lbPTitle').value = '';
         $('lbPMax').value = 20;
         say('lbPMsg', '');
     }
+
+    let styleForm = null;   // the Style controls of the panel form (live_options.js)
 
     function ensureOption(select, value, unit) {
         const v = String(value);
@@ -448,6 +454,8 @@
         fillPanelFields(p.field);
         $('lbPType').value = p.chart_type;
         $('lbPScheme').value = p.scheme;
+        styleForm.set(p.options);
+        styleForm.setType(p.chart_type);
         $('lbPTitle').value = p.title;
         ensureOption($('lbPW'), p.w, 'columns');
         ensureOption($('lbPH'), p.h, 'rows');
@@ -484,7 +492,7 @@
         if (!(max >= 5 && max <= 100)) { say('lbPMsg', 'Points shown must be 5 to 100.', true); return; }
         if (state.editPanel === -1 && state.canvas.panels.length >= 12) { say('lbPMsg', 'A board holds at most 12 panels.', true); return; }
         const panel = {
-            source_id: sourceId, field: field, chart_type: $('lbPType').value, scheme: $('lbPScheme').value,
+            source_id: sourceId, field: field, chart_type: $('lbPType').value, scheme: $('lbPScheme').value, options: styleForm.get(),
             title: $('lbPTitle').value.trim(), max_points: max, w: Number($('lbPW').value), h: Number($('lbPH').value), x: 0, y: 0
         };
         const sources = usedSourceIds();
@@ -509,12 +517,14 @@
                    && old.chart_type === panel.chart_type && old.max_points === panel.max_points) {
             old.title = panel.title;                      // look only: same chart object, points stay
             old.scheme = panel.scheme;
+            old.options = panel.options;
             old.w = panel.w;
             old.h = panel.h;
             resetPanelForm();
             layout(state.canvas.panels);
             grid.children[index].querySelector('.lb-panel-title').textContent = panelTitle(old);
             state.controllers[index].setScheme(old.scheme);
+            state.controllers[index].setOptions(old.options);
         } else {                                          // data changed: rebuild this one panel only
             if (state.controllers[index]) state.controllers[index].clear();
             state.canvas.panels[index] = panel;
@@ -570,7 +580,7 @@
             id: data.canvas.id, title: data.canvas.title,
             panels: data.canvas.panels.map(function (p) {
                 return { source_id: p.source_id, field: p.field, chart_type: p.chart_type, scheme: p.scheme, title: p.title,
-                         max_points: p.max_points, w: p.w, h: p.h, x: p.x, y: p.y };
+                         max_points: p.max_points, options: p.options, w: p.w, h: p.h, x: p.x, y: p.y };
             })
         };
         state.runs = {};
@@ -588,7 +598,7 @@
         try {
             const body = { title: title, panels: state.canvas.panels.map(function (p) {
                 return { source_id: p.source_id, field: p.field, chart_type: p.chart_type, scheme: p.scheme, title: p.title,
-                         max_points: p.max_points, x: p.x, y: p.y, w: p.w, h: p.h };
+                         max_points: p.max_points, options: p.options, x: p.x, y: p.y, w: p.w, h: p.h };
             }) };
             if (state.canvas.id !== null) body.id = state.canvas.id;
             const data = await api('/live-canvas-save', 'POST', body);
@@ -743,6 +753,9 @@
             groups.append(og);
         });
         fill($('lbPScheme'), SCHEMES);
+        styleForm = window.LiveOptions.mount($('lbStyleBox'));
+        styleForm.setType(groups.value);
+        groups.addEventListener('change', function () { styleForm.setType(groups.value); });
         fill($('lbPW'), WIDTHS, 6);
         fill($('lbPH'), HEIGHTS, 4);
 

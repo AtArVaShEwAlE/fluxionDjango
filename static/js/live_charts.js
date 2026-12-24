@@ -191,7 +191,7 @@ window.LiveCharts = (function () {
                 if (v === null || v === undefined) return;
                 const p = meta.data[last].getProps(['x', 'y'], true);
                 if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
-                const color = FC().getColors(1, ctl.scheme)[0];
+                const color = (ctl.options.series_colors || FC().getColors(1, ctl.scheme))[0];
                 const ctx = chart.ctx;
                 ctx.save();
                 ctx.fillStyle = color + '38';
@@ -232,7 +232,7 @@ window.LiveCharts = (function () {
 
     // ---------- controller ----------
     function create(canvas) {
-        const ctl = { type: 'line', scheme: 'default', speed: 750, max: 20, points: [], chart: null,
+        const ctl = { type: 'line', scheme: 'default', speed: 750, max: 20, points: [], chart: null, options: {},
                       builtType: null, peak: 0, floor: 0, gaugeMax: 0, seen: 0, dpr: 0 };
 
         function animation(on) {
@@ -242,13 +242,15 @@ window.LiveCharts = (function () {
 
         function build() {
             const result = shape(ctl.type, ctl.points, ctl);
-            const cfg = FC().buildConfig(result, ctl.type, ctl.scheme, { maintainAspectRatio: false, options: { animate: false } });
+            const cfg = FC().buildConfig(result, ctl.type, ctl.scheme, { maintainAspectRatio: false,
+                options: Object.assign({}, ctl.options, { animate: false }) });
             if (ctl.dpr) cfg.options.devicePixelRatio = ctl.dpr;
             const key = ctl.type === 'hbar' ? 'x' : 'y';
             if (FIXED_AXIS.indexOf(ctl.type) !== -1 && cfg.options.scales && cfg.options.scales[key]) {
                 const sc = cfg.options.scales[key];
                 delete sc.suggestedMax;
-                sc.max = niceMax(ctl.peak);
+                // keep the target line inside the plot
+                sc.max = niceMax(Math.max(ctl.peak, ctl.options.target || 0));
                 sc.min = ctl.floor < 0 ? -niceMax(-ctl.floor) : 0;
             }
             return cfg;
@@ -266,6 +268,8 @@ window.LiveCharts = (function () {
                     target.data = d.data;
                     if (Array.isArray(d.backgroundColor)) target.backgroundColor = d.backgroundColor;
                     if (Array.isArray(d.borderColor)) target.borderColor = d.borderColor;
+                    if (Array.isArray(d.pointBorderColor)) target.pointBorderColor = d.pointBorderColor;
+                    if (Array.isArray(d.pointHoverBackgroundColor)) target.pointHoverBackgroundColor = d.pointHoverBackgroundColor;
                 });
                 ['x', 'y'].forEach(function (k) {
                     const from = cfg.options.scales && cfg.options.scales[k];
@@ -307,6 +311,12 @@ window.LiveCharts = (function () {
             setScheme: function (scheme) {
                 ctl.scheme = scheme;
                 ctl.builtType = null;   // colours changed: rebuild once
+                if (ctl.points.length) render(false, true);
+            },
+            // style options (live_options.js), same names as saved charts
+            setOptions: function (options) {
+                ctl.options = Object.assign({}, options);
+                ctl.builtType = null;
                 if (ctl.points.length) render(false, true);
             },
             setMax: function (n) {

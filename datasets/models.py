@@ -19,6 +19,7 @@ class Dataset(models.Model):
     preview_data = models.JSONField(default=list)          # first 10 rows
     column_stats = models.JSONField(default=dict, blank=True)
     upload_date = models.DateTimeField(auto_now_add=True)
+    source_url = models.CharField(max_length=500, blank=True, default='')   # Google Sheet link
 
     class Meta:
         ordering = ['-upload_date']

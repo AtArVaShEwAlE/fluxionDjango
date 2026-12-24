@@ -150,6 +150,9 @@ window.FluxionOptionsPanel = (function () {
         show('holesize', type === 'doughnut');
         show('slicegap', round);
         show('areaopacity', type === 'area' || type === 'radar');
+        show('background', !TABLES.includes(type) && type !== 'sparkline');
+        show('target', ['bar', 'hbar', 'histogram', 'combo', 'line', 'area', 'scatter'].indexOf(type) !== -1);
+        show('palettes', !TABLES.includes(type));
     }
 
     function syncControls() {
@@ -185,6 +188,13 @@ window.FluxionOptionsPanel = (function () {
         $('optLineStyle').value = state.line_style || '';
         $('optGridStyle').value = state.grid_style || '';
         NUMS.forEach(n => { $(n[0]).value = state[n[1]] === undefined ? '' : state[n[1]]; });
+        const bg = state.background || '';
+        $('optBackground').value = bg.charAt(0) === '#' ? 'custom' : bg;
+        $('optBackgroundColor').value = bg.charAt(0) === '#' ? bg : '#ffffff';
+        $('optBackgroundColor').style.display = bg.charAt(0) === '#' ? '' : 'none';
+        $('optTarget').value = state.target === undefined ? '' : state.target;
+        $('optColorAbove').value = state.color_above || '#1f9d6e';
+        $('optColorBelow').value = state.color_below || '#e5484d';
         $('optAxis2').checked = state.second_axis === true;
         $('optTotal').checked = state.center_total === true;
         $('optInsight').checked = state.insight === true;
@@ -288,6 +298,16 @@ window.FluxionOptionsPanel = (function () {
             listen(n[0], 'input', () => readInt(n[0], n[1], n[2], n[3], false));
             listen(n[0], 'change', () => readInt(n[0], n[1], n[2], n[3], true));
         });
+        const readBackground = () => {
+            const v = $('optBackground').value;
+            $('optBackgroundColor').style.display = v === 'custom' ? '' : 'none';
+            setOrDelete('background', v === 'custom' ? $('optBackgroundColor').value : v);
+        };
+        listen('optBackground', 'change', readBackground);
+        listen('optBackgroundColor', 'input', readBackground);
+        listen('optTarget', 'input', () => readRange('optTarget', 'target'));
+        listen('optColorAbove', 'input', e => { state.color_above = e.target.value; });
+        listen('optColorBelow', 'input', e => { state.color_below = e.target.value; });
         document.querySelectorAll('#customisePanel [data-look]').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 const look = LOOKS[btn.getAttribute('data-look')] || {};
@@ -360,5 +380,15 @@ window.FluxionOptionsPanel = (function () {
         return copy(state);
     }
 
-    return { init: init, load: load, refresh: refresh, get: get };
+    // used by the saved palettes (chart_palettes.js); empty list = back to the scheme
+    function setColors(list) {
+        if (list && list.length) state.series_colors = list.slice(0, MAX_COLORS);
+        else delete state.series_colors;
+        if (!ready) return;
+        colorSig = sig();
+        renderColors();
+        changed();
+    }
+
+    return { init: init, load: load, refresh: refresh, get: get, setColors: setColors };
 })();

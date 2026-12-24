@@ -73,6 +73,13 @@ def _legend(value):
     return out or None
 
 
+def _background(value):
+    """'light', 'dark' or #RRGGBB."""
+    if isinstance(value, str) and (value in ('light', 'dark') or HEX_COLOR.match(value)):
+        return value
+    return None
+
+
 def clean_options(raw):
     if not isinstance(raw, dict):
         return {}
@@ -132,6 +139,17 @@ def clean_options(raw):
         if isinstance(value, float) and value.is_integer():
             value = int(value)
         if isinstance(value, int) and not isinstance(value, bool) and lo <= value <= hi:
+            out[key] = value
+    background = _background(raw.get('background'))
+    if background:
+        out['background'] = background
+    target = raw.get('target')
+    if (isinstance(target, (int, float)) and not isinstance(target, bool)
+            and abs(target) <= 1e15 and math.isfinite(target)):
+        out['target'] = float(target)
+    for key in ('color_above', 'color_below'):
+        value = raw.get(key)
+        if isinstance(value, str) and HEX_COLOR.match(value):
             out[key] = value
     colors = _colors(raw.get('series_colors'))
     if colors:
