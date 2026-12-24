@@ -27,6 +27,10 @@ window.FluxionOptionsPanel = (function () {
         bold: { bar_radius: 0, line_width: 5, point_style: 'rect', gradient: false, font_size: 14 }
     };
     const MAX_COLORS = 10;
+    // number boxes: [input id, option key, min, max]
+    const NUMS = [['optBarWidth', 'bar_width', 10, 100], ['optBarGap', 'bar_gap', 0, 80],
+        ['optHoleSize', 'hole_size', 0, 85], ['optSliceGap', 'slice_gap', 0, 20],
+        ['optAreaOpacity', 'area_opacity', 5, 100]];
 
     let state = {}; 
     let cfg = null;
@@ -139,6 +143,13 @@ window.FluxionOptionsPanel = (function () {
         show('linewidth', LINE_T.indexOf(type) !== -1);
         show('pointstyle', LINE_T.indexOf(type) !== -1);
         show('shadow', ENT_OK.indexOf(type) !== -1);
+        show('linestyle', ['line', 'area', 'combo', 'radar'].indexOf(type) !== -1);
+        show('gridstyle', !round && !TABLES.includes(type) && type !== 'sparkline');
+        show('barwidth', BAR_T.indexOf(type) !== -1);
+        show('bargap', BAR_T.indexOf(type) !== -1);
+        show('holesize', type === 'doughnut');
+        show('slicegap', round);
+        show('areaopacity', type === 'area' || type === 'radar');
     }
 
     function syncControls() {
@@ -171,6 +182,9 @@ window.FluxionOptionsPanel = (function () {
         $('optLineWidth').value = state.line_width === undefined ? '' : state.line_width;
         $('optPointStyle').value = state.point_style || '';
         $('optShadow').checked = state.shadow === true;
+        $('optLineStyle').value = state.line_style || '';
+        $('optGridStyle').value = state.grid_style || '';
+        NUMS.forEach(n => { $(n[0]).value = state[n[1]] === undefined ? '' : state[n[1]]; });
         $('optAxis2').checked = state.second_axis === true;
         $('optTotal').checked = state.center_total === true;
         $('optInsight').checked = state.insight === true;
@@ -268,6 +282,12 @@ window.FluxionOptionsPanel = (function () {
         listen('optBarRadius', 'change', () => readInt('optBarRadius', 'bar_radius', 0, 20, true));
         listen('optLineWidth', 'input', () => readInt('optLineWidth', 'line_width', 1, 6, false));
         listen('optLineWidth', 'change', () => readInt('optLineWidth', 'line_width', 1, 6, true));
+        listen('optLineStyle', 'change', e => setOrDelete('line_style', e.target.value));
+        listen('optGridStyle', 'change', e => setOrDelete('grid_style', e.target.value));
+        NUMS.forEach(n => {
+            listen(n[0], 'input', () => readInt(n[0], n[1], n[2], n[3], false));
+            listen(n[0], 'change', () => readInt(n[0], n[1], n[2], n[3], true));
+        });
         document.querySelectorAll('#customisePanel [data-look]').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 const look = LOOKS[btn.getAttribute('data-look')] || {};

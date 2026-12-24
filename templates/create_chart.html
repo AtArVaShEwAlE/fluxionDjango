@@ -381,6 +381,44 @@
                                     <option value="none">None</option>
                                 </select>
                             </div>
+                            <div class="opt-entrance" data-opt="linestyle">
+                                <label for="optLineStyle">Line style</label>
+                                <select id="optLineStyle" class="form-select">
+                                    <option value="">Solid (default)</option>
+                                    <option value="dashed">Dashed</option>
+                                    <option value="dotted">Dotted</option>
+                                    <option value="stepped">Stepped</option>
+                                </select>
+                            </div>
+                            <div class="opt-entrance" data-opt="gridstyle">
+                                <label for="optGridStyle">Grid style</label>
+                                <select id="optGridStyle" class="form-select">
+                                    <option value="">Solid (default)</option>
+                                    <option value="dashed">Dashed</option>
+                                    <option value="dotted">Dotted</option>
+                                </select>
+                            </div>
+                            <div class="opt-entrance" data-opt="barwidth">
+                                <label for="optBarWidth">Bar width % (10-100)</label>
+                                <input type="number" id="optBarWidth" class="form-input" min="10" max="100" placeholder="Default">
+                            </div>
+                            <div class="opt-entrance" data-opt="bargap">
+                                <label for="optBarGap">Space between groups % (0-80)</label>
+                                <input type="number" id="optBarGap" class="form-input" min="0" max="80" placeholder="Default">
+                            </div>
+                            <div class="opt-entrance" data-opt="holesize">
+                                <label for="optHoleSize">Hole size % (0-85)</label>
+                                <input type="number" id="optHoleSize" class="form-input" min="0" max="85" placeholder="Default">
+                            </div>
+                            <div class="opt-entrance" data-opt="slicegap">
+                                <label for="optSliceGap">Space between slices (0-20)</label>
+                                <input type="number" id="optSliceGap" class="form-input" min="0" max="20" placeholder="Default">
+                            </div>
+                            <div class="opt-entrance" data-opt="areaopacity">
+                                <label for="optAreaOpacity">Area opacity % (5-100)</label>
+                                <input type="number" id="optAreaOpacity" class="form-input" min="5" max="100" placeholder="Default">
+                            </div>
+                            
                             <label class="opt-check" data-opt="shadow"><input type="checkbox" id="optShadow"> Soft shadow</label>
                             <label class="opt-check" data-opt="axis2"><input type="checkbox" id="optAxis2"> Second Y axis for lines</label>
                             <label class="opt-check" data-opt="total"><input type="checkbox" id="optTotal"> Centre total</label>

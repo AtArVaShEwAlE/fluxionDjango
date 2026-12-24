@@ -1056,6 +1056,42 @@ window.FluxionExtras = (function () {
                 }
             });
         }
+
+        // ---------- style options: bars, lines, slices, area, grid ----------
+        if (ENT_OK.indexOf(type) !== -1) {
+            config.data.datasets.forEach(function (ds) {
+                const kind = ds.type || config.type;
+                if (kind === 'bar') {
+                    if (o.bar_width !== undefined) ds.barPercentage = o.bar_width / 100;
+                    if (o.bar_gap !== undefined) ds.categoryPercentage = 1 - o.bar_gap / 100;
+                }
+                if ((kind === 'line' || kind === 'radar') && o.line_style) {
+                    if (o.line_style === 'dashed') ds.borderDash = [8, 6];
+                    else if (o.line_style === 'dotted') ds.borderDash = [1, 6];
+                    else if (kind === 'line') { ds.stepped = 'before'; ds.tension = 0; delete ds.cubicInterpolationMode; }
+                }
+                if (o.area_opacity !== undefined && (type === 'area' || type === 'radar')) {
+                    const c = ds.borderColor, a = o.area_opacity / 100;
+                    ds.backgroundColor = (type === 'radar' || o.gradient === false) ? alpha(c, a) : function (ctx) {
+                        const area = ctx.chart && ctx.chart.chartArea;
+                        if (!area || !Number.isFinite(area.bottom)) return alpha(c, a);
+                        const g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+                        g.addColorStop(0, alpha(c, a));
+                        g.addColorStop(1, alpha(c, a * 0.05));
+                        return g;
+                    };
+                }
+                if (round && o.slice_gap !== undefined) ds.spacing = o.slice_gap;
+            });
+        }
+        if (type === 'doughnut' && o.hole_size !== undefined) opt.cutout = o.hole_size + '%';
+        if (o.grid_style) {
+            const dash = o.grid_style === 'dashed' ? [6, 5] : [2, 4];
+            Object.values(scales).forEach(function (ax) {
+                ax.border = Object.assign({}, ax.border, { dash: dash });
+                if (ax.angleLines) ax.angleLines = Object.assign({}, ax.angleLines, { borderDash: dash });
+            });
+        }
         
         if (o.insight) {
             opt.layout = opt.layout || {};

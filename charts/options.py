@@ -28,6 +28,8 @@ MIN_RADIUS = 0
 MAX_RADIUS = 20
 MIN_LINE = 1
 MAX_LINE = 6
+LINE_STYLES = ('dashed', 'dotted', 'stepped')
+GRID_STYLES = ('dashed', 'dotted')
 
 def _text(value, limit):
     """Stripped string, or None if not a string / empty / too long."""
@@ -96,7 +98,8 @@ def clean_options(raw):
             and all(isinstance(r, str) and r in REF_LINES for r in refs)):
         out['ref_lines'] = [r for r in REF_LINES if r in refs]
     for key, allowed in (('sort', SORTS), ('number_format', NUMBER_FORMATS),
-                         ('entrance', ENTRANCES), ('point_style', POINT_STYLES)):
+                         ('entrance', ENTRANCES), ('point_style', POINT_STYLES),
+                         ('line_style', LINE_STYLES), ('grid_style', GRID_STYLES)):
         value = raw.get(key)
         if isinstance(value, str) and value in allowed:
             out[key] = value
@@ -122,7 +125,9 @@ def clean_options(raw):
         value = raw.get(key)
         if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and abs(value) <= 1e15:
             out[key] = float(value)
-    for key, lo, hi in (('bar_radius', MIN_RADIUS, MAX_RADIUS), ('line_width', MIN_LINE, MAX_LINE)):
+    for key, lo, hi in (('bar_radius', MIN_RADIUS, MAX_RADIUS), ('line_width', MIN_LINE, MAX_LINE),
+                        ('bar_width', 10, 100), ('bar_gap', 0, 80), ('hole_size', 0, 85),
+                        ('slice_gap', 0, 20), ('area_opacity', 5, 100)):
         value = raw.get(key)
         if isinstance(value, float) and value.is_integer():
             value = int(value)
