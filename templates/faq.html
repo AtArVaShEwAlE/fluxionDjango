@@ -53,6 +53,27 @@
             </div>
         </details>
 
+        <details class="faq-item" data-cat="start">
+            <summary>Can I import a Google Sheet?</summary>
+            <div class="faq-answer">
+                <p>Yes. Set the sheet to "Anyone with the link can view", paste the link on the Dashboard or the Live page, and import it. Press Refresh to get new data; it does not update by itself.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="start">
+            <summary>Can I connect a database?</summary>
+            <div class="faq-answer">
+                <p>You can copy one table from a hosted PostgreSQL or MySQL server that accepts TLS connections. Use a read-only user. The password is not saved, and local or private network addresses are refused. The limit is 200,000 rows and 16 MB.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="start">
+            <summary>Can I combine two datasets?</summary>
+            <div class="faq-answer">
+                <p>Yes. Under Blend data, pick two datasets and a key column in each. The result is saved as a new dataset and does not change when the sources change.</p>
+            </div>
+        </details>
+
         <details class="faq-item" data-cat="charts">
             <summary>How do I create a chart?</summary>
             <div class="faq-answer">
@@ -85,6 +106,20 @@
             <summary>Can I filter a board?</summary>
             <div class="faq-answer">
                 <p>Yes. When you create or edit a board, pick up to 3 columns as slicers. People viewing the board choose values for a text column, or a minimum and maximum for a number column, and every chart on the board updates. This works on shared boards too. The choice is not saved, so a reload clears it. A chart whose dataset has no such column ignores the filter. Viewers can see the values in your slicer columns.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="charts">
+            <summary>What is cross-filtering?</summary>
+            <div class="faq-answer">
+                <p>Click a bar, slice or point on a board and the other charts with the same column show only that value. Click it again, or the filter chip, to clear it. On public boards it works only for the slicer columns the owner allowed.</p>
+            </div>
+        </details>
+
+        <details class="faq-item" data-cat="charts">
+            <summary>Can I change how a chart looks?</summary>
+            <div class="faq-answer">
+                <p>Yes. The Customise panel has line, grid, bar and slice styles, a chart background, colours by target value and your own saved palettes. Live charts have a Style section with most of the same options.</p>
             </div>
         </details>
 
