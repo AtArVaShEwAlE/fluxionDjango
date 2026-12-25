@@ -69,9 +69,10 @@ def _store(body, filename):
         if df.empty:
             raise ValueError('The sheet is empty.')
         info = analyze_dataframe(df)
-    except Exception as error:
+    except Exception:
         os.remove(temp)
-        raise ValueError(f'Could not read the sheet: {error}')
+        logger.exception('Could not read an imported table')
+        raise ValueError('Could not read the data. Check that it has a header row and data rows.')
     os.replace(temp, path)
     return df, info
 

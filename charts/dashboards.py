@@ -151,7 +151,7 @@ def save_board(request):
         )
     except Exception as e:
         logger.exception('Error saving board')
-        return JsonResponse({'success': False, 'error': f'Error saving board: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error saving board.'}, status=500)
     return JsonResponse({'success': True, 'board_id': board.id,
                          'message': 'Board saved successfully!'})
 

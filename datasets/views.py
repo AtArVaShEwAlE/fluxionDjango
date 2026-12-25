@@ -1,13 +1,13 @@
 import json
 import logging
 import os
+import re
 from datetime import datetime
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.http import FileResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
-from django.utils.text import get_valid_filename
 from django.db.models import Count
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django.utils import timezone
@@ -62,8 +62,11 @@ def upload_file(request):
         if file.size > settings.MAX_UPLOAD_SIZE:
             return JsonResponse({'success': False, 'error': 'File size exceeds 16MB limit.'}, status=413)
 
-        filename = get_valid_filename(os.path.basename(file.name))
-        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        stem, ext = os.path.basename(file.name).rsplit('.', 1)
+        ext = ext.lower()
+        stem = re.sub(r'[^-\w.]', '', stem.strip().replace(' ', '_'))[:100].strip('.') or 'file'
+        filename = f'{stem}.{ext}'
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S_%f')   # microseconds: no overwrite
         unique_filename = f'{request.user.id}_{timestamp}_{filename}'
         os.makedirs(settings.UPLOAD_ROOT, exist_ok=True)
         filepath = os.path.join(settings.UPLOAD_ROOT, unique_filename)
@@ -72,13 +75,12 @@ def upload_file(request):
             for chunk in file.chunks():
                 out.write(chunk)
 
-        ext = filename.rsplit('.', 1)[1].lower()
         try:
             df = read_dataframe(filepath, ext)
         except Exception as read_error:
             os.remove(filepath)
             logger.exception('Error reading uploaded file')
-            return JsonResponse({'success': False, 'error': f'Error reading file: {read_error}'}, status=400)
+            return JsonResponse({'success': False, 'error': 'Error reading file.'}, status=400)
 
         if df.empty:
             os.remove(filepath)
@@ -100,7 +102,7 @@ def upload_file(request):
 
     except Exception as e:
         logger.exception('Fatal error in upload_file')
-        return JsonResponse({'success': False, 'error': f'Error processing file: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error processing file.'}, status=500)
 
 
 @login_required
@@ -156,7 +158,7 @@ def clean_dataset(request, dataset_id):
         return JsonResponse({'success': True, 'data': dataset.to_dict()})
     except Exception as e:
         logger.exception('Error cleaning dataset')
-        return JsonResponse({'success': False, 'error': f'Error cleaning dataset: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error cleaning dataset.'}, status=500)
 
 
 @login_required
@@ -209,7 +211,7 @@ def dataset_data(request, dataset_id):
         return JsonResponse({'success': False, 'error': 'Dataset file is missing'}, status=404)
     except Exception as e:
         logger.exception('Error querying dataset %s', dataset_id)
-        return JsonResponse({'success': False, 'error': f'Error querying data: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error querying data.'}, status=500)
     return JsonResponse({'success': True, **result})
 
 
@@ -257,7 +259,7 @@ def dataset_rows(request, dataset_id):
         return JsonResponse({'success': False, 'error': 'Dataset file is missing'}, status=404)
     except Exception as e:
         logger.exception('Error reading dataset %s', dataset_id)
-        return JsonResponse({'success': False, 'error': f'Error reading data: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error reading data.'}, status=500)
 
     def cell(value):
         value = _py(value)

@@ -233,6 +233,6 @@ def group_chart_copy(request, group_id, chart_id):
             except OSError:
                 pass
             delete_cache(ds)
-        return _err(f'Could not copy: {e}', 500)
+        return _err('Could not copy.', 500)
     activity.log(group_id, request.user, 'chart_copied', chart.title)
     return JsonResponse({'success': True, 'chart_id': new.id, 'url': reverse('charts')})

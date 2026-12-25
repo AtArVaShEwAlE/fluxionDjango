@@ -115,7 +115,7 @@ def save_chart(request):
                              'message': 'Chart saved successfully!'})
     except Exception as e:
         logger.exception('Error saving chart')
-        return JsonResponse({'success': False, 'error': f'Error saving chart: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error saving chart.'}, status=500)
 
 
 @login_required
@@ -148,7 +148,7 @@ def update_chart(request, chart_id):
                              'message': 'Chart updated successfully!'})
     except Exception as e:
         logger.exception('Error updating chart')
-        return JsonResponse({'success': False, 'error': f'Error updating chart: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error updating chart.'}, status=500)
 
 
 @login_required
@@ -260,7 +260,7 @@ def save_report(request):
                              'message': 'Report saved successfully!'})
     except Exception as e:
         logger.exception('Error saving report')
-        return JsonResponse({'error': f'Error saving report: {e}'}, status=500)
+        return JsonResponse({'error': 'Error saving report.'}, status=500)
 
 
 @login_required
@@ -370,7 +370,7 @@ def _run_chart(chart, filters=None):
         return JsonResponse({'success': False, 'error': 'Dataset file is missing'}, status=404)
     except Exception as e:
         logger.exception('Error building data for chart %s', chart.pk)
-        return JsonResponse({'success': False, 'error': f'Error building chart data: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error building chart data.'}, status=500)
     return JsonResponse({'success': True, **result})
 
 

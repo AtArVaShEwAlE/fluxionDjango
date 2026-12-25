@@ -232,7 +232,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
         except requests.RequestException as exc:
             await self.emit('api_test_failed', {'message': f'API request failed: {exc}'})
         except Exception as exc:
-            await self.emit('api_test_failed', {'message': f'Error: {exc}'})
+            await self.emit('api_test_failed', {'message': 'The API test failed.'})
 
     async def on_stop_stream(self, data):
         session_id = data.get('session_id')
@@ -451,7 +451,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
         except Exception as exc:
             logger.exception('Error streaming dataset')
             await self.broadcast(session_id, 'error',
-                                 {'message': f'Error streaming dataset: {exc}', 'session_id': session_id})
+                                 {'message': 'Error streaming dataset.', 'session_id': session_id})
 
     async def poll_api(self, session_id, api_url, interval_ms, value_path, label_path):
         start = time.monotonic()
@@ -482,7 +482,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
             except Exception as exc:
                 logger.exception('Error in API streaming')
                 await self.broadcast(session_id, 'error',
-                                     {'message': f'API streaming stopped: {exc}', 'session_id': session_id})
+                                     {'message': 'API streaming stopped.', 'session_id': session_id})
                 return
             await asyncio.sleep(interval_ms / 1000)
         await self.broadcast(session_id, 'stream_finished', {'session_id': session_id})

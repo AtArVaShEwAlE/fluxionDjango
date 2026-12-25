@@ -1,5 +1,10 @@
 // Dashboard JavaScript
 
+// Make file text safe before it goes into innerHTML
+function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 // DOM Elements
 const fileInput = document.getElementById('fileInput');
 const uploadArea = document.getElementById('uploadArea');
@@ -284,7 +289,7 @@ function buildColumnStats(data) {
         } else {
             detailsHtml = `
                 <div class="stat-chip-row"><span>Unique</span><strong>${colStats.unique ?? '—'}</strong></div>
-                <div class="stat-chip-row"><span>Most common</span><strong title="${colStats.top ?? ''}">${truncateText(colStats.top, 14)}</strong></div>
+                <div class="stat-chip-row"><span>Most common</span><strong title="${esc(colStats.top)}">${esc(truncateText(colStats.top, 14))}</strong></div>
             `;
         }
 
@@ -294,7 +299,7 @@ function buildColumnStats(data) {
 
         card.innerHTML = `
             <div class="stat-chip-header">
-                <span class="stat-chip-name" title="${col}">${col}</span>
+                <span class="stat-chip-name" title="${esc(col)}">${esc(col)}</span>
                 <span class="stat-chip-type">${typeLabel}</span>
             </div>
             ${detailsHtml}
@@ -327,9 +332,9 @@ function openCleanPanel() {
         row.className = 'clean-data-row';
         row.dataset.originalName = col;
         row.innerHTML = `
-            <span class="clean-data-original" title="${col}">${col}</span>
+            <span class="clean-data-original" title="${esc(col)}">${esc(col)}</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            <input type="text" class="form-control clean-data-rename-input" value="${col}">
+            <input type="text" class="form-control clean-data-rename-input" value="${esc(col)}">
             <label class="clean-data-drop-label">
                 <input type="checkbox" class="clean-data-drop-checkbox">
                 Drop

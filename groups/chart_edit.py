@@ -194,7 +194,7 @@ def group_chart_query(request, group_id, chart_id):
         return _err('Dataset file is missing', 404)
     except Exception as e:
         logger.exception('Error in group chart query %s', chart_id)
-        return _err(f'Error building chart data: {e}', 500)
+        return _err('Error building chart data.', 500)
     return JsonResponse({'success': True, **result})
 
 

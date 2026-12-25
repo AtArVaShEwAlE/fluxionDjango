@@ -27,4 +27,4 @@ def dataset_column_options(request, dataset_id):
         return JsonResponse({'success': False, 'error': 'Dataset file is missing'}, status=404)
     except Exception as e:
         logger.exception('Error reading column options for dataset %s', dataset_id)
-        return JsonResponse({'success': False, 'error': f'Error reading data: {e}'}, status=500)
+        return JsonResponse({'success': False, 'error': 'Error reading data.'}, status=500)
