@@ -57,6 +57,13 @@
                         </select>
                         <button type="button" class="btn btn-secondary btn-sm" id="viewFileBtn">View file</button>
                     </div>
+                    <link rel="stylesheet" href="{% static 'css/data_sources.css' %}?v=3">
+                    <details class="ds-add">
+                        <summary>Add data: Google Sheets, blend, database</summary>
+                        <div class="card" id="sheetImport"></div>
+                        <div class="card" id="blendBox"></div>
+                        <div class="card" id="dbBox"></div>
+                    </details>
                 </div>
 
                 <div class="control-group" id="xColumnGroup" style="display: none;">
@@ -337,6 +344,9 @@
 <script src="{% static 'js/live_socket.js' %}"></script>
 <script src="{% static 'js/live_charts.js' %}"></script>
 <script src="{% static 'js/live_options.js' %}"></script>
+<script src="{% static 'js/sheets.js' %}?v=2"></script>
+<script src="{% static 'js/blend.js' %}?v=2"></script>
+<script src="{% static 'js/database.js' %}?v=2"></script>
 <script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/live_data.js' %}"></script>
 <script src="{% static 'js/live_data_studio.js' %}"></script>

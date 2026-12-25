@@ -9,3 +9,16 @@
 :is(#sheetImport, #blendBox, #dbBox) select option { color: #10201a; background: #fff; }
 :is(#sheetImport, #blendBox, #dbBox) > button { justify-self: start; height: 2.6rem; }
 #sheetList p { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.4rem 0 0; }
+
+/* the same cards in the narrow side panel of the Live page */
+.ds-add > summary { cursor: pointer; margin: 0.6rem 0; font-weight: 600; font-size: 0.9rem; }
+.ds-add #sheetImport, .ds-add #blendBox, .ds-add #dbBox { grid-template-columns: 1fr; padding: 0.9rem; margin-bottom: 0.6rem; }
+
+/* Live page side panel: same small sizes as the other controls there */
+.ds-add > summary { font-size: 0.82rem; font-weight: 500; }
+.ds-add .card { padding: 0.7rem !important; margin: 0 0 0.5rem !important; gap: 0.5rem; box-shadow: none; }
+.ds-add .card-header { padding: 0 !important; margin: 0 !important; border: 0 !important; }
+.ds-add .card-title { font-size: 0.85rem !important; margin: 0; }
+.ds-add p, .ds-add label { font-size: 0.78rem !important; line-height: 1.4; }
+.ds-add :is(input, select) { height: 2rem !important; font-size: 0.82rem !important; padding: 0 0.6rem !important; border-radius: 6px !important; }
+.ds-add button { height: 2rem !important; padding: 0 0.8rem !important; font-size: 0.8rem !important; }
