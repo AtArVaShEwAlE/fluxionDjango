@@ -33,6 +33,10 @@ class FluxionLoginView(LoginView):
 
     def form_valid(self, form):
         cache.delete(self.limit_key)
+        try:   # a good login does not count against the IP: many people can share one address
+            cache.decr(f"login-ip:{client_ip(self.request)}")
+        except ValueError:
+            pass
         response = super().form_valid(form)   # logs user in
         if not form.cleaned_data.get('remember_me'):
             self.request.session.set_expiry(0)   # expire on browser close

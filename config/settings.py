@@ -96,6 +96,10 @@ DATABASES = {
         'PASSWORD': os.environ.get('FLUXION_DB_PASSWORD', ''),
         'HOST': os.environ.get('FLUXION_DB_HOST', 'localhost'),
         'PORT': os.environ.get('FLUXION_DB_PORT', '5432'),
+        # A pool per server process: busy requests wait for a free connection instead of opening more
+        # than PostgreSQL allows (max_connections, 100 by default).
+        'OPTIONS': {'pool': {'min_size': 2, 'max_size': int(os.environ.get('FLUXION_DB_POOL', '20')),
+                             'timeout': 30}},
     }
 }
 

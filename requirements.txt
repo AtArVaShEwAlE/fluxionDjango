@@ -24,6 +24,7 @@ pandas==3.0.6
 pycparser==3.11
 psycopg==3.3.10
 psycopg-binary==3.3.10
+psycopg-pool==3.3.4
 pyOpenSSL==26.4.0
 python-dateutil==2.9.0.post0
 redis==8.1.0
