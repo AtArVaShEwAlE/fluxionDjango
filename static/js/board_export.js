@@ -49,7 +49,7 @@ window.FluxionBoardExport = (function () {
 
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#10201A';
-        ctx.font = '700 22px Inter, Arial, sans-serif';
+        ctx.font = '700 22px Instrument Sans, Arial, sans-serif';
         ctx.fillText(fitText(ctx, title || '', cssW - PAD * 2), PAD, PAD + 12);
 
         const top = PAD + TITLE_H;
@@ -68,7 +68,7 @@ window.FluxionBoardExport = (function () {
             const heading = tile.querySelector('h4');
             if (heading) {
                 ctx.fillStyle = '#10201A';
-                ctx.font = '700 16px Inter, Arial, sans-serif';
+                ctx.font = '700 16px Instrument Sans, Arial, sans-serif';
                 ctx.fillText(fitText(ctx, heading.textContent, r.width - 40), x + 20, y + 28);
             }
 

@@ -8,7 +8,7 @@
     const SOFT = '#55655F';
     const LINE = '#E3E9E6';
     const ZEBRA = '#F6F9F7';
-    const FONT = 'Inter, Arial, sans-serif';
+    const FONT = 'Instrument Sans, Arial, sans-serif';
     const PAD = 8;
     const NOTE_H = 22;
 

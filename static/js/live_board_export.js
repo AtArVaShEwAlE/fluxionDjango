@@ -67,11 +67,11 @@ window.LiveBoardExport = (function () {
         }
         ctx.textBaseline = 'middle';
         ctx.fillStyle = INK;
-        ctx.font = '700 18px Inter, Arial, sans-serif';
+        ctx.font = '700 18px Instrument Sans, Arial, sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText(api().title() || 'Live board', 12, HEAD / 2, info.width * 0.6);
         ctx.fillStyle = SOFT;
-        ctx.font = '12px Inter, Arial, sans-serif';
+        ctx.font = '12px Instrument Sans, Arial, sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(stamp(), info.width - 12, HEAD / 2);
         ctx.textAlign = 'left';
@@ -84,7 +84,7 @@ window.LiveBoardExport = (function () {
             ctx.lineWidth = 1;
             ctx.stroke();
             ctx.fillStyle = INK;
-            ctx.font = '600 13px Inter, Arial, sans-serif';
+            ctx.font = '600 13px Instrument Sans, Arial, sans-serif';
             ctx.fillText(c.title, c.x + 12, y + 18, c.w - 24);
             if (c.canvas && c.canvas.width > 0 && c.canvas.height > 0) ctx.drawImage(c.canvas, c.cx, c.cy + HEAD, c.cw, c.ch);
         });

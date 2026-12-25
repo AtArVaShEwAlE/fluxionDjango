@@ -22,7 +22,7 @@
         st.id = 'chStyle';
         st.textContent = [
             '.ch-overlay{position:fixed;inset:0;z-index:10000;background:rgba(16,32,26,.55);display:flex;align-items:center;justify-content:center;padding:1rem;}',
-            '.ch-box{background:#fff;color:#10201A;border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:Inter,sans-serif;}',
+            '.ch-box{background:#fff;color:#10201A;border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:Instrument Sans,sans-serif;}',
             '.ch-box h3{margin:0 0 .35rem;font-size:1.15rem;}',
             '.ch-note{font-size:.85rem;color:#55655F;margin:0 0 1rem;line-height:1.45;}',
             '.ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.7rem 0;border-top:1px solid #E3E9E6;}',

@@ -25,7 +25,7 @@ body.page-studio {
     --st-r: 6px;
     --st-bar-h: 44px;
     --st-pop: 0 8px 24px rgba(16, 24, 20, 0.10), 0 1px 3px rgba(16, 24, 20, 0.06);
-    --st-font: 'Inter', sans-serif;
+    --st-font: 'Instrument Sans', sans-serif;
 
     font-family: var(--st-font);
     color: var(--st-ink);

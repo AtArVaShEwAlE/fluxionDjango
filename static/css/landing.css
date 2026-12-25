@@ -8,8 +8,8 @@ body.page-landing {
     --ln-accent-soft: #E6F5EF;
     --ln-border: #dbdbdb;
     --ln-border-strong: #CBD6D1;
-    --ln-font-display: 'Inter', sans-serif;
-    --ln-font-body: 'Inter', sans-serif;
+    --ln-font-display: 'Instrument Sans', sans-serif;
+    --ln-font-body: 'Instrument Sans', sans-serif;
 
     background: var(--ln-bg); 
     color: var(--ln-ink);

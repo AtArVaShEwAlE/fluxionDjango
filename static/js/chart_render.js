@@ -29,7 +29,7 @@ window.FluxionChart = (function () {
         ink: '#10201A',
         soft: '#55655F',
         grid: 'rgba(16,32,26,0.07)',
-        font: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
+        font: "'Instrument Sans', 'Segoe UI', system-ui, -apple-system, sans-serif",
         tipBg: 'rgba(16,32,26,0.94)',
         tipBody: '#E6F5EF'
     };

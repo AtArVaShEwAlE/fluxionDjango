@@ -113,7 +113,7 @@
         st.id = 'gcStyle';
         st.textContent = [
             '.gc-overlay{position:fixed;inset:0;z-index:10000;background:rgba(16,32,26,.55);display:flex;align-items:center;justify-content:center;padding:1rem;}',
-            '.gc-box{background:#fff;color:#10201A;border-radius:14px;max-width:560px;width:100%;max-height:90vh;display:flex;flex-direction:column;padding:1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:Inter,sans-serif;}',
+            '.gc-box{background:#fff;color:#10201A;border-radius:14px;max-width:560px;width:100%;max-height:90vh;display:flex;flex-direction:column;padding:1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:Instrument Sans,sans-serif;}',
             '.gc-box h3{margin:0 0 .25rem;font-size:1.1rem;}',
             '.gc-sub{font-size:.8rem;color:#55655F;margin:0 0 .75rem;min-height:1.1em;}',
             '.gc-list{flex:1;overflow:auto;min-height:120px;border-top:1px solid #E3E9E6;}',

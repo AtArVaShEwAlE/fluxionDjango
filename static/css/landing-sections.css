@@ -57,7 +57,7 @@ body.page-landing .ln-btn {
     padding: 0.75rem 1.6rem;
     border: 1.5px solid transparent;
     border-radius: 12px;
-    font-family: var(--ln-font-body, 'Inter', sans-serif);
+    font-family: var(--ln-font-body, 'Instrument Sans', sans-serif);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
@@ -137,7 +137,7 @@ body.page-landing .lx-use::before {
     margin-bottom: 1.1rem;
     background: linear-gradient(135deg, #E6F5EF 0%, #CDEEDF 100%);
     border-radius: 13px;
-    font-family: var(--ln-font-display, 'Inter', sans-serif);
+    font-family: var(--ln-font-display, 'Instrument Sans', sans-serif);
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.02em;

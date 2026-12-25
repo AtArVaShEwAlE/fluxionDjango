@@ -13,8 +13,8 @@ body.page-info {
     --in-accent-soft: #E6F5EF;
     --in-border: #dbdbdb;
     --in-border-strong: #CBD6D1;
-    --in-font-display: 'Inter', sans-serif;
-    --in-font-body: 'Inter', sans-serif;
+    --in-font-display: 'Instrument Sans', sans-serif;
+    --in-font-body: 'Instrument Sans', sans-serif;
 
     background: var(--in-bg);
     color: var(--in-ink);
@@ -297,7 +297,7 @@ body.page-info .faq-answer code {
 }
 
 /* ---------- Phase 35 (UI step 7d): flat info pages (shared). Same selectors, placed last, wins by order. ---------- */
-body.page-info { --in-font-display: 'Inter', sans-serif; --in-border: #E3E9E6; }
+body.page-info { --in-font-display: 'Instrument Sans', sans-serif; --in-border: #E3E9E6; }
 body.page-info .navbar-links li a.active { color: var(--in-ink); background: var(--in-bg-soft); }
 body.page-info .page-header { background: none; animation: none; }
 body.page-info .faq-item { animation: none; }

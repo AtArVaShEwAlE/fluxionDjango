@@ -1,5 +1,5 @@
 // Live page chart look (Phase 18C.2). Same soft style as the saved charts:
-// gradient fills, rounded bars, card tooltips, compact numbers, Inter font.
+// gradient fills, rounded bars, card tooltips, compact numbers, Instrument Sans font.
 // live_data.js calls LiveStyle.config() to build a chart and LiveStyle.sync()
 // on every new data point. Without this file live_data.js falls back to its old look.
 window.LiveStyle = (function () {
@@ -8,7 +8,7 @@ window.LiveStyle = (function () {
         soft: '#55655F',
         grid: 'rgba(16,32,26,0.07)',
         track: '#E3E9E6',
-        font: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
+        font: "'Instrument Sans', 'Segoe UI', system-ui, -apple-system, sans-serif",
         tipBg: 'rgba(16,32,26,0.94)',
         tipBody: '#E6F5EF'
     };
