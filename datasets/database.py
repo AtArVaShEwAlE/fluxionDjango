@@ -12,6 +12,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
+from core.limits import limit
 from .models import Dataset
 from .sheets import _cache, _store
 
@@ -78,6 +79,7 @@ def read_table(cursor, kind, schema, table):
 
 @login_required
 @require_POST
+@limit('database', 20)
 def database_import(request):
     """Without 'table': return the table names. With 'table': import it."""
     try:

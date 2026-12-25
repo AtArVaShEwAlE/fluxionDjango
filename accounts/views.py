@@ -1,11 +1,16 @@
+import hashlib
+
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
+from django.core.cache import cache
 from django.contrib.auth.views import LoginView, PasswordChangeView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
+
+from core.limits import count
 
 from .forms import ChangePasswordForm, LoginForm, ProfileForm, SignupForm
 
@@ -15,7 +20,18 @@ class FluxionLoginView(LoginView):
     authentication_form = LoginForm
     redirect_authenticated_user = True   # logged-in user visiting /login goes to dashboard
 
+    def post(self, request, *args, **kwargs):
+        # per IP + name, and per IP alone; 15 minutes. A good login clears the first counter.
+        ip = request.META.get('REMOTE_ADDR', '?')
+        name = request.POST.get('username', '').strip().lower()
+        self.limit_key = 'login:' + hashlib.sha256(f'{ip}|{name}'.encode()).hexdigest()
+        if count(self.limit_key, 900) > 5 or count(f'login-ip:{ip}', 900) > 50:
+            messages.error(request, 'Too many attempts. Try again in 15 minutes.')
+            return self.render_to_response(self.get_context_data(form=LoginForm(request)), status=429)
+        return super().post(request, *args, **kwargs)
+
     def form_valid(self, form):
+        cache.delete(self.limit_key)
         response = super().form_valid(form)   # logs user in
         if not form.cleaned_data.get('remember_me'):
             self.request.session.set_expiry(0)   # expire on browser close
@@ -32,6 +48,9 @@ def signup(request):
         return redirect('dashboard')
 
     if request.method == 'POST':
+        if count('signup-ip:' + request.META.get('REMOTE_ADDR', '?'), 3600) > 10:
+            messages.error(request, 'Too many requests. Try again in an hour.')
+            return render(request, 'auth/signup.html', {'form': SignupForm()}, status=429)
         form = SignupForm(request.POST)
         if form.is_valid():
             form.save()

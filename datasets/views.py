@@ -6,12 +6,15 @@ from datetime import datetime
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.http import FileResponse, JsonResponse
+from django.http import FileResponse, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.db.models import Count
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django.utils import timezone
+from django.utils.http import content_disposition_header
+from core.limits import limit
 from .models import Dataset
+from .safety import check_shape, check_zip, safe_csv
 from charts.queries import SHAPE_TYPES, spec_from_chart
 from .filters import clean_filters
 from .services import _py
@@ -51,6 +54,7 @@ def dashboard(request):
 
 @login_required
 @require_POST
+@limit('upload', 60)
 def upload_file(request):
     try:
         file = request.FILES.get('file')
@@ -76,6 +80,11 @@ def upload_file(request):
                 out.write(chunk)
 
         try:
+            check_zip(filepath)
+        except ValueError as error:
+            os.remove(filepath)
+            return JsonResponse({'success': False, 'error': str(error)}, status=400)
+        try:
             df = read_dataframe(filepath, ext)
         except Exception as read_error:
             os.remove(filepath)
@@ -85,6 +94,12 @@ def upload_file(request):
         if df.empty:
             os.remove(filepath)
             return JsonResponse({'success': False, 'error': 'The uploaded file is empty'}, status=400)
+
+        try:
+            check_shape(df)
+        except ValueError as error:
+            os.remove(filepath)
+            return JsonResponse({'success': False, 'error': str(error)}, status=400)
 
         info = analyze_dataframe(df)
         dataset = Dataset.objects.create(
@@ -170,6 +185,12 @@ def download_dataset(request, dataset_id):
     filepath = os.path.join(settings.UPLOAD_ROOT, dataset.filename)
     if not os.path.exists(filepath):
         return JsonResponse({'error': 'File not found'}, status=404)
+    if dataset.filename.lower().endswith('.csv'):
+        with open(filepath, 'rb') as handle:
+            body = safe_csv(handle.read())
+        response = HttpResponse(body, content_type='application/octet-stream')
+        response['Content-Disposition'] = content_disposition_header(True, dataset.original_filename)
+        return response
     return FileResponse(open(filepath, 'rb'), as_attachment=True,
                         filename=dataset.original_filename,
                         content_type='application/octet-stream')

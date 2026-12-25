@@ -8,6 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 
+from core.limits import limit
 from .models import Dataset
 from .services import load_dataframe
 from .sheets import _cache, _store
@@ -41,6 +42,7 @@ def join(left, right, left_key, right_key, how):
 
 @login_required
 @require_http_methods(['GET', 'POST'])
+@limit('blend', 20)
 def blend(request):
     mine = Dataset.objects.filter(owner=request.user)
     if request.method == 'GET':

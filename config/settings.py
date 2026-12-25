@@ -208,6 +208,8 @@ else:
     CHANNEL_LAYERS = {
         'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'},   # dev only
     }
+if REDIS_URL:   # one shared counter store for all server processes (rate limits)
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.redis.RedisCache', 'LOCATION': REDIS_URL}}
 STREAM_ALLOW_PRIVATE_URLS = DEBUG   # API streaming may hit localhost only in dev (SSRF guard)
 
 if not DEBUG:
