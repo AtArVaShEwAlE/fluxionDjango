@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+
+from django.utils.csp import CSP
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -54,6 +56,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'django.middleware.csp.ContentSecurityPolicyMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -210,6 +213,39 @@ else:
     }
 if REDIS_URL:   # one shared counter store for all server processes (rate limits)
     CACHES = {'default': {'BACKEND': 'django.core.cache.backends.redis.RedisCache', 'LOCATION': REDIS_URL}}
+# Content-Security-Policy. 'unsafe-inline' stays until templates have no inline <script>/onclick.
+# No frame-ancestors: shared charts and reports can be embedded; other pages use X-Frame-Options.
+SECURE_CSP = {
+    'default-src': [CSP.SELF],
+    'script-src': [CSP.SELF, CSP.UNSAFE_INLINE, 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com'],
+    'style-src': [CSP.SELF, CSP.UNSAFE_INLINE, 'https://fonts.googleapis.com'],
+    'font-src': [CSP.SELF, 'data:', 'https://fonts.gstatic.com'],
+    'img-src': [CSP.SELF, 'data:', 'blob:'],
+    'media-src': [CSP.SELF, 'blob:'],
+    'connect-src': [CSP.SELF, 'data:', 'blob:'],
+    'frame-src': [CSP.SELF, 'blob:'],
+    'worker-src': [CSP.SELF, 'blob:'],
+    'object-src': [CSP.SELF],
+    'base-uri': [CSP.SELF],
+    'form-action': [CSP.SELF],
+}
+
+# Number of reverse proxies in front of the app. 0 = none: X-Forwarded-For is ignored.
+TRUSTED_PROXIES = int(os.environ.get('TRUSTED_PROXIES', '0'))
+
+# Database import: permitted ports, and TLS certificate check (set 0 only for a self-signed server)
+DB_IMPORT_PORTS = {int(x) for x in os.environ.get('DB_IMPORT_PORTS', '5432,5433,6543,3306').split(',')}
+DB_IMPORT_VERIFY_TLS = os.environ.get('DB_IMPORT_VERIFY_TLS', '1') == '1'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {'line': {'format': '{asctime} {levelname} {name}: {message}', 'style': '{'}},
+    'handlers': {'console': {'class': 'logging.StreamHandler', 'formatter': 'line'}},
+    'root': {'handlers': ['console'], 'level': os.environ.get('LOG_LEVEL', 'INFO')},
+    'loggers': {'django': {'handlers': ['console'], 'level': 'INFO', 'propagate': False}},
+}
+
 STREAM_ALLOW_PRIVATE_URLS = DEBUG   # API streaming may hit localhost only in dev (SSRF guard)
 
 if not DEBUG:

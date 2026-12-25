@@ -10,7 +10,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 
-from core.limits import count
+from core.limits import client_ip, count, security_log
 
 from .forms import ChangePasswordForm, LoginForm, ProfileForm, SignupForm
 
@@ -22,10 +22,11 @@ class FluxionLoginView(LoginView):
 
     def post(self, request, *args, **kwargs):
         # per IP + name, and per IP alone; 15 minutes. A good login clears the first counter.
-        ip = request.META.get('REMOTE_ADDR', '?')
+        ip = client_ip(request)
         name = request.POST.get('username', '').strip().lower()
         self.limit_key = 'login:' + hashlib.sha256(f'{ip}|{name}'.encode()).hexdigest()
         if count(self.limit_key, 900) > 5 or count(f'login-ip:{ip}', 900) > 50:
+            security_log.warning('Login blocked: too many attempts from %s', ip)
             messages.error(request, 'Too many attempts. Try again in 15 minutes.')
             return self.render_to_response(self.get_context_data(form=LoginForm(request)), status=429)
         return super().post(request, *args, **kwargs)
@@ -39,6 +40,7 @@ class FluxionLoginView(LoginView):
         return response
 
     def form_invalid(self, form):
+        security_log.warning('Login failed from %s', client_ip(self.request))
         messages.error(self.request, 'Invalid username or password')
         return super().form_invalid(form)
 
@@ -48,7 +50,7 @@ def signup(request):
         return redirect('dashboard')
 
     if request.method == 'POST':
-        if count('signup-ip:' + request.META.get('REMOTE_ADDR', '?'), 3600) > 10:
+        if count('signup-ip:' + client_ip(request), 3600) > 10:
             messages.error(request, 'Too many requests. Try again in an hour.')
             return render(request, 'auth/signup.html', {'form': SignupForm()}, status=429)
         form = SignupForm(request.POST)

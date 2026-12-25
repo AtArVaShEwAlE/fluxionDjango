@@ -108,7 +108,7 @@ class StreamConsumer(AsyncJsonWebsocketConsumer):
             await getattr(self, method)(data)
         except Exception as exc:
             logger.exception('Error handling %s', event)
-            await self.emit('error', {'message': str(exc)})
+            await self.emit('error', {'message': 'The request could not be processed.'})
 
     # ---------- helpers ----------
 

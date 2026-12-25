@@ -5,7 +5,10 @@ import ipaddress
 import json
 import logging
 import socket
+import ssl
 from datetime import datetime
+
+import certifi
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
@@ -35,16 +38,32 @@ def public_address(host, port):
 
 def connect(kind, host, port, database, user, password):
     address = public_address(host, port)
+    verify = settings.DB_IMPORT_VERIFY_TLS
     if kind == 'postgresql':
         import psycopg
-        conn = psycopg.connect(host=host, hostaddr=address, port=port, dbname=database, user=user,
-                               password=password, sslmode='require', connect_timeout=10,
-                               options='-c statement_timeout=30000 -c default_transaction_read_only=on')
-    else:
-        import pymysql
-        conn = pymysql.connect(host=address, port=port, database=database, user=user, password=password,
-                               ssl={'check_hostname': False}, connect_timeout=10, read_timeout=30,
-                               charset='utf8mb4')
+        tls = {'sslmode': 'verify-full', 'sslrootcert': certifi.where()} if verify else {'sslmode': 'require'}
+        return psycopg.connect(host=host, hostaddr=address, port=port, dbname=database, user=user,
+                               password=password, connect_timeout=10,
+                               options='-c statement_timeout=30000 -c default_transaction_read_only=on', **tls)
+
+    import pymysql
+    from pymysql.constants import CLIENT
+
+    class TLSOnly(pymysql.connections.Connection):
+        def _request_authentication(self):   # PyMySQL continues without TLS if the server has none
+            if not self.server_capabilities & CLIENT.SSL:
+                raise ssl.SSLError('The server does not offer TLS.')
+            super()._request_authentication()
+
+    tls = {'ssl_ca': certifi.where(), 'ssl_verify_cert': True, 'ssl_verify_identity': True} if verify \
+        else {'ssl': {'check_hostname': False}}
+    conn = TLSOnly(host=host, port=port, database=database, user=user, password=password, connect_timeout=10,
+                   read_timeout=30, charset='utf8mb4', defer_connect=True, **tls)
+    sock = socket.create_connection((address, port), timeout=10)   # checked address; TLS checks the name
+    sock.settimeout(None)
+    conn.connect(sock)
+    with conn.cursor() as cursor:
+        cursor.execute('SET SESSION TRANSACTION READ ONLY')
     return conn
 
 
@@ -89,6 +108,8 @@ def database_import(request):
         port = int(data.get('port') or default_port)
         if not 1 <= port <= 65535:
             raise ValueError('The port is not correct.')
+        if port not in settings.DB_IMPORT_PORTS:
+            return JsonResponse({'error': f'Port {port} is not permitted.'}, status=400)
         login = [str(data[k]).strip() for k in ('host', 'database', 'user')]
         password = str(data['password'])
         table = str(data.get('table') or '')

@@ -15,6 +15,8 @@ from django.core.cache import cache
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 
+from core.limits import client_ip
+
 from .forms import StyledFormMixin
 
 IP_LIMIT = 5
@@ -49,7 +51,7 @@ class FluxionPasswordResetView(PasswordResetView):
     success_url = reverse_lazy('password_reset_done')
 
     def post(self, request, *args, **kwargs):
-        if _count('pwreset-ip:' + request.META.get('REMOTE_ADDR', '?')) > IP_LIMIT:
+        if _count('pwreset-ip:' + client_ip(request)) > IP_LIMIT:
             messages.error(request, 'Too many requests. Try again in an hour.')
             return self.render_to_response(self.get_context_data(form=self.form_class()), status=429)
         return super().post(request, *args, **kwargs)
