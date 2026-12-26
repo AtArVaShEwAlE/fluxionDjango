@@ -113,7 +113,7 @@
     function wire() {
         socket = window.io();
         socket.on('connect', function () {
-            setStatus('connected', 'Connected');
+            setStatus('connected', 'Ready');
             buttons();
             if (state.wanted) watch();                           // first load, and again after a dropped connection
         });

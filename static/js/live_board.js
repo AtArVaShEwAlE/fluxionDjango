@@ -654,7 +654,7 @@
         Object.keys(state.runs).forEach(function (sid) { socket.emit('stop_source', { source_id: Number(sid) }); });
         state.running = false;
         state.runs = {};
-        setStatus(socket && socket.connected ? 'connected' : '', socket && socket.connected ? 'Connected' : 'Disconnected');
+        setStatus(socket && socket.connected ? 'connected' : '', socket && socket.connected ? 'Ready' : 'Disconnected');
         refreshButtons();
         renderChips();
     }
@@ -691,7 +691,7 @@
     function wireSocket() {
         socket = window.io();
         socket.on('connect', function () {
-            setStatus(state.running ? 'streaming' : 'connected', state.running ? 'Streaming' : 'Connected');
+            setStatus(state.running ? 'streaming' : 'connected', state.running ? 'Streaming' : 'Ready');
             if (state.running) { state.runs = {}; usedSourceIds().forEach(startSource); renderChips(); }   // resume after a drop
         });
         socket.on('connect_error', function () { setStatus('', 'Disconnected, retrying...'); });

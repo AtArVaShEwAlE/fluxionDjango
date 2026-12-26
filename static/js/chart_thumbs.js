@@ -367,7 +367,7 @@ window.FluxionThumbs = (function () {
     function mosaic(grid, items, moreEl) {
         const shown = items.slice(0, 4);
         grid.className = 'report-thumb-grid is-' + shown.length;
-        shown.forEach(it => grid.appendChild(tile(it.type)));
+        shown.forEach(it => grid.appendChild(tile(it.type, 0, it.thumb)));
         showMore(moreEl, items.length - shown.length);
     }
 

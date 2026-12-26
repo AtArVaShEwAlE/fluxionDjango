@@ -1,0 +1,26 @@
+/* Loaded on every page: tinted cards on the white page, centred button text. */
+:root { --card-bg: #F3F6F5; --card-line: #DCE4E0; }
+
+body :is(.card, .upload-area-compact, .chart-card, .report-card, .chart-picker-item, .board-picker-item, .gl-list,
+    .lb-empty, .faq-item, .fq-help, .ab-stat, .ab-quote, .ab-card, .ct-card, .ct-form-card,
+    .au-card) { background-color: var(--card-bg) !important; border-color: var(--card-line) !important; }
+body.page-landing .lf-card[data-cat="build"] { --t-bg: var(--card-bg); --t-bd: var(--card-line); }
+body .card :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { background-color: #fff; }
+
+/* button text in the middle */
+body :is(button.btn, a.btn) { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; line-height: 1.2; }
+body :is(button.btn, a.btn)[hidden] { display: none; }
+body .card-title { display: flex; align-items: center; gap: 0.5rem; }
+
+/* Dashboard: Google Sheets, Blend data, Database */
+body.page-app :is(#sheetImport, #blendBox, #dbBox):not(.ds-add *) { gap: 0.6rem 0.75rem; padding: 1rem 1.25rem; margin: 0 0 0.75rem; }
+body.page-app :is(#sheetImport, #blendBox, #dbBox):not(.ds-add *) > .card-header { padding: 0; margin: 0; border: 0; }
+body.page-app :is(#sheetImport, #blendBox, #dbBox):not(.ds-add *) .card-title { font-size: 0.95rem; margin: 0; }
+body.page-app :is(#sheetImport, #blendBox, #dbBox):not(.ds-add *) :is(p, label) { font-size: 0.8rem; margin: 0; }
+body.page-app :is(#sheetImport, #blendBox, #dbBox):not(.ds-add *) :is(input, select) { height: 2.1rem; font-size: 0.82rem; padding: 0 0.65rem; background: #fff; }
+body.page-app :is(#sheetImport, #blendBox, #dbBox):not(.ds-add *) button { height: 2.1rem; min-height: 0; padding: 0 0.9rem; font-size: 0.82rem; }
+.ds-add button { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+
+/* Create chart: the Customise bar fills its box */
+body.page-create-chart .customise-panel { padding: 0 !important; margin: 0.25rem 0 0.75rem !important; overflow: hidden; }
+body.page-create-chart .customise-panel > summary { display: flex !important; align-items: center; justify-content: space-between; margin: 0 !important; min-height: 2.25rem; padding: 0 0.75rem !important; line-height: 1.2; }

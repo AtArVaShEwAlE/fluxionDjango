@@ -344,7 +344,7 @@ async function renderReportThumb(card) {
         const data = await fetch(`/get-report/${card.dataset.id}`).then(r => r.json());
         const charts = (data.success && data.report && data.report.charts) || [];
         if (!charts.length) return;   // nothing left in the report: the faint icon stays
-        FluxionThumbs.mosaic(grid, charts.map(c => ({ type: c.chart_type })), card.querySelector('.report-thumb-more'));
+        FluxionThumbs.mosaic(grid, charts.map(c => ({ type: c.chart_type, thumb: '/chart-thumb/' + c.id })), card.querySelector('.report-thumb-more'));
     } catch (error) {
         console.warn('Thumbnail failed for report', card.dataset.id, error);
     }

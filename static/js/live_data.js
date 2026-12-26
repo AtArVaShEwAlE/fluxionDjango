@@ -436,7 +436,7 @@
     // ---------- socket ----------
     function connectSocket() {
         socket = io();
-        socket.on('connect', function () { if (!streaming) setStatus('connected', 'Connected'); });
+        socket.on('connect', function () { if (!streaming) setStatus('connected', 'Ready'); });
         socket.on('connect_error', function () { setStatus('', 'Disconnected'); });
         socket.on('disconnect', function () {
             setStatus('', 'Disconnected');
