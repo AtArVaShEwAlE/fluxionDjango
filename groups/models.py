@@ -1,7 +1,9 @@
 """Group collaboration (Phase 29A): groups, members with roles, invites."""
 import os
-from django.db.models.signals import post_delete
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
+
+from datasets import filestore
 import secrets
 from datetime import timedelta
 
@@ -341,7 +343,13 @@ class GroupMedia(models.Model):
 
 @receiver(post_delete, sender=GroupMedia)
 def remove_group_media_file(sender, instance, **kwargs):
+    filestore.forget(os.path.join(settings.UPLOAD_ROOT, 'group_media', str(instance.group_id), os.path.basename(instance.stored_name)))
     try:
         os.remove(os.path.join(settings.UPLOAD_ROOT, 'group_media', str(instance.group_id), os.path.basename(instance.stored_name)))
     except OSError:
         pass
+
+
+@receiver(post_save, sender=GroupMedia)
+def keep_group_media_file(sender, instance, **kwargs):
+    filestore.save(os.path.join(settings.UPLOAD_ROOT, 'group_media', str(instance.group_id), os.path.basename(instance.stored_name)))

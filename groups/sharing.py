@@ -19,6 +19,7 @@ from charts.views import _run_chart
 from datasets.models import Dataset
 from datasets.services import delete_cache, load_dataframe, save_cache
 
+from datasets import filestore
 from . import activity, notify, services
 from .models import PERM_COPY, PERMS, ChartShare, Membership
 
@@ -182,7 +183,7 @@ def clone_dataset(src, new_owner):
     stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     new_name = f'{new_owner.id}_{stamp}_{secrets.token_hex(3)}_{base}'
     src_path = os.path.join(settings.UPLOAD_ROOT, os.path.basename(src.filename))
-    if not os.path.exists(src_path):
+    if not filestore.restore(src_path):
         raise FileNotFoundError(src_path)
     os.makedirs(settings.UPLOAD_ROOT, exist_ok=True)
     new_path = os.path.join(settings.UPLOAD_ROOT, new_name)

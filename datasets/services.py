@@ -5,6 +5,8 @@ import numpy as np
 import pandas as pd
 from django.conf import settings
 
+from . import filestore
+
 logger = logging.getLogger(__name__)
 ALLOWED_EXTENSIONS = {'csv', 'xlsx', 'xls'}
 
@@ -104,9 +106,11 @@ def save_cache(dataset, df):
     path = cache_path(dataset)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     df.to_pickle(path)
+    filestore.save(path)    # holds renames and dropped columns
 
 
 def delete_cache(dataset):
+    filestore.forget(cache_path(dataset))
     try:
         os.remove(cache_path(dataset))
     except FileNotFoundError:
@@ -116,7 +120,7 @@ def delete_cache(dataset):
 def load_dataframe(dataset):
     """Full cleaned frame. Cache first, else rebuild from the raw upload."""
     path = cache_path(dataset)
-    if os.path.exists(path):
+    if filestore.restore(path):
         try:
             return pd.read_pickle(path)
         except Exception:
@@ -124,6 +128,7 @@ def load_dataframe(dataset):
 
     raw = os.path.join(settings.UPLOAD_ROOT, dataset.filename)
     ext = dataset.filename.rsplit('.', 1)[1].lower()
+    filestore.restore(raw)
     df = clean_dataframe(read_dataframe(raw, ext))
 
     # Rebuild cannot know old renames; keep only columns that still match.

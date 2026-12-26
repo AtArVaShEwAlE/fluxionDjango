@@ -13,6 +13,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from django.utils import timezone
 from django.utils.http import content_disposition_header
 from core.limits import limit
+from . import filestore
 from .models import Dataset
 from .safety import check_shape, check_zip, safe_csv
 from charts.queries import SHAPE_TYPES, spec_from_chart
@@ -183,7 +184,7 @@ def download_dataset(request, dataset_id):
     if error:
         return error
     filepath = os.path.join(settings.UPLOAD_ROOT, dataset.filename)
-    if not os.path.exists(filepath):
+    if not filestore.restore(filepath):
         return JsonResponse({'error': 'File not found'}, status=404)
     if dataset.filename.lower().endswith('.csv'):
         with open(filepath, 'rb') as handle:

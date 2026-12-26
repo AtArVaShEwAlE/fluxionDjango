@@ -1,8 +1,9 @@
 from django.conf import settings
 from django.db import models
-from django.db.models.signals import post_delete
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 import os
+from . import filestore
 from .services import delete_cache
 
 class Dataset(models.Model):
@@ -44,7 +45,19 @@ class Dataset(models.Model):
 @receiver(post_delete, sender=Dataset)
 def remove_dataset_cache(sender, instance, **kwargs):
     delete_cache(instance)
+    filestore.forget(os.path.join(settings.UPLOAD_ROOT, os.path.basename(instance.filename)))
     try:    # also remove the raw upload, so deletes leave no orphan file
         os.remove(os.path.join(settings.UPLOAD_ROOT, os.path.basename(instance.filename)))
     except OSError:
         pass
+
+class StoredFile(models.Model):
+    """Compressed copy of one file under UPLOAD_ROOT (see filestore.py)."""
+    name = models.CharField(max_length=300, unique=True)
+    digest = models.CharField(max_length=64)
+    data = models.BinaryField()
+
+
+@receiver(post_save, sender=Dataset)
+def keep_dataset_file(sender, instance, **kwargs):
+    filestore.save(os.path.join(settings.UPLOAD_ROOT, os.path.basename(instance.filename)))

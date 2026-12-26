@@ -15,6 +15,7 @@ from django.utils import timezone
 from django.utils.http import content_disposition_header
 from django.views.decorators.http import require_GET, require_POST
 
+from datasets import filestore
 from . import activity, services
 from .models import GroupMedia, GroupMediaFolder
 
@@ -236,7 +237,7 @@ def group_media_file(request, group_id, item_id):
     if item is None:
         return _err('Not found', 404)
     path = disk_path(item)
-    if not os.path.isfile(path):
+    if not filestore.restore(path):
         return _err('Not found', 404)
     attach = item.kind == 'other' or request.GET.get('download') == '1'
     size = os.path.getsize(path)
