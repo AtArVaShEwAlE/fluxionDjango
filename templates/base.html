@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token }}">
     <meta name="theme-color" content="#1F9D6E">
+    {% block seo %}<meta name="robots" content="noindex">{% endblock %}
     {% block head_meta %}{% endblock %}
-    <link rel="icon" type="image/png" href="{% static 'img/fluxionicon.png' %}">
-    <link rel="apple-touch-icon" href="{% static 'img/fluxionicon.png' %}">
+    {% include "partials/icons.html" %}
     <title>{% block title %}Fluxion - Data Visualization Platform{% endblock %}</title>
     
     <!-- Google Fonts -->

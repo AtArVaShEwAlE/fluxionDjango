@@ -5,17 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1F9D6E">
-    <link rel="icon" type="image/png" href="{% static 'img/fluxionicon.png' %}">
-    <link rel="apple-touch-icon" href="{% static 'img/fluxionicon.png' %}">
+    {% include "partials/icons.html" %}
     <title>{{ board.title }} - Fluxion</title>
     <meta name="description" content="{{ board.chart_count }} chart{{ board.chart_count|pluralize }} shared with Fluxion.">
+    <meta name="robots" content="noindex">
     <meta property="og:site_name" content="Fluxion">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ board.title }}">
     <meta property="og:description" content="{{ board.chart_count }} chart{{ board.chart_count|pluralize }} shared with Fluxion.">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
-    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/greenlogo.png' %}">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-image.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

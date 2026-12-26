@@ -3,18 +3,12 @@
 
 {% block title %}Fluxion - Turn Spreadsheets Into Answers{% endblock %}
 
+{% block seo %}{% include "partials/seo.html" with title="Fluxion - Turn Spreadsheets Into Answers" description="Upload a CSV or Excel file and turn it into charts, reports and self-refreshing boards. 30 chart types and widgets, live data, public share links. No formulas, no setup." %}{% endblock %}
+
 {% block body_class %}page-landing{% endblock %}
 
 {% block head_meta %}
 <script>document.documentElement.classList.add('lx-motion');setTimeout(function(){if(!window.__lxMotion){document.documentElement.classList.remove('lx-motion');}},3000);</script>
-<meta name="description" content="Upload a CSV or Excel file and turn it into charts, reports and self-refreshing boards. 30 chart types and widgets, live data, public share links. No formulas, no setup.">
-<meta property="og:site_name" content="Fluxion">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Fluxion - Turn Spreadsheets Into Answers">
-<meta property="og:description" content="Upload a CSV or Excel file and turn it into charts, reports and self-refreshing boards in minutes.">
-<meta property="og:url" content="{{ request.build_absolute_uri }}">
-<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/greenlogo.png' %}">
-<meta name="twitter:card" content="summary">
 {% endblock %}
 
 {% block extra_css %}

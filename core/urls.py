@@ -1,8 +1,11 @@
 from django.urls import path
-from . import views
+from . import seo_views, views
 
 urlpatterns = [
     path('', views.landing, name='landing'),
+    path('robots.txt', seo_views.robots_txt, name='robots'),
+    path('sitemap.xml', seo_views.sitemap_xml, name='sitemap'),
+    path('favicon.ico', seo_views.favicon),
     path('about', views.about, name='about'),
     path('contact', views.contact, name='contact'),
     path('faq', views.faq, name='faq'),

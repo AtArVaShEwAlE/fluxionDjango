@@ -3,6 +3,8 @@
 
 {% block title %}About us - Fluxion{% endblock %}
 
+{% block seo %}{% include "partials/seo.html" with title="About us - Fluxion" description="Learn what Fluxion is and why it turns spreadsheets into clear charts, reports and live boards." %}{% endblock %}
+
 {% block head_meta %}
 <script>document.documentElement.classList.add('motion-ready');setTimeout(function(){if(!window.__infoMotion){document.documentElement.classList.remove('motion-ready');}},3000);</script>
 {% endblock %}

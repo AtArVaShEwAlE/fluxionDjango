@@ -3,6 +3,8 @@
 
 {% block title %}FAQ - Fluxion{% endblock %}
 
+{% block seo %}{% include "partials/seo.html" with title="FAQ - Fluxion" description="Answers about file uploads, chart types, live data, sharing and accounts in Fluxion." %}{% endblock %}
+
 {% block head_meta %}
 <script>document.documentElement.classList.add('motion-ready');setTimeout(function(){if(!window.__infoMotion){document.documentElement.classList.remove('motion-ready');}},3000);</script>
 {% endblock %}
