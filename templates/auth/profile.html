@@ -107,6 +107,22 @@
             </div>
         </div>
 
+        <div class="card">
+            <div class="card-header"><h3 class="card-title">Delete account</h3></div>
+            <div style="padding: 1rem 1.25rem;">
+                <p>This permanently deletes your account, datasets, charts, reports, boards and live sources. It cannot be undone. Messages and media that you posted in other people's groups stay there without your name.</p>
+                <details style="margin-top: .75rem;">
+                    <summary style="cursor: pointer; color: #B3261E; font-weight: 600;">Delete my account</summary>
+                    <form method="post" action="{% url 'delete_account' %}" style="margin-top: .75rem; display: grid; gap: .5rem; max-width: 320px;">
+                        {% csrf_token %}
+                        <label for="delete-password">Enter your password to confirm</label>
+                        <input type="password" id="delete-password" name="password" required autocomplete="current-password" style="padding: .6rem; border: 1px solid #c9d2ce; border-radius: 8px;">
+                        <button type="submit" class="btn" style="background: #B3261E; color: #fff;">Permanently delete</button>
+                    </form>
+                </details>
+            </div>
+        </div>
+
 {% endblock %}
 
 {% block extra_css %}
