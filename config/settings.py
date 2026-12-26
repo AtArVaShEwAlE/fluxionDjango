@@ -77,7 +77,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'core.context.analytics',
             ],
         },
     },
@@ -220,17 +219,14 @@ if REDIS_URL:   # one shared counter store for all server processes (rate limits
     CACHES = {'default': {'BACKEND': 'django.core.cache.backends.redis.RedisCache', 'LOCATION': REDIS_URL}}
 # Content-Security-Policy. 'unsafe-inline' stays until templates have no inline <script>/onclick.
 # No frame-ancestors: shared charts and reports can be embedded; other pages use X-Frame-Options.
-# Cookieless analytics on public pages. Off until the Umami website ID is set.
-UMAMI_WEBSITE_ID = os.environ.get('UMAMI_WEBSITE_ID', '').strip()
-
 SECURE_CSP = {
     'default-src': [CSP.SELF],
-    'script-src': [CSP.SELF, CSP.UNSAFE_INLINE, 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://cloud.umami.is'],
+    'script-src': [CSP.SELF, CSP.UNSAFE_INLINE, 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com'],
     'style-src': [CSP.SELF, CSP.UNSAFE_INLINE, 'https://fonts.googleapis.com'],
     'font-src': [CSP.SELF, 'data:', 'https://fonts.gstatic.com'],
     'img-src': [CSP.SELF, 'data:', 'blob:'],
     'media-src': [CSP.SELF, 'blob:'],
-    'connect-src': [CSP.SELF, 'data:', 'blob:', 'https://gateway.umami.is'],
+    'connect-src': [CSP.SELF, 'data:', 'blob:'],
     'frame-src': [CSP.SELF, 'blob:'],
     'worker-src': [CSP.SELF, 'blob:'],
     'object-src': [CSP.SELF],
