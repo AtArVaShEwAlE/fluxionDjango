@@ -1,0 +1,7 @@
+.legal { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem 4rem; line-height: 1.7; overflow-wrap: anywhere; }
+.legal h1 { font-size: 2rem; margin-bottom: .25rem; }
+.legal h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+.legal p { margin-bottom: .75rem; }
+.legal ul { padding-left: 1.25rem; margin-bottom: .75rem; }
+.legal a { color: #157A56; text-decoration: underline; }
+.legal-date { color: #55655F; font-size: .9rem; }

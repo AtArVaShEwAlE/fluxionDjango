@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Terms of use - Fluxion{% endblock %}
+{% block seo %}{% include "partials/seo.html" with title="Terms of use - Fluxion" description="The rules for using Fluxion: your account, your content, acceptable use and liability." %}{% endblock %}
+{% block body_class %}page-info page-legal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/info-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/legal.css' %}">
+{% endblock %}
+
+{% block content %}
+<article class="legal">
+<h1>Terms of use</h1>
+<p class="legal-date">Last updated: 26 December 2026</p>
+<p>By using Fluxion, you agree to these terms.</p>
+<h2>Account</h2>
+<p>Give correct details and keep your password safe. You are responsible for activity on your account. If you are under 18, use Fluxion only with the consent of a parent or guardian.</p>
+<h2>Your content</h2>
+<p>You keep ownership of your data. You allow us to store, process and show it only to run the service. Upload only data that you have the right to use.</p>
+<h2>Acceptable use</h2>
+<p>Do not break the law, upload harmful files, attack or overload the service, access other people's data, or connect to systems without permission.</p>
+<h2>Public links</h2>
+<p>Anyone with a public link can view that item. Check the content before you share it.</p>
+<h2>Service</h2>
+<p>The service is provided "as is". It can change, stop or lose data. Keep your own copy of important files. As far as the law permits, we are not liable for indirect loss.</p>
+<h2>Ending access</h2>
+<p>You can stop at any time. We can suspend accounts that break these terms.</p>
+<h2>Law</h2>
+<p>The laws of India apply.</p>
+<h2>Contact</h2>
+<p><a href="mailto:fluxionhelp@gmail.com">fluxionhelp@gmail.com</a>. See also the <a href="{% url 'privacy' %}">privacy policy</a>.</p>
+</article>
+{% endblock %}

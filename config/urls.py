@@ -28,8 +28,17 @@ urlpatterns = [
     path('', include('streaming.urls')),
     path('', include('groups.urls')),
 ]
+handler403 = 'core.error_views.forbidden'
 handler404 = 'core.error_views.page_not_found'
 handler500 = 'core.error_views.server_error'
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+if settings.DEBUG:
+    from core import error_views
+    urlpatterns += [
+        path('preview-404', error_views.page_not_found),
+        path('preview-403', error_views.forbidden),
+        path('preview-500', error_views.server_error),
+    ]

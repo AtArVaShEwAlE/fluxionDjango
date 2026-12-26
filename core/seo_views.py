@@ -4,7 +4,7 @@ from django.shortcuts import redirect
 from django.urls import reverse
 
 # Public pages only. Never add share-token links here.
-PUBLIC_PAGES = ['landing', 'about', 'faq', 'contact', 'signup', 'login']
+PUBLIC_PAGES = ['landing', 'about', 'faq', 'contact', 'signup', 'login', 'privacy', 'terms']
 
 # Private app prefixes. Shared pages stay crawlable so link previews work;
 # their noindex tag keeps them out of search.

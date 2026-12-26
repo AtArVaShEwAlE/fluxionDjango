@@ -17,7 +17,7 @@ def check(name, ok):
     print('PASS' if ok else 'FAIL', name)
 
 
-for url in ['/', '/about', '/faq', '/contact', '/login', '/signup']:
+for url in ['/', '/about', '/faq', '/contact', '/login', '/signup', '/privacy', '/terms']:
     h = c.get(url).content.decode()
     check(url, h.count('name="description"') == 1 and 'rel="canonical"' in h
           and 'og-image' in h and 'noindex' not in h)
@@ -25,6 +25,12 @@ check('reset page noindex', 'noindex' in c.get('/forgot-password').content.decod
 r = c.get('/robots.txt')
 check('robots', r.status_code == 200 and b'Disallow: /admin/' in r.content and b'/shared' not in r.content)
 r = c.get('/sitemap.xml')
-check('sitemap', r.status_code == 200 and r.content.count(b'<loc>') == 6)
+check('sitemap', r.status_code == 200 and r.content.count(b'<loc>') == 8)
 check('favicon', c.get('/favicon.ico').status_code == 302)
+from django.test import RequestFactory
+from core import error_views
+rq = RequestFactory().get('/x')
+for fn, code in [(error_views.forbidden, 403), (error_views.page_not_found, 404), (error_views.server_error, 500)]:
+    r = fn(rq)
+    check(f'error {code}', r.status_code == code and b'Go Home' in r.content)
 print(fails, 'FAIL')

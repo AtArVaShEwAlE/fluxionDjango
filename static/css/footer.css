@@ -28,3 +28,4 @@
     .site-footer .sf-col { align-items: flex-start; }
     .site-footer .sf-meta, .site-footer .sf-word { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
+.site-footer .sf-meta a { color: inherit; text-decoration: underline; }

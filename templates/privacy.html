@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Privacy policy - Fluxion{% endblock %}
+{% block seo %}{% include "partials/seo.html" with title="Privacy policy - Fluxion" description="What data Fluxion collects, why, how long it is kept and how to ask for deletion." %}{% endblock %}
+{% block body_class %}page-info page-legal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/info-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/legal.css' %}">
+{% endblock %}
+
+{% block content %}
+<article class="legal">
+<h1>Privacy policy</h1>
+<p class="legal-date">Last updated: 26 December 2026</p>
+<p>Fluxion ("we") runs this service. Contact: <a href="mailto:fluxionhelp@gmail.com">fluxionhelp@gmail.com</a>.</p>
+<h2>Data we collect</h2>
+<ul>
+<li>Account: username, full name, email, and a hashed password.</li>
+<li>Content: files you upload or import, charts, reports, boards, live sources, group messages, comments and media.</li>
+<li>Contact form: the details and message you send.</li>
+<li>Technical: IP address and request details, used for security, rate limits and error logs.</li>
+</ul>
+<p>A database password that you enter to import a table is used once and is not saved.</p>
+<h2>Why we use it</h2>
+<p>To run your account, show your content, send password reset emails, answer messages and protect the service. We do not sell your data and we do not show ads.</p>
+<h2>Sharing</h2>
+<p>Group members can see what you share with a group. Anyone with a public link can see the item behind that link. Service providers that host the site or deliver email process data for us. Your browser loads fonts and chart libraries from Google Fonts, jsDelivr and cdnjs, which receive your IP address.</p>
+<h2>Cookies</h2>
+<p>We use cookies that are needed for login and form security. We do not use advertising or analytics cookies.</p>
+<h2>How long we keep it</h2>
+<p>We keep account data and content until you delete it or ask us to delete your account.</p>
+<h2 id="deletion">Your rights and data deletion</h2>
+<p>You can ask to see, correct or delete your data. Email <a href="mailto:fluxionhelp@gmail.com">fluxionhelp@gmail.com</a> from your account email with the subject "Data deletion request". We respond within 30 days. We may keep records that the law requires.</p>
+<h2>Complaints</h2>
+<p>Send privacy complaints to <a href="mailto:fluxionhelp@gmail.com">fluxionhelp@gmail.com</a>.</p>
+<h2>Changes</h2>
+<p>We will post changes on this page and update the date above.</p>
+</article>
+{% endblock %}

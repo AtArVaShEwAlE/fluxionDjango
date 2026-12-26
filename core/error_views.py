@@ -8,8 +8,15 @@ def page_not_found(request, exception=None):
     }, status=404)
 
 
-def server_error(request):
+def forbidden(request, exception=None):
     return render(request, 'error.html', {
+        'error': 'Access denied',
+        'message': 'You do not have permission to open this page.',
+    }, status=403)
+
+
+def server_error(request):
+    return render(None, 'error.html', {
         'error': 'Server error',
         'message': 'Something broke on our side. Try again in a bit.',
     }, status=500)
