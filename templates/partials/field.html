@@ -1,7 +1,7 @@
 <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
 {{ field }}
 {% if field.errors %}
-    <div class="error-message">
+    <div class="error-message" role="alert">
         {% for error in field.errors %}<span>{{ error }}</span>{% endfor %}
     </div>
 {% endif %}

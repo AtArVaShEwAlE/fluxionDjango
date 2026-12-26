@@ -5,3 +5,6 @@
 .legal ul { padding-left: 1.25rem; margin-bottom: .75rem; }
 .legal a { color: #157A56; text-decoration: underline; }
 .legal-date { color: #55655F; font-size: .9rem; }
+body.page-legal .legal, body.page-legal .legal h1, body.page-legal .legal h2,
+body.page-legal .legal p, body.page-legal .legal li { color: #10201A; }
+body.page-legal .legal .legal-date { color: #55655F; }
