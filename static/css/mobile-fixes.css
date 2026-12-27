@@ -1,0 +1,42 @@
+/* Phone layout fixes. Linked last in base.html so it wins over page styles. */
+@media (max-width: 640px) {
+    /* Create chart: centred empty state, padded recent list */
+    body.page-create-chart #noDataState .empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2rem 1rem 1.5rem !important; gap: .75rem; }
+    body.page-create-chart #noDataState .no-data-text { text-align: center; }
+    body.page-create-chart .recent-datasets { padding: 0 .9rem .9rem !important; text-align: left; }
+    body.page-create-chart .recent-datasets .recent-list { margin: 0; padding: 0; }
+    body.page-create-chart .recent-datasets .recent-item { display: flex; flex-direction: row !important; flex-wrap: nowrap; align-items: center; justify-content: space-between; padding: .75rem !important; gap: .75rem; }
+    body.page-create-chart .recent-datasets .recent-item .btn { flex: 0 0 auto; width: auto; margin: 0; }
+    body.page-create-chart .recent-datasets .recent-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+    /* Dashboard: each dataset is a small card, no sideways scroll */
+    body.page-dashboard .table-wrapper { overflow: visible !important; }
+    body.page-dashboard .datasets-table { display: block; width: 100%; min-width: 0 !important; }
+    body.page-dashboard .datasets-table thead { display: none !important; }
+    body.page-dashboard .datasets-table tbody { display: block; }
+    body.page-dashboard .datasets-table tr { display: grid; grid-template-columns: auto auto 1fr; gap: .25rem 1rem; padding: .9rem 0; border-bottom: 1px solid #dfe6e3; }
+    body.page-dashboard .datasets-table td { display: block; width: auto !important; padding: 0 !important; border: 0 !important; text-align: left !important; }
+    body.page-dashboard .datasets-table td.dataset-name { grid-column: 1 / -1; font-weight: 600; max-width: none; white-space: normal; overflow-wrap: anywhere; }
+    body.page-dashboard .datasets-table td:nth-child(2)::after { content: " rows"; }
+    body.page-dashboard .datasets-table td:nth-child(3)::after { content: " columns"; }
+    body.page-dashboard .datasets-table td.dataset-time { grid-column: 1 / -1; font-size: .8rem; color: #55655f; }
+    body.page-dashboard .datasets-table td.dataset-actions { grid-column: 1 / -1; display: flex !important; gap: .5rem; margin-top: .4rem; }
+    body.page-dashboard .datasets-table td.dataset-actions .btn-icon { width: auto; height: 40px; min-width: 44px; padding: 0 .9rem; margin: 0 !important; justify-content: center; }
+    body.page-dashboard .datasets-table td.dataset-actions .btn-icon.has-label { flex: 1; }
+
+    /* Live chart: stream buttons in one even row above the tab bar */
+    body.page-studio.page-live-data .live-bar-actions { position: fixed; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin: 0; padding: .5rem .6rem; background: #fff; border-top: 1px solid #dfe6e3; overflow: visible; }
+    body.page-studio.page-live-data .live-bar-actions .st-btn { width: 100%; min-width: 0; height: 42px; margin: 0; padding: 0 .25rem; justify-content: center; white-space: nowrap; font-size: .82rem; }
+    body.page-studio.page-live-data .live-page { padding-bottom: 72px; }
+
+    /* Live chart toolbar: equal columns */
+    body.page-live-data .live-chart-head { display: grid !important; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; }
+    body.page-live-data .live-chart-tools { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: stretch; gap: .6rem; width: 100%; margin: 0; }
+    body.page-live-data .chart-stats { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; margin: 0; }
+    body.page-live-data .chart-stats .stat-chip { min-width: 0; margin: 0; }
+    body.page-live-data .live-chart-tools .preview-actions { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; margin: 0; }
+    body.page-live-data .preview-actions label { grid-column: 1 / -1; }
+    body.page-live-data .preview-actions .btn { width: 100%; height: 42px; margin: 0; padding: 0 .25rem; justify-content: center; white-space: nowrap; font-size: .82rem; }
+    body.page-live-data .preview-actions .rec-timer { grid-column: 1 / -1; text-align: center; }
+    body.page-live-data .preview-actions .rec-timer[hidden] { display: none; }
+}
