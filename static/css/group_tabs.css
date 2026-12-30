@@ -17,3 +17,10 @@ body.page-group-detail .gd-sub-tab:focus-visible { outline: 2px solid var(--pa-a
     body.page-group-detail .gd-sub { padding: 0.5rem 0.75rem; }
     body.page-group-detail .gd-sub-tab { min-height: 44px; }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-group-detail .gd-sub { background: var(--pa-surface); border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-group-detail .gd-sub-tab { background: none; color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gd-sub-tab:hover { background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-group-detail .gd-sub-tab.active { background: #262f2a; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-group-detail .gd-sub-tab-danger.active { background: var(--pa-danger-soft); color: var(--pa-danger); }

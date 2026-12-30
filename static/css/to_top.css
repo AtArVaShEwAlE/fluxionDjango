@@ -12,3 +12,6 @@
     .to-top { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 }
 @media print { .to-top { display: none; } }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) .to-top { background: #1F9D6E; color: #fff; }

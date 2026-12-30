@@ -192,3 +192,17 @@ body.page-app .report-details-card {
         position: static;
     }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-app .chart-picker-item { border-color: var(--pa-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-app .chart-picker-item:hover { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-app .chart-picker-item.selected { border-color: var(--pa-accent); background: var(--pa-accent-soft); }
+:where(html[data-theme="dark"]) body.page-app .chart-picker-order { background: var(--pa-accent); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-app .chart-picker-title { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .chart-picker-meta { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .report-details-card label { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .report-selected-summary { background: var(--pa-bg-soft); border-color: var(--pa-border-strong); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .report-selected-summary.has-selection { border-color: var(--pa-accent); background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .report-details-card .form-input { color: var(--pa-ink); background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .report-details-card .form-input::placeholder { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .report-details-card .form-input:focus { border-color: var(--pa-accent); }

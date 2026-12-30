@@ -71,6 +71,7 @@ Child pages fill: page_class, studio_title, studio_status (optional), studio_act
     <div class="sb-actions" id="sbActions">{% block studio_actions %}{% endblock %}</div>
 
     {# Same ids and classes as the main navbar, so navbar.js keeps working #}
+    <button type="button" class="theme-toggle" id="themeToggle"></button>
     <div class="nv-user" id="nvUser">
         <button type="button" class="nv-trigger" id="nvTrigger" aria-haspopup="menu" aria-expanded="false" aria-controls="nvMenu" title="{{ user.username }}">
             <span class="nv-avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span>

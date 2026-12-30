@@ -302,3 +302,40 @@ body.page-info .navbar-links li a.active { color: var(--in-ink); background: var
 body.page-info .page-header { background: none; animation: none; }
 body.page-info .faq-item { animation: none; }
 body.page-info .btn-primary:hover { transform: none; box-shadow: none; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-info { --in-bg: #151917; --in-bg-soft: #1b211e; --in-ink: #dbe2df; --in-ink-soft: #b5c3bc; --in-accent-soft: #232b27; --in-border: #303b36; --in-border-strong: #303b36; background: var(--in-bg); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-info .navbar-container { background: rgba(21,25,23,0.9); border-bottom-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-info .navbar-links li a { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-info .navbar-links li a:hover { color: var(--in-ink); background: var(--in-bg-soft); }
+:where(html[data-theme="dark"]) body.page-info .navbar-links li a.active { color: var(--in-accent-dark); background: var(--in-accent-soft); }
+:where(html[data-theme="dark"]) body.page-info .login-btn { color: var(--in-ink); border-color: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-info .signup-btn, :where(html[data-theme="dark"]) body.page-info .user-btn { background: var(--in-accent); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-info .signup-btn:hover, :where(html[data-theme="dark"]) body.page-info .user-btn:hover { background: var(--in-accent-dark); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-info .footer { background: var(--in-bg); border-top-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-info .footer p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-info .page-header { background: radial-gradient(circle at 30% 0%, var(--in-accent-soft) 0%, transparent 60%); }
+:where(html[data-theme="dark"]) body.page-info .page-header h1 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-info .page-header p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-info .card { background: #151917; border-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-info .card:hover { border-color: var(--in-border-strong); border-left-color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-info .card-title, :where(html[data-theme="dark"]) body.page-info h3 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-info .card p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-info .auth-link { color: var(--in-accent-dark); background-image: linear-gradient(var(--in-accent), var(--in-accent)); }
+:where(html[data-theme="dark"]) body.page-info .auth-link:hover { color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-info .form-control { background: #151917; border-color: var(--in-border); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-info .form-control:focus { border-color: var(--in-accent); background: #151917; }
+:where(html[data-theme="dark"]) body.page-info .form-label { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-info .btn-primary { background-color: var(--in-accent); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-info .btn-primary:hover { background-color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-info #contactStatus { color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-info .faq-item { background: #151917; border-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-info .faq-item:hover { border-color: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-info .faq-item summary { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-info .faq-item summary::before { color: var(--in-accent-dark); background: var(--in-accent-soft); }
+:where(html[data-theme="dark"]) body.page-info .faq-answer { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-info .faq-answer p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-info .faq-answer code { background: var(--in-bg-soft); border-color: var(--in-border); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-info { --in-border: #303b36; }
+:where(html[data-theme="dark"]) body.page-info .navbar-links li a.active { color: var(--in-ink); background: var(--in-bg-soft); }
+:where(html[data-theme="dark"]) body.page-info .page-header { background: none; }

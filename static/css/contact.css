@@ -535,3 +535,45 @@ body.page-contact .ct-submit { height: 44px; padding: 0 1.25rem; border-radius: 
 body.page-contact .ct-submit::after { display: none; }
 body.page-contact .ct-submit:hover:not(:disabled) { transform: none; box-shadow: none; background: var(--in-accent-dark); }
 body.page-contact .ct-again { border-width: 1px; border-radius: 8px; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-contact .ct-hero { background: linear-gradient(180deg, var(--in-accent-soft) 0%, #151917 100%); }
+:where(html[data-theme="dark"]) body.page-contact .ct-blob-1 { background: #9BE3C6; }
+:where(html[data-theme="dark"]) body.page-contact .ct-blob-2 { background: #2e3833; }
+:where(html[data-theme="dark"]) body.page-contact .ct-eyebrow { background: #151917; border-color: var(--in-border-strong); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-dot { background: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-contact .ct-title { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-contact .ct-accent { background: linear-gradient(90deg, #1F9D6E, #34C08D, #157A56, #1F9D6E); color: transparent; }
+:where(html[data-theme="dark"]) body.page-contact .ct-lead { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-contact .ct-card { background: #151917; border-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-contact .ct-card::after { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(31, 157, 110, 0.13), transparent 60%); }
+:where(html[data-theme="dark"]) body.page-contact .ct-card:hover { border-color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-contact .ct-icon { background: var(--in-accent-soft); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-card:hover .ct-icon { background: var(--in-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-contact .ct-card h3 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-contact .ct-card p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-contact .ct-form-card { background: #151917; border-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-contact .ct-form-card::before { background: linear-gradient(90deg, #1F9D6E, #34C08D, #9BE3C6); }
+:where(html[data-theme="dark"]) body.page-contact .ct-field input, :where(html[data-theme="dark"]) body.page-contact .ct-field textarea { background: #151917; border-color: var(--in-border); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-contact .ct-field label { color: #a1b2a9; }
+:where(html[data-theme="dark"]) body.page-contact .ct-field input:focus, :where(html[data-theme="dark"]) body.page-contact .ct-field textarea:focus { border-color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-contact .ct-field input:focus + label, :where(html[data-theme="dark"]) body.page-contact .ct-field textarea:focus + label, :where(html[data-theme="dark"]) body.page-contact .ct-field input:not(:placeholder-shown) + label, :where(html[data-theme="dark"]) body.page-contact .ct-field textarea:not(:placeholder-shown) + label { color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-field.has-error input, :where(html[data-theme="dark"]) body.page-contact .ct-field.has-error textarea { border-color: #B3261E; }
+:where(html[data-theme="dark"]) body.page-contact .ct-field.has-error label { color: #de433a; }
+:where(html[data-theme="dark"]) body.page-contact .ct-error { color: #de433a; }
+:where(html[data-theme="dark"]) body.page-contact .ct-count { color: #a1b2a9; }
+:where(html[data-theme="dark"]) body.page-contact .ct-submit { background: linear-gradient(135deg, #157A56, #1F9D6E 55%, #34C08D); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-contact .ct-submit::after { background: linear-gradient(100deg, transparent, rgba(21,25,23,0.35), transparent); }
+:where(html[data-theme="dark"]) body.page-contact .ct-spinner { border-color: rgba(48,59,54,0.4); border-top-color: #303b36; }
+:where(html[data-theme="dark"]) body.page-contact .ct-status { color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-status.is-error { color: #de433a; }
+:where(html[data-theme="dark"]) body.page-contact .ct-success h3 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-contact .ct-success p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-contact .ct-again { background: #151917; border-color: var(--in-border-strong); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-contact .ct-again:hover { border-color: var(--in-accent); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-hero { background: none; }
+:where(html[data-theme="dark"]) body.page-contact .ct-accent, :where(html[data-theme="dark"]) .motion-ready body.page-contact .ct-accent { background: none; color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-card:hover { border-color: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-contact .ct-card:hover .ct-icon { background: var(--in-accent-soft); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-submit { background: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-contact .ct-submit:hover:not(:disabled) { background: var(--in-accent-dark); }

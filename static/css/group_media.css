@@ -65,3 +65,31 @@ body.page-group-detail .gm-chip { border-radius: 6px; font-weight: 500; }
 body.page-group-detail .gm-chip.active { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); font-weight: 600; }
 body.page-group-detail .gm-card { border-radius: 8px; }
 body.page-group-detail .gm-acts .btn { height: 28px; padding: 0 0.6rem; border-radius: 6px; font-size: 0.78rem; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-group-detail .gm-drop { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-drop.over { border-color: var(--pa-accent); background: var(--pa-accent-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-drop p { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-q { border-top-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-bar { background: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-bar-fill { background: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-q.gm-failed .gr-sub { color: #e44134; }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-q.gm-failed .gm-bar-fill { background: #b42318; }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-chip { border-color: var(--pa-border); background: #151917; color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-chip.active { border-color: var(--pa-accent); background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-card { border-color: var(--pa-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-preview { background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-preview img, :where(html[data-theme="dark"]) body.page-group-detail .gm-preview video { background: #000; }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-icon { background: #151917; border-color: var(--pa-border-strong); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-icon-pdf { color: #e44134; border-color: #482623; }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-name { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-group-detail #gmMsg.gm-bad { color: #e44134; }
+:where(html[data-theme="dark"]) .gm-lb { background: rgba(8, 14, 11, 0.94); color: #ffffff; }
+:where(html[data-theme="dark"]) .gm-lb-count { color: rgba(255, 255, 255, 0.7); }
+:where(html[data-theme="dark"]) .gm-lb-btn { border-color: rgba(48,59,54,0.35); background: transparent; color: #ffffff; }
+:where(html[data-theme="dark"]) .gm-lb-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+:where(html[data-theme="dark"]) .gm-lb-stage img, :where(html[data-theme="dark"]) .gm-lb-stage video { background: #000000; }
+:where(html[data-theme="dark"]) .gm-lb-nav { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+:where(html[data-theme="dark"]) .gm-lb-nav:hover { background: rgba(255, 255, 255, 0.25); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-folders { border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-group-detail .gm-chip.active { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); }

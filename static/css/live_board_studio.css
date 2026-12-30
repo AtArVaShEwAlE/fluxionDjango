@@ -254,3 +254,30 @@ body.page-studio.page-live-board .lb-panel.lb-dragging {
         padding: 8px;
     }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .studio-bar .status-indicator { background: none; color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-dirty { color: #f59723; }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .studio-bar:has(#lbDirty:not([hidden])) #lbSave:not(:disabled) { background: var(--st-accent-wash); border-color: var(--st-accent); color: var(--st-accent-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-side { background: var(--st-bg); border-right-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-main { background: var(--st-canvas); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-msg { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-msg.lb-bad { color: var(--st-danger); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-list li { background: none; border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-list .lb-name { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-tag { background: var(--st-canvas); border-color: var(--st-line); color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-form { border-top-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-sample { background: var(--st-canvas); border-color: var(--st-line); color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-chip { background: var(--st-bg); border-color: var(--st-line); color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-chip.running { background: var(--st-accent-wash); border-color: var(--st-accent); color: var(--st-accent-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-chip.warn { border-color: #D9A441; color: #f59723; }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-check { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-empty { background: var(--st-bg); border-color: var(--st-line-2); color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-panel { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-panel-head { border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-panel-title { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-panel-head button { background: var(--st-bg); border-color: var(--st-line-2); color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-panel-head button:hover { background: var(--st-hover); border-color: var(--st-line-2); color: var(--st-ink); }
+@media (max-width: 1000px) {
+:where(html[data-theme="dark"]) body.page-studio.page-live-board .lb-side { border-bottom-color: var(--st-line); }
+}

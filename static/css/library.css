@@ -239,3 +239,56 @@ html body.page-library.page-app .report-chart-panel { border-radius: 8px; }
     html body.page-library.page-app .is-list .chart-acts,
     html body.page-library.page-app .is-list .report-acts { padding-top: .7rem; border-top: 1px solid var(--pa-bg-soft); }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-head p { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-count { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-toolbar { background: var(--pa-bg-soft); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-search svg { color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-search input { border-color: var(--pa-border); background: #151917; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-search input:focus { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-toolbar .list-sort-select { border-color: var(--pa-border); background: #151917; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-chip { border-color: var(--pa-border); background: #151917; color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-chip:hover { border-color: var(--pa-accent); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-chip.active { background: var(--pa-accent); border-color: var(--pa-accent); color: #fff; }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-view { border-color: var(--pa-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-view-btn { background: none; color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-view-btn:hover { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-view-btn.active { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-none { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-card, :where(html[data-theme="dark"]) body.page-library.page-app .report-card { border-color: var(--pa-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-card:hover, :where(html[data-theme="dark"]) body.page-library.page-app .report-card:hover { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-ds { color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-acts, :where(html[data-theme="dark"]) body.page-library.page-app .report-acts { border-top-color: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .has-label { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-library.page-app .has-label:hover { background: var(--pa-accent); color: #fff; }
+:where(html[data-theme="dark"]) body.page-library.page-app .is-list .chart-thumb, :where(html[data-theme="dark"]) body.page-library.page-app .is-list .report-thumb { border-right-color: var(--pa-border); }
+@media (max-width: 700px) {
+:where(html[data-theme="dark"]) body.page-library.page-app .is-list .chart-thumb, :where(html[data-theme="dark"]) body.page-library.page-app .is-list .report-thumb { border-bottom-color: var(--pa-border); }
+}
+:where(html[data-theme="dark"]) body.page-library.page-app .modal-header { background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .report-chart-panel { background: #151917; }
+:where(html[data-theme="dark"]) body.page-library.page-app .modal-footer.mf { background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .mf-export { border-left-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-library.page-app .mf-check { color: var(--pa-ink-soft); }
+@media (max-width: 768px) {
+:where(html[data-theme="dark"]) body.page-library.page-app .mf-export { border-top-color: var(--pa-border); }
+}
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-count { color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-toolbar { background: none; }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-chip:hover { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-chip.active { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .lib-view-btn.active { background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-card:hover, :where(html[data-theme="dark"]) body.page-library.page-app .report-card:hover { border-color: var(--pa-border-strong); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-type-tag, :where(html[data-theme="dark"]) body.page-library.page-app .report-chart-count { background: var(--pa-bg-soft); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-act, :where(html[data-theme="dark"]) body.page-library.page-app .report-act { background: none; color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-act:hover, :where(html[data-theme="dark"]) body.page-library.page-app .report-act:hover { background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .chart-act-danger:hover, :where(html[data-theme="dark"]) body.page-library.page-app .report-act-danger:hover { background: var(--pa-danger-soft); color: var(--pa-danger); }
+:where(html[data-theme="dark"]) body.page-library.page-app .has-label { border-color: var(--pa-border); background: #151917; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .has-label:hover { border-color: var(--pa-border-strong); background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-library.page-app .card .empty-icon svg { color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-library.page-app .modal-header { background: #151917; }
+:where(html[data-theme="dark"]) body.page-library.page-app .modal-footer.mf { background: #151917; }
+@media (max-width: 700px) {
+:where(html[data-theme="dark"]) body.page-library.page-app .is-list .chart-acts, :where(html[data-theme="dark"]) body.page-library.page-app .is-list .report-acts { border-top-color: var(--pa-bg-soft); }
+}

@@ -629,3 +629,68 @@ body.page-studio.page-create-chart .no-chart-state p {
         padding: 10px;
     }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .no-data-state { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .no-data-bar .empty-icon { background: none; color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .no-data-text h4 { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .no-data-text p { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .recent-datasets { border-top-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .recent-datasets h5 { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .recent-item { background: none; border-top-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .recent-name { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .recent-meta { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #updateChartBtn { background: var(--st-bg); border-color: var(--st-line-2); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #updateChartBtn:hover:not(:disabled) { background: var(--st-hover); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #updateChartBtn:disabled { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #saveChartBtn:not(:disabled) { background: var(--st-accent); border-color: var(--st-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .cc-actions:has(#saveChartBtn[style*="block"]) #saveChartBtn:hover:not(:disabled) { background: var(--st-accent-ink); border-color: var(--st-accent-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-config-top { background: var(--st-bg); border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .edit-banner { background: var(--st-canvas); border-color: var(--st-line); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .edit-banner svg { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .dataset-info { background: none; }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .dataset-title-row h4 { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .dataset-meta { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .dataset-info .chart-suggest { border-top-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-suggest h5 { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .suggest-chip { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .suggest-chip:hover { background: var(--st-hover); border-color: var(--st-line-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .suggest-chip strong { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .suggest-chip span { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .config-section { background: none; }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .type-head .config-label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .type-toggle { background: var(--st-bg); border-color: var(--st-line-2); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .type-toggle:hover { background: var(--st-hover); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .type-action { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .type-caret { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-type-suggestion { background: none; color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-type-group h6 { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-type-btn { background: var(--st-bg); border-color: var(--st-line); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-type-btn:hover { background: var(--st-hover); border-color: var(--st-line-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-type-btn.active { background: var(--st-accent-wash); border-color: var(--st-accent); color: var(--st-accent-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-type-btn span { color: inherit; }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-guide { background: var(--st-canvas); border-color: var(--st-line); color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-guide-head strong { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-guide-head span { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-guide dt { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-guide dd { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-title-section label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-title-input { background: var(--st-bg); border-color: var(--st-line-2); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-title-input:focus { border-color: var(--st-accent); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .axis-config-panel { background: var(--st-bg); border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .axis-config-panel .config-label { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .field-group label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .axis-config-panel .btn-add-y, :where(html[data-theme="dark"]) body.page-studio.page-create-chart .btn-add-y { background: none; color: var(--st-accent-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .btn-add-y:hover:not(:disabled) { background: none; }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .customise-panel { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .axis-config-panel .customise-panel > summary { background: transparent; color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .axis-config-panel .customise-panel > summary:hover { background: var(--st-hover); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .customise-body { border-top-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .customise-body label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .customise-body .opt-check { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .preview-panel { background: var(--st-canvas); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-preview-card { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-preview-card .card-title { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .chart-preview-card .preview-actions label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .no-chart-state h4 { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-create-chart .no-chart-state p { color: var(--st-ink-3); }

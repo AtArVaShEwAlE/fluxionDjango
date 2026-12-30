@@ -22,3 +22,11 @@ body.page-group-build .gb-empty { font-size: .85rem; opacity: .65; margin: 0; }
 body.page-group-build .gb-foot { display: flex; gap: .6rem; justify-content: flex-end; margin-top: 1.25rem; align-items: center; flex-wrap: wrap; }
 body.page-group-build .gb-msg { color: #C4342C; font-size: .85rem; margin-right: auto; }
 @media (max-width: 768px) { body.page-group-build .gb-cols { grid-template-columns: 1fr; } }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-group-item .gi-panel { background: #151917; border-color: #303b36; }
+:where(html[data-theme="dark"]) body.page-group-build .gb-title { border-color: #303b36; }
+:where(html[data-theme="dark"]) body.page-group-build .gb-col { background: #151917; border-color: #303b36; }
+:where(html[data-theme="dark"]) body.page-group-build .gb-row { border-top-color: #303b36; }
+:where(html[data-theme="dark"]) body.page-group-build .gb-row button, :where(html[data-theme="dark"]) body.page-group-build .gb-row select { border-color: #303b36; background: #151917; }
+:where(html[data-theme="dark"]) body.page-group-build .gb-msg { color: #C4342C; }

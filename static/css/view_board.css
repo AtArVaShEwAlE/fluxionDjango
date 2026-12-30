@@ -228,3 +228,23 @@ body.page-view-board .board-tile h4 { margin-bottom: 0.6rem; font-size: 0.95rem;
     body.page-view-board .board-view-actions .btn { min-height: 0; padding: 0.45rem 0.95rem; font-size: 0.85rem; }
     body.page-view-board .board-view-actions label { padding: 0 0.4rem; color: var(--pa-ink-soft); }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-view-board .board-share-input { background: var(--pa-bg-soft); color: var(--pa-ink); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-view-board .board-tile { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-view-board .board-tile h4 { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-view-board .board-tile-note { color: var(--pa-danger); }
+:where(html[data-theme="dark"]) body.page-view-board .board-empty { color: var(--pa-ink-soft); background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-view-board .board-slicer summary { border-color: var(--pa-border); background: #151917; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-view-board .board-slicer[open] summary { border-color: #1F9D6E; }
+:where(html[data-theme="dark"]) body.page-view-board .board-slicer-badge { background: #1F9D6E; color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-view-board .board-slicer-body { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-view-board .board-slicer-number { border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-view-board .board-slicer-note { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-view-board .board-filter-clear { background: transparent; color: #e44134; }
+:where(html[data-theme="dark"]) body.page-view-board #boardStatus { background: var(--pa-bg-soft); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-view-board .board-tile:hover { border-color: var(--pa-border-strong); }
+@media (min-width: 901px) {
+:where(html[data-theme="dark"]) body.page-view-board .board-view-actions { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-view-board .board-view-actions label { color: var(--pa-ink-soft); }
+}

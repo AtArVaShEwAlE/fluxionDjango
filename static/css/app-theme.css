@@ -500,3 +500,57 @@ body.page-app .navbar-container .nv-sep {
 body.page-app .flash-messages {
     top: 64px;
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-app { --pa-bg: #151917; --pa-bg-soft: #1b211e; --pa-surface: #151917; --pa-ink: #dbe2df; --pa-ink-soft: #b5c3bc; --pa-ink-faint: #8B968F; --pa-accent-soft: #232b27; --pa-border: #303b36; --pa-border-strong: #303b36; --pa-danger-soft: #1b211e; background: var(--pa-bg); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app h1, :where(html[data-theme="dark"]) body.page-app h2, :where(html[data-theme="dark"]) body.page-app h3 { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app p { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .navbar-container { background: rgba(21,25,23,0.92); border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .navbar-logo h3 { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .navbar-links li a { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .navbar-links li a:hover { color: var(--pa-ink); background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-app .navbar-links li a.active { color: var(--pa-accent-dark); background: var(--pa-accent-soft); }
+:where(html[data-theme="dark"]) body.page-app .user-btn { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .user-btn:hover { background: var(--pa-accent); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-app .user-dropdown { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .dropdown-item { color: var(--pa-ink); border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .dropdown-item:hover { background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .footer { background: var(--pa-bg); border-top-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .footer p { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .btn-primary { background: var(--pa-accent); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-app .btn-primary:hover { background: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .btn-secondary { background: #151917; color: var(--pa-ink); border-color: var(--pa-border-strong); }
+:where(html[data-theme="dark"]) body.page-app .btn-secondary:hover { background: var(--pa-bg-soft); border-color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .btn-danger { background: var(--pa-danger-soft); color: var(--pa-danger); }
+:where(html[data-theme="dark"]) body.page-app .btn-danger:hover { background: var(--pa-danger); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-app .card { background: var(--pa-surface); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .card-header { border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .card-title { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .page-header h1 { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .page-header p { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .stat-number { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .stat-label { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .loading-spinner { border-color: var(--pa-border); border-top-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .empty-state h3, :where(html[data-theme="dark"]) body.page-app .empty-state h4 { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .empty-state p { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .empty-icon { color: var(--pa-border-strong); }
+:where(html[data-theme="dark"]) body.page-app .alert-success { background: #1d2420; color: #3bdda4; border-color: #234837; }
+:where(html[data-theme="dark"]) body.page-app .alert-error, :where(html[data-theme="dark"]) body.page-app .alert-danger { background: var(--pa-danger-soft); color: #C4342C; border-color: #482623; }
+:where(html[data-theme="dark"]) body.page-app .alert-info { background: #1b211e; color: #1D4ED8; border-color: #233348; }
+:where(html[data-theme="dark"]) body.page-app .alert-close { color: inherit; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container { background: #151917; border-bottom-color: #303b36; }
+:where(html[data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a { color: #b3c1ba; }
+:where(html[data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a:hover { background: #202723; color: #d9e0dc; }
+:where(html[data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a.active { background: #262f2a; color: #d9e0dc; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-trigger { background: transparent; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-trigger:hover, :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-user.open .nv-trigger { background: #202723; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-avatar { background: #1F9D6E; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-menu-head { background: transparent; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item { color: #d9e0dc; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item svg { color: #b3c1ba; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item:hover, :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item:focus-visible { background: #202723; color: #d9e0dc; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item:hover svg, :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item:focus-visible svg { color: #b3c1ba; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item-danger, :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item-danger svg { color: #C8372D; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item-danger:hover, :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item-danger:focus-visible { background: #1c221f; color: #C8372D; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-item-danger:hover svg { color: #C8372D; }
+:where(html[data-theme="dark"]) body.page-app .navbar-container .nv-sep { background: #29322d; }

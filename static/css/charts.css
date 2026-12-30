@@ -473,3 +473,30 @@ body.page-app.page-charts .chart-act-danger:hover { background: var(--pa-danger-
     body.page-app.page-charts .chart-thumb .thumb-art svg { transition: none; }
     body.page-app.page-charts .chart-card:hover .thumb-art svg { transform: none; }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-app .list-search-input { border-color: var(--pa-accent); background: #151917; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .list-search-input:focus { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .list-sort-select { border-color: var(--pa-ink); background: #151917; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .chart-card { background: #151917; border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .chart-card:hover { border-color: var(--pa-border-strong); }
+:where(html[data-theme="dark"]) body.page-app .chart-card-body .icon-lg { color: var(--pa-accent); background: var(--pa-accent-soft); }
+:where(html[data-theme="dark"]) body.page-app .chart-title { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .chart-date { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .chart-card-footer { background: var(--pa-bg-soft); border-top-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .btn-success { background: var(--pa-accent) !important; color: #ffffff !important; }
+:where(html[data-theme="dark"]) body.page-app .btn-success:hover { background: var(--pa-accent-dark) !important; }
+:where(html[data-theme="dark"]) body.page-app .modal-overlay { background: rgba(16, 32, 26, 0.5); }
+:where(html[data-theme="dark"]) body.page-app .modal-content { background: #151917; }
+:where(html[data-theme="dark"]) body.page-app .modal-header { border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .modal-close { background: none; color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .modal-close:hover { background: var(--pa-bg-soft); color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .modal-footer { border-top-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-card { border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-card:hover { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-thumb { background: var(--pa-bg-soft); border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-thumb-icon { color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-type-tag { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-act { background: var(--pa-bg-soft); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-act:hover { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app.page-charts .chart-act-danger:hover { background: var(--pa-danger-soft); color: var(--pa-danger); }

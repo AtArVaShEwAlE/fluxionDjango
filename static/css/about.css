@@ -667,3 +667,57 @@ body.page-about .ab-btn-ghost { padding: 0.65rem 1.5rem; border-radius: 8px; tra
 body.page-about .ab-btn-light:hover { transform: none; box-shadow: none; background: var(--in-accent-soft); }
 body.page-about .ab-btn-ghost { border-width: 1px; }
 body.page-about .ab-btn-ghost:hover { transform: none; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-about .ab-hero { background: linear-gradient(180deg, var(--in-accent-soft) 0%, #151917 80%); }
+:where(html[data-theme="dark"]) body.page-about .ab-blob-1 { background: #9BE3C6; }
+:where(html[data-theme="dark"]) body.page-about .ab-blob-2 { background: #2e3833; }
+:where(html[data-theme="dark"]) body.page-about .ab-blob-3 { background: #2a5745; }
+:where(html[data-theme="dark"]) body.page-about .ab-eyebrow { background: #151917; border-color: var(--in-border-strong); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-dot { background: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-about .ab-title { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-about .ab-accent { background: linear-gradient(90deg, #1F9D6E, #34C08D, #157A56, #1F9D6E); color: transparent; }
+:where(html[data-theme="dark"]) body.page-about .ab-lead { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-about .ab-link { color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-link:hover { color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-about .ab-stat { background: #151917; border-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-about .ab-stat-num { color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-stat-label { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-about .ab-kicker { color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-about .ab-head h2 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-about .ab-story h2 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-about .ab-story p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-about .ab-quote { background: linear-gradient(#151917, #151917) padding-box,
+        linear-gradient(120deg, #1F9D6E, #2a5745, #1F9D6E) border-box; }
+:where(html[data-theme="dark"]) body.page-about .ab-quote p { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-about .ab-card { background: #151917; border-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-about .ab-card::after { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(31, 157, 110, 0.13), transparent 60%); }
+:where(html[data-theme="dark"]) body.page-about .ab-card:hover { border-color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-about .ab-icon { background: var(--in-accent-soft); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-card:hover .ab-icon { background: var(--in-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-about .ab-card h3 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-about .ab-card p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-about .ab-steps::before { background: linear-gradient(90deg, #1F9D6E, #9BE3C6); }
+:where(html[data-theme="dark"]) body.page-about .ab-step-num { background: #151917; border-color: var(--in-accent); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-step:hover .ab-step-num { background: var(--in-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-about .ab-step h3 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-about .ab-step p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-about .ab-chip { background: #151917; border-color: var(--in-border); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-about .ab-chip::before { background: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-about .ab-cta-card { background: linear-gradient(135deg, #157A56, #1F9D6E 55%, #34C08D); }
+:where(html[data-theme="dark"]) body.page-about .ab-cta-card::before, :where(html[data-theme="dark"]) body.page-about .ab-cta-card::after { background: rgba(255, 255, 255, 0.12); }
+:where(html[data-theme="dark"]) body.page-about .ab-cta-card h2 { color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-about .ab-cta-card p { color: rgba(255, 255, 255, 0.88); }
+:where(html[data-theme="dark"]) body.page-about .ab-btn-light { background: #151917; color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-btn-ghost { border-color: rgba(48,59,54,0.7); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-about .ab-btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+:where(html[data-theme="dark"]) body.page-about .ab-hero { background: none; }
+:where(html[data-theme="dark"]) body.page-about .ab-accent, :where(html[data-theme="dark"]) .motion-ready body.page-about .ab-accent { background: none; color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-kicker { color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-quote { border-color: var(--in-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-about .ab-card:hover { border-color: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-about .ab-card:hover .ab-icon { background: var(--in-accent-soft); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-steps::before, :where(html[data-theme="dark"]) .motion-ready body.page-about .ab-steps::before, :where(html[data-theme="dark"]) .motion-ready body.page-about .ab-steps.is-visible::before { background: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-about .ab-step:hover .ab-step-num { background: #151917; color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-cta-card { background: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-btn-light:hover { background: var(--in-accent-soft); }

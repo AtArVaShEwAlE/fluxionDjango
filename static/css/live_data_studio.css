@@ -373,3 +373,37 @@ body.page-studio.page-live-data .live-card-sub {
         min-height: 0;
     }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .status-indicator { background: none; color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-side { background: var(--st-bg); border-right-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-side .live-controls-card { background: none; }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-main { background: var(--st-canvas); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-main .live-chart-card { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-main .live-chart-container { background: none; }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-section { border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-side .live-section:last-of-type { border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .ls-head { background: none; color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .ls-head:hover { background: var(--st-hover); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .ls-summary { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .ls-caret { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .control-label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .form-help { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .api-result { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-chart-head { background: var(--st-bg); border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-status-line { background: none; color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-status-line.is-live { color: var(--st-accent-ink); background: none; }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .stat-chip { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .stat-chip em { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .stat-chip strong { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .preview-actions label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .btn.recording { border-color: var(--st-danger); color: var(--st-danger); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .chart-placeholder h4 { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .chart-placeholder p { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .placeholder-icon { background: var(--st-canvas); color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .data-flow-card { background: var(--st-bg); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .data-flow-card .card-title { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-card-sub { color: var(--st-ink-3); }
+@media (max-width: 1100px) {
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-side { border-top-color: var(--st-line); }
+}

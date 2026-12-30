@@ -40,3 +40,10 @@
     body.page-live-data .preview-actions .rec-timer { grid-column: 1 / -1; text-align: center; }
     body.page-live-data .preview-actions .rec-timer[hidden] { display: none; }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+@media (max-width: 640px) {
+:where(html[data-theme="dark"]) body.page-dashboard .datasets-table tr { border-bottom-color: #303b36; }
+:where(html[data-theme="dark"]) body.page-dashboard .datasets-table td.dataset-time { color: #b5c3bc; }
+:where(html[data-theme="dark"]) body.page-studio.page-live-data .live-bar-actions { background: #151917; border-top-color: #303b36; }
+}

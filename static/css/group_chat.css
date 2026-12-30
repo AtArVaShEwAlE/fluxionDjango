@@ -60,3 +60,22 @@ body.page-group-detail .gc-composer .btn { height: 40px; padding: 0 1.1rem; bord
         body.page-group-detail .gc-thread { height: calc(100dvh - 340px); }
     }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-group-detail .gd-n-chat:not(:empty) { background: var(--pa-accent); border-color: var(--pa-accent); color: #fff; }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-thread { background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-empty { color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-day span { background: #151917; border-color: var(--pa-border); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-av { color: #fff; background: hsl(calc(var(--h) * 47) 52% 40%); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-bubble { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-msg.mine .gc-bubble { background: var(--pa-accent-soft); border-color: #303b36; }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-name { color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-text { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-mention { background: rgba(31,157,110,.15); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-meta { color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-del { background: none; color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-del:hover { color: var(--pa-danger); }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-composer { border-top-color: var(--pa-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-err { color: var(--pa-danger); background: #151917; }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-viewer { border-top-color: var(--pa-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-group-detail .gc-av { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }

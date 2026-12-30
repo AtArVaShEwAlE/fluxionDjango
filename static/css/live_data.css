@@ -707,3 +707,56 @@ body.page-app.page-live-data .data-flow-card { margin: 0; border-radius: 0; bord
     body.page-app.page-live-data .live-main { min-height: 0; padding: 0.5rem; }
 }
 
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-app .live-controls-card, :where(html[data-theme="dark"]) body.page-app .live-chart-card, :where(html[data-theme="dark"]) body.page-app .data-flow-card { border-color: var(--pa-border); background: #151917; }
+:where(html[data-theme="dark"]) body.page-app .live-card-head, :where(html[data-theme="dark"]) body.page-app .live-chart-head { background: var(--pa-bg-soft); border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .live-card-sub { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .live-section { border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .live-section-title { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .live-step { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .status-indicator { background: #151917; border-color: var(--pa-border); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .status-dot { background: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-app .status-dot.connected { background: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .status-dot.streaming { background: #F59E0B; }
+:where(html[data-theme="dark"]) body.page-app .status-dot.paused { background: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-app .control-label { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .form-select, :where(html[data-theme="dark"]) body.page-app .form-control { border-color: var(--pa-border); background: #151917; color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .form-select:focus, :where(html[data-theme="dark"]) body.page-app .form-control:focus { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .form-select:disabled { background: var(--pa-bg-soft); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .form-control::placeholder { color: #9AA6A1; }
+:where(html[data-theme="dark"]) body.page-app .form-help { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .api-result { color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .live-actions { background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-app .chart-guide { background: var(--pa-accent-soft); border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .chart-guide-head { color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .chart-guide-head span { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .chart-guide dt { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .chart-guide dd { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .live-status-line { background: #151917; border-color: var(--pa-border); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .live-status-line.is-live { background: var(--pa-accent-soft); border-color: var(--pa-accent); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .stat-chip { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .stat-chip em { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .stat-chip strong { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .live-chart-container { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .placeholder-icon { background: var(--pa-accent-soft); color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .flow-node { background: var(--pa-bg-soft); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .flow-node.active { border-color: var(--pa-accent); background: var(--pa-accent-soft); }
+:where(html[data-theme="dark"]) body.page-app .node-icon { color: var(--pa-ink-faint); }
+:where(html[data-theme="dark"]) body.page-app .flow-node.active .node-icon { color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .node-label { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .data-particle { background: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .notification { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .notification span { color: inherit; }
+:where(html[data-theme="dark"]) body.page-app .notification-success { background: #1d2420; border-color: #234837; color: #3bdda4; }
+:where(html[data-theme="dark"]) body.page-app .notification-error { background: var(--pa-danger-soft); border-color: #482623; color: #C4342C; }
+:where(html[data-theme="dark"]) body.page-app .notification-info { background: #1b211e; border-color: #233348; color: #1D4ED8; }
+:where(html[data-theme="dark"]) body.page-app .notification button { background: none; color: inherit; }
+:where(html[data-theme="dark"]) body.page-app .rec-timer { color: #C4342C; }
+:where(html[data-theme="dark"]) body.page-app .rec-timer::before { background: #C4342C; }
+:where(html[data-theme="dark"]) body.page-app .btn.recording { border-color: #C4342C; color: #C4342C; }
+:where(html[data-theme="dark"]) body.page-app.page-live-data .live-head { border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app.page-live-data .live-side { background: #151917; border-right-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app.page-live-data .live-main { background: var(--pa-bg-soft); }
+@media (max-width: 1100px) {
+:where(html[data-theme="dark"]) body.page-app.page-live-data .live-side { border-top-color: var(--pa-border); }
+}

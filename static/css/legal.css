@@ -8,3 +8,9 @@
 body.page-legal .legal, body.page-legal .legal h1, body.page-legal .legal h2,
 body.page-legal .legal p, body.page-legal .legal li { color: #10201A; }
 body.page-legal .legal .legal-date { color: #55655F; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) .legal a { color: #3bdda4; }
+:where(html[data-theme="dark"]) .legal-date { color: #b5c3bc; }
+:where(html[data-theme="dark"]) body.page-legal .legal, :where(html[data-theme="dark"]) body.page-legal .legal h1, :where(html[data-theme="dark"]) body.page-legal .legal h2, :where(html[data-theme="dark"]) body.page-legal .legal p, :where(html[data-theme="dark"]) body.page-legal .legal li { color: #dbe2df; }
+:where(html[data-theme="dark"]) body.page-legal .legal .legal-date { color: #b5c3bc; }

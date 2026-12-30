@@ -47,3 +47,7 @@ html[data-theme="dark"] .fx-loader { background: #121614; }
 .theme-toggle:focus-visible { outline: 2px solid #1F9D6E; outline-offset: 2px; }
 .theme-toggle::before { content: "\263E"; color: #5E6662; }
 html[data-theme="dark"] .theme-toggle::before { content: "\2600"; color: #E7ECE9; }
+
+/* charts keep a white sheet until charts get dark colours (part 4) */
+html[data-theme="dark"] body.page-app canvas { background-color: #fff; border-radius: 6px; }
+html[data-theme="dark"] body[class] .studio-bar .theme-toggle::before { content: "\2600"; }

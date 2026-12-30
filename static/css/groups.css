@@ -105,3 +105,24 @@ body.page-groups .gr-chart-actions .btn { height: 42px; padding: 0 1.4rem; displ
 body.page-groups .gr-center { text-align: center; }
 body.page-groups a.btn-sm { text-decoration: none; }
 @media (max-width: 600px) { body.page-groups .gr-chart-box { height: 320px; } }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-groups .page-header a { color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-groups .gr-sub { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-groups .gr-input, :where(html[data-theme="dark"]) body.page-groups .gr-select { background: #151917; color: var(--pa-ink); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-groups .gr-input:focus, :where(html[data-theme="dark"]) body.page-groups .gr-select:focus { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-groups .gr-link { background: var(--pa-bg-soft); }
+:where(html[data-theme="dark"]) body.page-groups .gr-row { border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-groups .gr-row-main strong { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-groups .gr-foot { border-top-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-groups .gr-role { background: var(--pa-bg-soft); color: var(--pa-ink-soft); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-groups .gr-role-owner { background: var(--pa-accent); color: #ffffff; border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-groups .gr-role-admin { background: var(--pa-accent-soft); color: var(--pa-accent-dark); border-color: var(--pa-accent-soft); }
+:where(html[data-theme="dark"]) body.page-groups .gr-group { background: var(--pa-surface); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-groups .gr-group:hover { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-groups .gr-group-name { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-groups .gr-group-desc { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-groups .gr-danger { border-color: #482623; }
+:where(html[data-theme="dark"]) body.page-groups .gr-perm { background: var(--pa-bg-soft); color: var(--pa-ink-soft); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-groups .gr-perm-copy { background: #1f2622; color: #ffb71a; border-color: #483d23; }
+:where(html[data-theme="dark"]) body.page-groups .gr-perm-edit { background: var(--pa-accent-soft); color: var(--pa-accent-dark); border-color: var(--pa-accent-soft); }

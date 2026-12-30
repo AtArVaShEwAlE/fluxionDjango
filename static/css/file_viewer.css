@@ -115,3 +115,20 @@
 
 .fv-badge.fv-number { background: #E6F5EF; color: #157A56; }
 .fv-badge.fv-date { background: #E8EEFF; color: #3B5BDB; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) .fv-overlay { background: rgba(16, 32, 26, 0.55); }
+:where(html[data-theme="dark"]) .fv-panel { background: #151917; }
+:where(html[data-theme="dark"]) .fv-head { border-bottom-color: #303b36; }
+:where(html[data-theme="dark"]) .fv-close { background: none; color: #b5c3bc; }
+:where(html[data-theme="dark"]) .fv-bar { background: #1b211e; border-bottom-color: #303b36; }
+:where(html[data-theme="dark"]) .fv-info { color: #b5c3bc; }
+:where(html[data-theme="dark"]) .fv-msg { color: #b5c3bc; }
+:where(html[data-theme="dark"]) .fv-table th { background: #1b211e; border-bottom-color: #303b36; }
+:where(html[data-theme="dark"]) .fv-table td { border-bottom-color: #303b36; }
+:where(html[data-theme="dark"]) .fv-table .fv-rownum { background: #1b211e; color: #b5c3bc; border-right-color: #303b36; }
+:where(html[data-theme="dark"]) .fv-table tr.fv-hit td { background: #38321b; }
+:where(html[data-theme="dark"]) .fv-table tr.fv-hit td.fv-rownum { background: #574c2a; }
+:where(html[data-theme="dark"]) .fv-badge { background: #29322d; color: #b5c3bc; }
+:where(html[data-theme="dark"]) .fv-badge.fv-number { background: #232b27; color: #3bdda4; }
+:where(html[data-theme="dark"]) .fv-badge.fv-date { background: #1e2521; color: #3B5BDB; }

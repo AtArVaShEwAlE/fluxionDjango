@@ -276,3 +276,33 @@ body.page-faq .fq-empty { border-radius: 8px; }
 body.page-faq .fq-reset { padding: 0.5rem 1.1rem; border-radius: 8px; }
 body.page-faq .fq-reset:hover { transform: none; }
 body.page-faq .fq-help { padding: 1.5rem; border-radius: 8px; background: none; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-faq .fq-eyebrow { background: var(--in-accent-soft); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-faq .fq-header p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-search svg { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-search:focus-within svg { color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-faq .fq-search input { background: #151917; border-color: var(--in-border); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-faq .fq-search input::placeholder { color: #8A9A93; }
+:where(html[data-theme="dark"]) body.page-faq .fq-search input:focus { border-color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-faq .fq-clear { background: var(--in-bg-soft); color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-clear:hover { background: var(--in-accent-soft); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-faq .fq-chip { background: #151917; border-color: var(--in-border); color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-chip:hover { border-color: var(--in-accent); color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-faq .fq-chip.active { background: var(--in-accent); border-color: var(--in-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-faq .fq-actions { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-link { background: none; color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-faq .faq-item[open] { border-color: var(--in-accent); }
+:where(html[data-theme="dark"]) body.page-faq .fq-empty { border-color: var(--in-border-strong); color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-empty h3 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-faq .fq-empty p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-reset { background: var(--in-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-faq .fq-reset:hover { background: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-faq .fq-help { background: linear-gradient(135deg, var(--in-accent-soft), #151917); border-color: var(--in-border); }
+:where(html[data-theme="dark"]) body.page-faq .fq-help h3 { color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-faq .fq-help p { color: var(--in-ink-soft); }
+:where(html[data-theme="dark"]) body.page-faq .fq-chip:hover { border-color: var(--in-border-strong); background: var(--in-bg-soft); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-faq .fq-chip.active { border-color: var(--in-border-strong); background: var(--in-bg-soft); color: var(--in-ink); }
+:where(html[data-theme="dark"]) body.page-faq .faq-item:hover { border-color: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-faq .faq-item[open] { border-color: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-faq .fq-help { background: none; }

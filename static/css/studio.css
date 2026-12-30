@@ -694,3 +694,58 @@ body.page-studio .chart-guide dd {
     body.page-studio .sb-pages.open .sb-menu { animation: none; }
     body.page-studio .studio-bar .nv-menu { transition: none; }
 }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-studio { --st-bg: #151917; --st-canvas: #1c231f; --st-ink: #d9e0dc; --st-ink-2: #b3c1ba; --st-ink-3: #8E9692; --st-line: #303b36; --st-line-2: #303b36; --st-hover: #202723; --st-active: #262f2a; --st-accent-ink: #3bdda4; --st-accent-wash: #1f2622; --st-danger-wash: #1c221f; color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar { background: var(--st-bg); border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio .sb-brand { background: transparent; color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .sb-brand:hover, :where(html[data-theme="dark"]) body.page-studio .sb-pages.open .sb-brand { background: var(--st-hover); }
+:where(html[data-theme="dark"]) body.page-studio .sb-slash { color: var(--st-line-2); }
+:where(html[data-theme="dark"]) body.page-studio .sb-title { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .sb-status { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .sb-menu { background: var(--st-bg); border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio .sb-item { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .sb-item:hover, :where(html[data-theme="dark"]) body.page-studio .sb-item:focus-visible { background: var(--st-hover); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .sb-item.active { background: var(--st-active); }
+:where(html[data-theme="dark"]) body.page-studio .sb-item.sb-sub { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .sb-sep, :where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-sep { background: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio .sb-badge { background: var(--st-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-trigger { background: transparent; }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-trigger:hover, :where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-user.open .nv-trigger { background: var(--st-hover); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-avatar { background: var(--st-accent); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-menu { border-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-menu-head { background: transparent; }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item svg { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item:hover, :where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item:focus-visible { background: var(--st-hover); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item:hover svg { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item-danger, :where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item-danger svg { color: var(--st-danger); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item-danger:hover, :where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item-danger:focus-visible { background: var(--st-danger-wash); color: var(--st-danger); }
+:where(html[data-theme="dark"]) body.page-studio .studio-bar .nv-item-danger:hover svg { color: var(--st-danger); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn, :where(html[data-theme="dark"]) body.page-studio .btn { background: var(--st-bg); border-color: var(--st-line-2); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn:hover:not(:disabled), :where(html[data-theme="dark"]) body.page-studio .btn:hover:not(:disabled) { background: var(--st-hover); border-color: var(--st-line-2); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn:disabled, :where(html[data-theme="dark"]) body.page-studio .btn:disabled { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn-primary, :where(html[data-theme="dark"]) body.page-studio .btn-primary { background: var(--st-accent); border-color: var(--st-accent); color: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-studio .st-btn-primary:hover:not(:disabled), :where(html[data-theme="dark"]) body.page-studio .btn-primary:hover:not(:disabled) { background: var(--st-accent-ink); border-color: var(--st-accent-ink); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn-primary:disabled, :where(html[data-theme="dark"]) body.page-studio .btn-primary:disabled { background: var(--st-active); border-color: var(--st-line-2); color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn-danger { color: var(--st-danger); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn-danger:hover:not(:disabled) { background: var(--st-danger-wash); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn-danger:disabled { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .st-btn-ghost { border-color: transparent; background: transparent; color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .form-input, :where(html[data-theme="dark"]) body.page-studio .form-control, :where(html[data-theme="dark"]) body.page-studio .form-select { background-color: var(--st-bg); border-color: var(--st-line-2); color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E6662' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+:where(html[data-theme="dark"]) body.page-studio .form-input::placeholder, :where(html[data-theme="dark"]) body.page-studio .form-control::placeholder { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .form-input:focus, :where(html[data-theme="dark"]) body.page-studio .form-control:focus, :where(html[data-theme="dark"]) body.page-studio .form-select:focus { border-color: var(--st-accent); }
+:where(html[data-theme="dark"]) body.page-studio .live-section { border-bottom-color: var(--st-line); }
+:where(html[data-theme="dark"]) body.page-studio .ls-head { background: none; color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .ls-head:hover { background: var(--st-hover); }
+:where(html[data-theme="dark"]) body.page-studio .ls-summary { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .ls-caret { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .ls-more > summary { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .control-label { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .form-help { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .chart-guide { background: var(--st-canvas); border-color: var(--st-line); color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .chart-guide-head strong { color: var(--st-ink); }
+:where(html[data-theme="dark"]) body.page-studio .chart-guide-head span { color: var(--st-ink-3); }
+:where(html[data-theme="dark"]) body.page-studio .chart-guide dt { color: var(--st-ink-2); }
+:where(html[data-theme="dark"]) body.page-studio .chart-guide dd { color: var(--st-ink); }

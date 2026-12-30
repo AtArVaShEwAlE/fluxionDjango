@@ -253,3 +253,32 @@ body.page-boards .lib-tab { padding: 0.55rem 0.9rem; font-size: 0.9rem; }
 body.page-boards .lib-tab.active { color: var(--pa-ink); border-bottom-color: var(--pa-ink); }
 body.page-boards .lib-tab-n { border-radius: 6px; font-weight: 600; }
 body.page-boards .lib-tab.active .lib-tab-n { background: var(--pa-bg-soft); border-color: var(--pa-border); color: var(--pa-ink-soft); }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) body.page-create-board .field-group > label { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-create-board .form-input, :where(html[data-theme="dark"]) body.page-create-board .form-select { background: #151917; color: var(--pa-ink); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-create-board .form-input:focus, :where(html[data-theme="dark"]) body.page-create-board .form-select:focus { border-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-app .board-picker-item { background: #151917; border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .board-picker-item:hover { border-color: var(--pa-border-strong); }
+:where(html[data-theme="dark"]) body.page-app .board-picker-item.selected { border-color: var(--pa-accent); background: var(--pa-accent-soft); }
+:where(html[data-theme="dark"]) body.page-app .board-picker-title { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .board-picker-meta { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .board-layout-row { background: var(--pa-bg-soft); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .board-order-badge { background: var(--pa-accent); color: #ffffff; }
+:where(html[data-theme="dark"]) body.page-app .board-layout-title { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-app .board-row-btn { background: #151917; color: var(--pa-ink); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .board-row-btn:hover:not(:disabled) { border-color: var(--pa-accent); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-app .board-layout-empty { color: var(--pa-ink-soft); border-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-app .board-summary { background: var(--pa-bg-soft); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-app .board-summary.has-selection { background: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tabs { border-bottom-color: var(--pa-border); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tab { background: none; color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tab:hover { color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tab.active { color: var(--pa-accent-dark); border-bottom-color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tab-n { background: var(--pa-bg-soft); border-color: var(--pa-border); color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tab.active .lib-tab-n { background: var(--pa-accent-soft); border-color: var(--pa-accent-soft); color: var(--pa-accent-dark); }
+:where(html[data-theme="dark"]) body.page-boards .live-msg { color: var(--pa-ink-soft); }
+:where(html[data-theme="dark"]) body.page-boards .live-msg.live-bad { color: #e44134; }
+:where(html[data-theme="dark"]) body.page-boards .live-card .report-thumb-icon { color: var(--pa-accent); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tab.active { color: var(--pa-ink); border-bottom-color: var(--pa-ink); }
+:where(html[data-theme="dark"]) body.page-boards .lib-tab.active .lib-tab-n { background: var(--pa-bg-soft); border-color: var(--pa-border); color: var(--pa-ink-soft); }

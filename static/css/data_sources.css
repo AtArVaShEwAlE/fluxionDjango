@@ -22,3 +22,7 @@
 .ds-add p, .ds-add label { font-size: 0.78rem !important; line-height: 1.4; }
 .ds-add :is(input, select) { height: 2rem !important; font-size: 0.82rem !important; padding: 0 0.6rem !important; border-radius: 6px !important; }
 .ds-add button { height: 2rem !important; padding: 0 0.8rem !important; font-size: 0.8rem !important; }
+
+/* dark:start (made by tools/make_dark_css.py) */
+:where(html[data-theme="dark"]) :is(#sheetImport, #blendBox, #dbBox) :is(input, select) { color: inherit; background: transparent; border-color: rgba(127, 127, 127, 0.35); }
+:where(html[data-theme="dark"]) :is(#sheetImport, #blendBox, #dbBox) select option { color: #dbe2df; background: #151917; }
