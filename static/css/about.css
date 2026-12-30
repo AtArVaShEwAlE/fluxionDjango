@@ -712,12 +712,12 @@ body.page-about .ab-btn-ghost:hover { transform: none; }
 :where(html[data-theme="dark"]) body.page-about .ab-btn-ghost { border-color: rgba(48,59,54,0.7); color: #FFFFFF; }
 :where(html[data-theme="dark"]) body.page-about .ab-btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
 :where(html[data-theme="dark"]) body.page-about .ab-hero { background: none; }
-:where(html[data-theme="dark"]) body.page-about .ab-accent, :where(html[data-theme="dark"]) .motion-ready body.page-about .ab-accent { background: none; color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-about .ab-accent, html:where([data-theme="dark"]).motion-ready body.page-about .ab-accent { background: none; color: var(--in-accent-dark); }
 :where(html[data-theme="dark"]) body.page-about .ab-kicker { color: var(--in-accent-dark); }
 :where(html[data-theme="dark"]) body.page-about .ab-quote { border-color: var(--in-border); background: #151917; }
 :where(html[data-theme="dark"]) body.page-about .ab-card:hover { border-color: var(--in-border-strong); }
 :where(html[data-theme="dark"]) body.page-about .ab-card:hover .ab-icon { background: var(--in-accent-soft); color: var(--in-accent-dark); }
-:where(html[data-theme="dark"]) body.page-about .ab-steps::before, :where(html[data-theme="dark"]) .motion-ready body.page-about .ab-steps::before, :where(html[data-theme="dark"]) .motion-ready body.page-about .ab-steps.is-visible::before { background: var(--in-border-strong); }
+:where(html[data-theme="dark"]) body.page-about .ab-steps::before, html:where([data-theme="dark"]).motion-ready body.page-about .ab-steps::before, html:where([data-theme="dark"]).motion-ready body.page-about .ab-steps.is-visible::before { background: var(--in-border-strong); }
 :where(html[data-theme="dark"]) body.page-about .ab-step:hover .ab-step-num { background: #151917; color: var(--in-accent-dark); }
 :where(html[data-theme="dark"]) body.page-about .ab-cta-card { background: var(--in-accent-dark); }
 :where(html[data-theme="dark"]) body.page-about .ab-btn-light:hover { background: var(--in-accent-soft); }

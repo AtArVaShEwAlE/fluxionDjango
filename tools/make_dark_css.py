@@ -60,7 +60,7 @@ def walk(css):
             if p.startswith('--'):
                 if not HEX.search(v): continue
                 if re.search(r'line|border|-bd',p): kind='border'
-                elif re.search(r'ink|text|-fg',p): kind='text'
+                elif re.search(r'ink|text|-fg|-(h|p|mute|muted|ico)$',p): kind='text'
                 elif re.search(r'bg|surface|canvas|hover|active|wash|soft',p): kind='bg'
                 else: continue
             elif p in ('background','background-color','background-image'): kind='bg'
@@ -78,7 +78,8 @@ def walk(css):
             for x in split(head):
                 x=x.strip()
                 if x in (':root','html'): sels.append('html[data-theme="dark"]')
-                else: sels.append(P+re.sub(r'^html\b(\[[^\]]*\])?\s*','',x))
+                elif re.match(r'html(?![\w-])',x): sels.append('html:where([data-theme="dark"])'+x[4:])
+                else: sels.append(P+x)
             o+=', '.join(sels)+' { '+' '.join(decl)+' }\n'
     return o
 MARK='/* dark:start (made by tools/make_dark_css.py) */'

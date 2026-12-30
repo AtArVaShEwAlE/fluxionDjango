@@ -2165,7 +2165,7 @@ body.page-landing .lx-q summary:focus-visible {
 :where(html[data-theme="dark"]) body.page-landing .lx-steps::before { background: var(--ln-border); }
 :where(html[data-theme="dark"]) body.page-landing .lx-steps::after { background: linear-gradient(90deg, #1F9D6E, #34C08D); }
 @media (min-width: 961px) {
-:where(html[data-theme="dark"]) .lx-motion body.page-landing .lx-steps.lx-in::before { background: linear-gradient(90deg,
+html:where([data-theme="dark"]).lx-motion body.page-landing .lx-steps.lx-in::before { background: linear-gradient(90deg,
             var(--ln-border) 0%,
             var(--ln-border) 38%,
             rgba(31, 157, 110, 0.55) 50%,

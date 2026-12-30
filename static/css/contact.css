@@ -572,7 +572,7 @@ body.page-contact .ct-again { border-width: 1px; border-radius: 8px; }
 :where(html[data-theme="dark"]) body.page-contact .ct-again { background: #151917; border-color: var(--in-border-strong); color: var(--in-ink); }
 :where(html[data-theme="dark"]) body.page-contact .ct-again:hover { border-color: var(--in-accent); color: var(--in-accent-dark); }
 :where(html[data-theme="dark"]) body.page-contact .ct-hero { background: none; }
-:where(html[data-theme="dark"]) body.page-contact .ct-accent, :where(html[data-theme="dark"]) .motion-ready body.page-contact .ct-accent { background: none; color: var(--in-accent-dark); }
+:where(html[data-theme="dark"]) body.page-contact .ct-accent, html:where([data-theme="dark"]).motion-ready body.page-contact .ct-accent { background: none; color: var(--in-accent-dark); }
 :where(html[data-theme="dark"]) body.page-contact .ct-card:hover { border-color: var(--in-border-strong); }
 :where(html[data-theme="dark"]) body.page-contact .ct-card:hover .ct-icon { background: var(--in-accent-soft); color: var(--in-accent-dark); }
 :where(html[data-theme="dark"]) body.page-contact .ct-submit { background: var(--in-accent); }

@@ -539,9 +539,9 @@ body.page-app .flash-messages {
 :where(html[data-theme="dark"]) body.page-app .alert-info { background: #1b211e; color: #1D4ED8; border-color: #233348; }
 :where(html[data-theme="dark"]) body.page-app .alert-close { color: inherit; }
 :where(html[data-theme="dark"]) body.page-app .navbar-container { background: #151917; border-bottom-color: #303b36; }
-:where(html[data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a { color: #b3c1ba; }
-:where(html[data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a:hover { background: #202723; color: #d9e0dc; }
-:where(html[data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a.active { background: #262f2a; color: #d9e0dc; }
+html:where([data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a { color: #b3c1ba; }
+html:where([data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a:hover { background: #202723; color: #d9e0dc; }
+html:where([data-theme="dark"]) body[class].page-app .navbar-container .navbar-links li a.active { background: #262f2a; color: #d9e0dc; }
 :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-trigger { background: transparent; }
 :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-trigger:hover, :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-user.open .nv-trigger { background: #202723; }
 :where(html[data-theme="dark"]) body.page-app .navbar-container .nv-avatar { background: #1F9D6E; }

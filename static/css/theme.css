@@ -51,3 +51,10 @@ html[data-theme="dark"] .theme-toggle::before { content: "\2600"; color: #E7ECE9
 /* charts keep a white sheet until charts get dark colours (part 4) */
 html[data-theme="dark"] body.page-app canvas { background-color: #fff; border-radius: 6px; }
 html[data-theme="dark"] body[class] .studio-bar .theme-toggle::before { content: "\2600"; }
+
+/* buttons on green boxes stay white */
+html[data-theme="dark"] body.page-landing .lx-cta-card .ln-btn-primary,
+html[data-theme="dark"] body.page-about .ab-btn-light { background: #fff; color: #157A56; }
+
+/* feature cards: one dark surface */
+html[data-theme="dark"] body.page-landing .lf-grid .lf-card[data-cat] > .lf-in { background: #1d2420; }

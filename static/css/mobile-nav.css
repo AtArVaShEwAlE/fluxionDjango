@@ -294,14 +294,14 @@
 
 /* dark:start (made by tools/make_dark_css.py) */
 @media (max-width: 900px) {
-:where(html[data-theme="dark"]) body[class] .navbar-container { background: rgba(21,25,23,0.94); border-bottom-color: #303b36; }
+html:where([data-theme="dark"]) body[class] .navbar-container { background: rgba(21,25,23,0.94); border-bottom-color: #303b36; }
 :where(html[data-theme="dark"]) .tabbar { background: rgba(21,25,23,0.96); border-top-color: #303b36; }
 :where(html[data-theme="dark"]) .tabbar .tab { color: #b5c3bc; }
 :where(html[data-theme="dark"]) .tabbar .tab:active { background: #1b211e; }
 :where(html[data-theme="dark"]) .tabbar .tab.active { color: #3bdda4; background: #232b27; }
 }
 @media (max-width: 900px) {
-:where(html[data-theme="dark"]) body[class] .navbar-container { background: #151917; }
+html:where([data-theme="dark"]) body[class] .navbar-container { background: #151917; }
 :where(html[data-theme="dark"]) .tabbar { background: #151917; }
 :where(html[data-theme="dark"]) .tabbar .tab.active { background: transparent; color: #d9e0dc; }
 :where(html[data-theme="dark"]) .tabbar .tab:active { background: #202723; }

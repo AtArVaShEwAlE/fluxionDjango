@@ -321,6 +321,9 @@ body.page-landing .lx-cta-btn::after { display: none; }
 
 body.page-landing .lf-card[data-cat] { --t-bg: #FFFFFF; --t-bd: #E3E9E6; --t-bdh: #CBD6D1; --t-h: #10201A; --t-p: #55655F; --t-ico-bg: #E6F5EF; --t-ico: #157A56; --t-tag-bg: #F6F9F7; --t-tag-bd: #E3E9E6; --t-tag-ink: #55655F; }
 
+/* every feature card looks the same, in both themes */
+body.page-landing .lf-grid .lf-card[data-cat] > .lf-in { background: #ffffff; }
+
 /* dark:start (made by tools/make_dark_css.py) */
 :where(html[data-theme="dark"]) body.page-landing .lf-sec { background: var(--ln-bg-soft, #1b211e); border-top-color: #303b36; border-bottom-color: #303b36; }
 :where(html[data-theme="dark"]) body.page-landing .lf-eyebrow { background: var(--ln-accent-soft, #232b27); border-color: rgba(31, 157, 110, .18); color: var(--ln-accent-dark, #3bdda4); }
@@ -408,7 +411,7 @@ body.page-landing .lf-card[data-cat] { --t-bg: #FFFFFF; --t-bd: #E3E9E6; --t-bdh
 :where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="live"].is-hover .lf-in { border-color: #303b36; }
 :where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="live"].is-hover .lf-tag { background: rgba(255, 255, 255, 0.28); border-color: rgba(48,59,54,0.5); color: #ffffff; }
 :where(html[data-theme="dark"]) body.page-landing .lx-hero { background: #151917; }
-:where(html[data-theme="dark"]) .lx-motion body.page-landing .lx-grad, :where(html[data-theme="dark"]) body.page-landing .lx-grad { background: none; color: #3bdda4; }
+html:where([data-theme="dark"]).lx-motion body.page-landing .lx-grad, :where(html[data-theme="dark"]) body.page-landing .lx-grad { background: none; color: #3bdda4; }
 :where(html[data-theme="dark"]) body.page-landing .lf-eyebrow, :where(html[data-theme="dark"]) body.page-landing .lg-eyebrow, :where(html[data-theme="dark"]) body.page-landing .ln-section-head .ln-eyebrow, :where(html[data-theme="dark"]) body.page-landing .lx-section:not(.lx-live-sec) .lx-split-copy .ln-eyebrow, :where(html[data-theme="dark"]) body.page-landing .lx-live-sec .ln-eyebrow { background: none; color: #3bdda4; }
 :where(html[data-theme="dark"]) body.page-landing .lx-live-sec .ln-eyebrow { color: #9AD9BC; }
 :where(html[data-theme="dark"]) body.page-landing .lx-strip-inner { background: #39463f; border-color: #303b36; }
@@ -417,10 +420,10 @@ body.page-landing .lf-card[data-cat] { --t-bg: #FFFFFF; --t-bd: #E3E9E6; --t-bdh
 :where(html[data-theme="dark"]) body.page-landing .lx-seg-btn.active { background: #151917; border-color: #157A56; color: #3bdda4; }
 :where(html[data-theme="dark"]) body.page-landing .lf-sec { background: #151917; }
 :where(html[data-theme="dark"]) body.page-landing .lf-card.lf-in { background: none; }
-:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="build"] { --t-bg: #151917; --t-bd: #303b36; --t-bdh: #303b36; --t-ico-bg: #232b27; --t-tag-bg: #1b211e; --t-tag-bd: #303b36; --t-tag-ink: #b5c3bc; }
-:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="team"] { --t-bg: #1f2622; --t-bd: #303b36; --t-bdh: #303b36; --t-ico-bg: #151917; --t-tag-bg: #151917; --t-tag-bd: #303b36; --t-tag-ink: #b5c3bc; }
-:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="share"] { --t-bg: #232b27; --t-bd: #303b36; --t-bdh: #8FD0B5; --t-ico-bg: #151917; --t-tag-bg: #151917; --t-tag-bd: #303b36; --t-tag-ink: #3bdda4; }
-:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="live"] { --t-bg: #157A56; --t-bd: #157A56; --t-bdh: #0F5F43; --t-ico-bg: rgba(255, 255, 255, 0.18); --t-tag-bg: rgba(255, 255, 255, 0.16); --t-tag-bd: rgba(48,59,54,0.35); --t-tag-ink: #FFFFFF; }
+:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="build"] { --t-bg: #151917; --t-bd: #303b36; --t-bdh: #303b36; --t-h: #dbe2df; --t-p: #b5c3bc; --t-ico-bg: #232b27; --t-ico: #3bdda4; --t-tag-bg: #1b211e; --t-tag-bd: #303b36; --t-tag-ink: #b5c3bc; }
+:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="team"] { --t-bg: #1f2622; --t-bd: #303b36; --t-bdh: #303b36; --t-h: #dbe2df; --t-p: #b5c3bc; --t-ico-bg: #151917; --t-ico: #3bdda4; --t-tag-bg: #151917; --t-tag-bd: #303b36; --t-tag-ink: #b5c3bc; }
+:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="share"] { --t-bg: #232b27; --t-bd: #303b36; --t-bdh: #8FD0B5; --t-h: #dbe2df; --t-p: #c2cdc7; --t-ico-bg: #151917; --t-ico: #3bdda4; --t-tag-bg: #151917; --t-tag-bd: #303b36; --t-tag-ink: #3bdda4; }
+:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat="live"] { --t-bg: #157A56; --t-bd: #157A56; --t-bdh: #0F5F43; --t-h: #FFFFFF; --t-p: rgba(255, 255, 255, 0.92); --t-ico-bg: rgba(255, 255, 255, 0.18); --t-ico: #FFFFFF; --t-tag-bg: rgba(255, 255, 255, 0.16); --t-tag-bd: rgba(48,59,54,0.35); --t-tag-ink: #FFFFFF; }
 :where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat] > .lf-in { background: var(--t-bg); border-color: var(--t-bd); }
 :where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat].is-hover > .lf-in { background: var(--t-bg); border-color: var(--t-bdh); }
 :where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat] .lf-tag, :where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat].is-hover .lf-tag { background: var(--t-tag-bg); border-color: var(--t-tag-bd); color: var(--t-tag-ink); }
@@ -438,4 +441,5 @@ body.page-landing .lf-card[data-cat] { --t-bg: #FFFFFF; --t-bd: #E3E9E6; --t-bdh
 :where(html[data-theme="dark"]) body.page-landing .lx-q[open] { background: #232b27; border-color: #303b36; }
 :where(html[data-theme="dark"]) body.page-landing .lx-q[open] summary::after { background: #157A56; }
 :where(html[data-theme="dark"]) body.page-landing .lx-cta-card { background: #1A362C; }
-:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat] { --t-bg: #151917; --t-bd: #303b36; --t-bdh: #303b36; --t-ico-bg: #232b27; --t-tag-bg: #1b211e; --t-tag-bd: #303b36; --t-tag-ink: #b5c3bc; }
+:where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat] { --t-bg: #151917; --t-bd: #303b36; --t-bdh: #303b36; --t-h: #dbe2df; --t-p: #b5c3bc; --t-ico-bg: #232b27; --t-ico: #3bdda4; --t-tag-bg: #1b211e; --t-tag-bd: #303b36; --t-tag-ink: #b5c3bc; }
+:where(html[data-theme="dark"]) body.page-landing .lf-grid .lf-card[data-cat] > .lf-in { background: #151917; }
