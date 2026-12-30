@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="{% static 'css/cards.css' %}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
+    {% include "partials/loader.html" %}
     {% block navbar %}
     <!-- Navigation Container -->
     <div class="navbar-container">
