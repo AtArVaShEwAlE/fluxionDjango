@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="{% static 'css/mobile-app.css' %}?v=2">
     <link rel="stylesheet" href="{% static 'css/mobile-public.css' %}">
     <link rel="stylesheet" href="{% static 'css/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <script>(function(){var t;try{t=localStorage.getItem('fxTheme');}catch(e){}if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
     {% include "partials/loader.html" %}
@@ -63,6 +65,7 @@
         </nav>        
         <!-- Right: Profile/Auth Section -->
         <div class="navbar-profile">
+            <button type="button" class="theme-toggle" id="themeToggle"></button>
             {% if user.is_authenticated %}
                 <div class="nv-user" id="nvUser">
                     <button type="button" class="nv-trigger" id="nvTrigger" aria-haspopup="menu" aria-expanded="false" aria-controls="nvMenu">
@@ -118,6 +121,7 @@
 
     <!-- Scripts -->
     <script src="{% static 'js/base.js' %}?v=2"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
     <script src="{% static 'js/navbar.js' %}"></script>
     <script src="{% static 'js/mobile-nav.js' %}"></script>
     {% if user.is_authenticated %}<script src="{% static 'js/live_socket.js' %}"></script><script src="{% static 'js/nav_badge.js' %}"></script>{% endif %}

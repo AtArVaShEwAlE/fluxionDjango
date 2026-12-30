@@ -1,0 +1,49 @@
+/* Dark theme. Part 1: colour variables, navbar, tab bar, common surfaces. */
+html[data-theme="dark"] { color-scheme: dark; }
+
+html[data-theme="dark"] body.page-app {
+    --pa-bg: #121614; --pa-bg-soft: #181E1B; --pa-surface: #1A201D;
+    --pa-ink: #E7ECE9; --pa-ink-soft: #A7B3AD; --pa-ink-faint: #7F8B85;
+    --pa-accent-soft: #163529; --pa-border: #2C3531; --pa-border-strong: #3D4843;
+    --pa-danger-soft: #3A1D1B;
+}
+html[data-theme="dark"] body.page-info {
+    --in-bg: #121614; --in-bg-soft: #181E1B; --in-ink: #E7ECE9; --in-ink-soft: #A7B3AD;
+    --in-accent-soft: #163529; --in-border: #2C3531; --in-border-strong: #3D4843;
+}
+html[data-theme="dark"] body.page-landing {
+    --ln-bg: #121614; --ln-bg-soft: #181E1B; --ln-ink: #E7ECE9; --ln-ink-soft: #A7B3AD;
+    --ln-accent-soft: #163529; --ln-border: #2C3531; --ln-border-strong: #3D4843;
+}
+html[data-theme="dark"] body.page-auth,
+html[data-theme="dark"] body {
+    --au-bg: #121614; --au-bg-soft: #181E1B; --au-ink: #E7ECE9; --au-ink-soft: #A7B3AD;
+    --au-accent-soft: #163529; --au-border: #2C3531; --au-border-strong: #3D4843;
+}
+html[data-theme="dark"] body .nv-user {
+    --nv-bg: #1A201D; --nv-bg-soft: #222A26; --nv-ink: #E7ECE9; --nv-ink-soft: #A7B3AD;
+    --nv-accent-soft: #163529; --nv-border: #2C3531; --nv-border-strong: #3D4843; --nv-danger-soft: #3A1D1B;
+}
+
+html[data-theme="dark"] body[class] { background-color: #121614; color: #E7ECE9; }
+
+/* navbar, avatar menu, phone tab bar */
+html[data-theme="dark"] body[class] .navbar-container { background: #171C1A; border-color: #2C3531; }
+html[data-theme="dark"] body[class] .navbar-container :is(.navbar-links li a, .nv-item, .nv-item svg, .login-btn, .nv-menu-name, .nv-menu-email, .nv-caret) { color: #C9D3CE; }
+html[data-theme="dark"] body[class] .navbar-container :is(.navbar-links li a:hover, .navbar-links li a.active, .nv-item:hover, .nv-item:focus-visible, .nv-trigger:hover, .nv-user.open .nv-trigger, .login-btn:hover) { background: #252E2A; color: #FFFFFF; }
+html[data-theme="dark"] body[class] .navbar-container .nv-menu { background: #1A201D; border-color: #2C3531; }
+html[data-theme="dark"] body[class] .navbar-container .nv-sep { background: #2C3531; }
+html[data-theme="dark"] body[class] .tabbar { background: #171C1A; border-color: #2C3531; }
+html[data-theme="dark"] body[class] .tabbar .tab.active { color: #FFFFFF; }
+html[data-theme="dark"] body[class] .tabbar .tab:active { background: #252E2A; }
+
+/* common surfaces */
+html[data-theme="dark"] body .card :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { background-color: #121614; color: #E7ECE9; }
+html[data-theme="dark"] body.page-app :is(.user-dropdown, .btn-secondary) { background: #1A201D; }
+html[data-theme="dark"] .fx-loader { background: #121614; }
+
+.theme-toggle { width: 32px; height: 32px; margin-right: 6px; border: 0; border-radius: 6px; background: transparent; color: inherit; font-size: 1rem; cursor: pointer; flex-shrink: 0; }
+.theme-toggle:hover { background: rgba(127, 139, 133, .2); }
+.theme-toggle:focus-visible { outline: 2px solid #1F9D6E; outline-offset: 2px; }
+.theme-toggle::before { content: "\263E"; color: #5E6662; }
+html[data-theme="dark"] .theme-toggle::before { content: "\2600"; color: #E7ECE9; }
