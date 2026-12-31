@@ -575,7 +575,7 @@ body.page-auth .btn-secondary:hover {
 .au-step-badge { background: rgba(255, 255, 255, 0.2); }
 
 .auth-card { padding: 2rem; border-radius: 8px; box-shadow: none; }
-.au-form-col .auth-card { max-width: 400px; padding: 0; border: none; }
+.au-form-col .auth-card { max-width: 400px; padding: 25px; border: none; }
 .au-form-col .auth-card.auth-card-wide { max-width: 480px; }
 .auth-header { margin-bottom: 1.5rem; text-align: left; }
 .auth-header h1 { margin-bottom: 0.25rem; font-size: 1.5rem; }
