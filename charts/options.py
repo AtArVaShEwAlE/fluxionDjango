@@ -110,6 +110,9 @@ def clean_options(raw):
         value = raw.get(key)
         if isinstance(value, str) and value in allowed:
             out[key] = value
+    ahead = raw.get('forecast')
+    if type(ahead) is int and ahead in (3, 6, 12):
+        out['forecast'] = ahead
     top = raw.get('top_n')
     if isinstance(top, float) and top.is_integer():
         top = int(top)

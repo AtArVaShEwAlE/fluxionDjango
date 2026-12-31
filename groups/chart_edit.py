@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 EDIT_ROLES = ('owner', 'admin', 'member')   # viewers never edit
 KEEP_REVISIONS = 60
-RAW_SPEC_KEYS = ('x', 'sort', 'histogram', 'bins', 'date_bucket', 'top_n', 'other', 'row_from', 'row_to')
+RAW_SPEC_KEYS = ('x', 'sort', 'histogram', 'bins', 'date_bucket', 'top_n', 'other', 'row_from', 'row_to', 'forecast')
 
 
 def _err(message, status=400, **extra):

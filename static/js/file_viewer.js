@@ -2,9 +2,10 @@
 // 1-based row numbers, so you can pick a row range (Customise > Rows from / to).
 (function () {
     const openBtn = document.getElementById('viewFileBtn');
-    if (!openBtn) return;
+    let picked = null;   // set by pages that list many files (Dashboard)
     // Create Chart has `currentDataset`; the Live page provides window.getViewFileDataset()
     function datasetNow() {
+        if (picked) return picked;
         if (typeof currentDataset !== 'undefined' && currentDataset) return currentDataset;
         return typeof window.getViewFileDataset === 'function' ? window.getViewFileDataset() : null;
     }
@@ -163,7 +164,7 @@
         }
     }
 
-    openBtn.addEventListener('click', function () {
+    function open() {
         const ds = datasetNow();
         if (!ds) {
             alert('Choose a dataset first');
@@ -174,5 +175,8 @@
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
         load(1);
-    });
+    }
+
+    if (openBtn) openBtn.addEventListener('click', open);
+    window.openFileViewer = function (dataset) { picked = dataset; state.jump = null; open(); };
 })();

@@ -449,6 +449,15 @@
                             <label class="opt-check" data-opt="trend"><input type="checkbox" id="optTrend"> Trendline</label>
                             <label class="opt-check" data-opt="log"><input type="checkbox" id="optLog"> Log scale</label>
                         </div>
+                        <div class="opt-group" data-opt="forecast">
+                            <label for="optForecast">Forecast</label>
+                            <select id="optForecast">
+                                <option value="">Off</option>
+                                <option value="3">Next 3 periods</option>
+                                <option value="6">Next 6 periods</option>
+                                <option value="12">Next 12 periods</option>
+                            </select>
+                        </div>
                         <div class="opt-group" data-opt="reflines">
                             <label>Reference lines</label>
                             <label class="opt-check"><input type="checkbox" id="optRefAvg"> Average</label>
@@ -512,6 +521,7 @@
                             <label style="display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="exportWhiteBg" checked> White background</label>
                             <button type="button" class="btn btn-secondary btn-sm anim-btn" id="gifBtn" title="Replay the entrance and save an animated GIF">GIF</button>
                             <button type="button" class="btn btn-secondary btn-sm anim-btn" id="videoBtn" title="Replay the entrance and save a video">Video</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="saveForecastBtn" style="display: none;">Save forecast as dataset</button>
                             <button class="btn btn-secondary btn-sm" id="downloadBtn" style="display: none;">
                                 <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download-icon lucide-download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Download
                             </button>

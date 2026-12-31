@@ -142,6 +142,10 @@ body.page-app .opt-grid > .opt-group:not([data-opt]):has(#optGradient) { display
 body.page-app .opt-grid > .opt-group[data-opt="palettes"] { grid-column: span 2; }
 @media (max-width: 600px) { body.page-app .opt-grid > .opt-group[data-opt="palettes"] { grid-column: auto; } }
 
+/* Forecast dropdown, same look as the other form fields */
+body.page-app .opt-group select#optForecast { width: 100%; max-width: 240px; height: 36px; padding: 0 .7rem; border: 1px solid var(--pa-border); border-radius: 8px; background: var(--pa-surface); color: var(--pa-ink); font: inherit; font-size: .88rem; cursor: pointer; }
+body.page-app .opt-group select#optForecast:focus-visible { outline: 2px solid var(--pa-accent); outline-offset: 1px; }
+
 /* dark:start (made by tools/make_dark_css.py) */
 :where(html[data-theme="dark"]) body.page-app .customise-panel { border-top-color: var(--pa-border); }
 :where(html[data-theme="dark"]) body.page-app .customise-panel summary { color: var(--pa-ink); }

@@ -124,6 +124,7 @@ window.FluxionOptionsPanel = (function () {
         show('vlabels', LABEL_NO.indexOf(type) === -1 && !TABLES.includes(type));
         show('highlight', HI_OK.indexOf(type) !== -1);
         show('trend', TREND_OK.indexOf(type) !== -1);
+        show('forecast', type === 'line' || type === 'area');
         show('reflines', REF_OK.indexOf(type) !== -1);
         show('sort', SORT_OK.indexOf(type) !== -1);
         show('topn', TOPN_OK.indexOf(type) !== -1);
@@ -171,6 +172,7 @@ window.FluxionOptionsPanel = (function () {
         $('optHighlight').checked = state.highlight === true;
         $('optTrend').checked = state.trendline === true;
         $('optLog').checked = state.log_scale === true;
+        $('optForecast').value = state.forecast || '';
         $('optRefAvg').checked = refs.indexOf('avg') !== -1;
         $('optRefMin').checked = refs.indexOf('min') !== -1;
         $('optRefMax').checked = refs.indexOf('max') !== -1;
@@ -253,6 +255,7 @@ window.FluxionOptionsPanel = (function () {
         flag('optHighlight', 'highlight');
         flag('optTrend', 'trendline');
         flag('optLog', 'log_scale');
+        listen('optForecast', 'change', e => { if (e.target.value) state.forecast = Number(e.target.value); else delete state.forecast; });
         flag('optAxis2', 'second_axis');
         flag('optTotal', 'center_total');
         flag('optInsight', 'insight');

@@ -8,7 +8,7 @@ let lastRowKey = '';     // row range of that result: a new range needs a new fe
 
 function rowKey() {
     const o = (window.FluxionOptionsPanel && FluxionOptionsPanel.get()) || {};
-    return (o.row_from || '') + '-' + (o.row_to || '') + '|' + JSON.stringify(window.FluxionFilters ? FluxionFilters.get() : []);
+    return (o.row_from || '') + '-' + (o.row_to || '') + '-' + (o.forecast || '') + '|' + JSON.stringify(window.FluxionFilters ? FluxionFilters.get() : []);
 }
 let editingChartId = null; // set when we're editing an existing chart instead of creating a new one
 let editGroupId = null;    // set when a group member edits a chart shared with edit rights
@@ -691,6 +691,7 @@ function buildQuerySpec() {
     } else {
         if (o.row_from) spec.row_from = o.row_from;
         if (o.row_to) spec.row_to = o.row_to;
+        if (o.forecast && (selectedChartType === 'line' || selectedChartType === 'area')) spec.forecast = o.forecast;
         const filters = FluxionFilters.get();
         if (filters.length) spec.filters = filters;
     }
@@ -758,8 +759,39 @@ function rerenderPreview() {
     }
 }
 
+// only the owner of the file can save its forecast (not a group editor)
+function updateForecastButton(result) {
+    const button = document.getElementById('saveForecastBtn');
+    const on = !editGroupId && currentDataset && result.meta && result.meta.forecast;
+    button.style.display = on ? '' : 'none';
+    button.disabled = false;
+    button.textContent = 'Save forecast as dataset';
+}
+
+async function saveForecast() {
+    const button = document.getElementById('saveForecastBtn');
+    button.disabled = true;
+    button.textContent = 'Saving...';
+    try {
+        const response = await fetch(`/dataset-forecast/${currentDataset.id}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ spec: buildQuerySpec(), name: `${chartTitle.value || defaultTitle()} forecast` })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) throw new Error(result.error || `Server error (${response.status})`);
+        button.textContent = 'Saved to your datasets';
+    } catch (error) {
+        button.disabled = false;
+        button.textContent = 'Save forecast as dataset';
+        alert(error.message);
+    }
+}
+document.getElementById('saveForecastBtn').addEventListener('click', saveForecast);
+
 function createChart(result) {
     lastResult = result;
+    updateForecastButton(result);
     if (currentChart) {
         currentChart.destroy();
     }

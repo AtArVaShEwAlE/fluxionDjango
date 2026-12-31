@@ -1,0 +1,22 @@
+/* Dashboard dataset manager. Colours come from theme variables, so dark mode works. */
+body.page-dashboard .dm-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1rem; }
+body.page-dashboard .dm-bar :is(input, select) { height: 38px; padding: 0 .8rem; border: 1px solid var(--pa-border); border-radius: 8px; background: var(--pa-surface); color: var(--pa-ink); font: inherit; font-size: .88rem; }
+body.page-dashboard .dm-bar :is(input, select):focus-visible { outline: 2px solid var(--pa-accent); outline-offset: 1px; }
+body.page-dashboard .dm-bar input { flex: 1 1 220px; min-width: 0; }
+body.page-dashboard .dm-shown { margin-left: auto; font-size: .82rem; color: var(--pa-ink-soft); }
+body.page-dashboard .dm-type { display: inline-block; padding: .15rem .55rem; border: 1px solid var(--pa-border); border-radius: 999px; font-size: .75rem; white-space: nowrap; color: var(--pa-ink-soft); }
+body.page-dashboard .dm-type[data-type="forecast"], body.page-dashboard .dm-type[data-type="blend"] { background: var(--pa-accent-soft); border-color: transparent; color: var(--pa-ink); }
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(n) { width: auto; }
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(1) { width: 30%; }
+body.page-app.page-dashboard .datasets-table.dm-table td:last-child { white-space: nowrap; text-align: right; }
+body.page-dashboard .dm-none { padding: 1.5rem; text-align: center; color: var(--pa-ink-soft); }
+
+/* room for View, Chart and Delete on one line */
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(1) { width: 24%; }
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(2) { width: 12%; }
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(3),
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(4) { width: 8%; }
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(6) { width: 250px; }
+body.page-app.page-dashboard .datasets-table.dm-table td.dataset-actions { display: table-cell; }
+body.page-app.page-dashboard .datasets-table.dm-table td.dataset-actions > button { display: inline-flex; vertical-align: middle; margin-left: .35rem; }
+body.page-app.page-dashboard .datasets-table.dm-table td.dataset-name { overflow-wrap: anywhere; }

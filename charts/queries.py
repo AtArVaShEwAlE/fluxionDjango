@@ -34,6 +34,8 @@ def spec_from_chart(chart_type, config):
             value = options.get(key)
             if isinstance(value, int) and not isinstance(value, bool):
                 spec[key] = value
+        if chart_type in ('line', 'area') and options.get('forecast'):
+            spec['forecast'] = options['forecast']
     return spec
 
 

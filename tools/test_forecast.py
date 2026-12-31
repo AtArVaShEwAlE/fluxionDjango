@@ -29,5 +29,15 @@ check('range holds value', all(a <= b <= c for a, b, c in zip(noisy['low'], nois
 check('periods limited to half the data', len(forecast(list(range(10)), 99)['values']) == 5)
 check('too few points refused', refuses([1, 2, 3]))
 check('gaps refused', refuses([1, 2, float('nan'), 4, 5, 6, 7, 8]))
+import pandas as pd
+from datasets.forecast_series import run_forecast
+
+days = pd.date_range('2024-01-01', '2026-06-10')
+frame = pd.DataFrame({'Date': days.strftime('%Y-%m-%d'), 'Sales': [10] * len(days)})
+out = run_forecast(frame, 'Date', {'forecast': 6, 'series': [{'column': 'Sales'}]})
+check('daily data grouped by month', out['meta']['date_bucket'] == 'month')
+check('half month left out', out['labels'][-7] == '2026-05')
+check('six months ahead', out['labels'][-1] == '2026-11')
+check('series line up', all(len(s['values']) == len(out['labels']) for s in out['series']))
 print(f'{fails} FAIL')
 sys.exit(1 if fails else 0)

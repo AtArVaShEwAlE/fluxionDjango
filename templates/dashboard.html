@@ -13,7 +13,7 @@
             <h1>Dashboard</h1>
         </div>
         <div class="lib-head-r">
-            <span class="lib-count">{{ recent_activity|length }} recent dataset{{ recent_activity|length|pluralize }}</span>
+            <span class="lib-count">{{ recent_activity|length }} dataset{{ recent_activity|length|pluralize }}</span>
             <a href="{% url 'create_chart' %}" class="btn btn-primary"><svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> New chart</a>
         </div>
     </div>
@@ -129,16 +129,36 @@
         <div class="card-header">
             <h3 class="card-title">
                 <svg class="icon icon-md" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-text-icon lucide-book-text"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></svg>
-                Recent datasets
+                Your datasets
             </h3>
         </div>
         
         {% if recent_activity %}
+            <div class="dm-bar">
+                <input type="search" id="dmSearch" placeholder="Search by name" aria-label="Search datasets">
+                <select id="dmType" aria-label="Filter by type">
+                    <option value="">All types</option>
+                    <option value="csv">CSV</option>
+                    <option value="excel">Excel</option>
+                    <option value="sheet">Google Sheet</option>
+                    <option value="database">Database</option>
+                    <option value="blend">Blend</option>
+                    <option value="forecast">Forecast</option>
+                </select>
+                <select id="dmSort" aria-label="Sort datasets">
+                    <option value="new">Newest first</option>
+                    <option value="old">Oldest first</option>
+                    <option value="name">Name A to Z</option>
+                    <option value="rows">Most rows</option>
+                </select>
+                <span class="dm-shown" id="dmShown"></span>
+            </div>
             <div class="table-wrapper">
-                <table class="datasets-table">
+                <table class="datasets-table dm-table">
                     <thead>
                         <tr>
                             <th>Name</th>
+                            <th>Type</th>
                             <th>Rows</th>
                             <th>Columns</th>
                             <th>Uploaded</th>
@@ -147,12 +167,18 @@
                     </thead>
                     <tbody>
                         {% for activity in recent_activity %}
-                            <tr>
+                            <tr data-name="{{ activity.name }}" data-type="{{ activity.type }}"
+                                data-rows="{{ activity.rows }}" data-time="{{ activity.stamp }}">
                                 <td class="dataset-name">{{ activity.name }}</td>
+                                <td><span class="dm-type" data-type="{{ activity.type }}">{% if activity.type == 'csv' %}CSV{% elif activity.type == 'sheet' %}Google Sheet{% else %}{{ activity.type|title }}{% endif %}</span></td>
                                 <td>{{ activity.rows }}</td>
                                 <td>{{ activity.columns }}</td>
                                 <td class="dataset-time">{{ activity.time }}</td>
                                 <td class="dataset-actions">
+                                    <button type="button" class="btn-icon has-label js-view-dataset"
+                                            data-id="{{ activity.id }}" data-name="{{ activity.name }}" title="View the rows of this file">
+                                        <span class="act-label">View</span>
+                                    </button>
                                     <button type="button" class="btn-icon has-label js-use-dataset"
                                             data-id="{{ activity.id }}" title="Create chart from this dataset">
                                         <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg><span class="act-label">Chart</span>
@@ -167,6 +193,7 @@
                         {% endfor %}
                     </tbody>
                 </table>
+                <p class="dm-none" id="dmNone" hidden>No dataset matches.</p>
             </div>
         {% else %}
             <div class="empty-state">
@@ -187,6 +214,8 @@
 <link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 <link rel="stylesheet" href="{% static 'css/library.css' %}">
+<link rel="stylesheet" href="{% static 'css/file_viewer.css' %}">
+<link rel="stylesheet" href="{% static 'css/dataset_manager.css' %}">
 {% endblock %}
 
 {% block extra_js %}
@@ -194,4 +223,6 @@
 <script src="{% static 'js/sheets.js' %}"></script>
 <script src="{% static 'js/blend.js' %}?v=2"></script>
 <script src="{% static 'js/database.js' %}"></script>
+<script src="{% static 'js/file_viewer.js' %}"></script>
+<script src="{% static 'js/dataset_manager.js' %}"></script>
 {% endblock %}

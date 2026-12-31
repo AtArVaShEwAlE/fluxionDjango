@@ -304,6 +304,10 @@ def run_query(df, spec):
     if not isinstance(x, str) or x not in df.columns:
         raise ValueError(f'Unknown column: {x}')
 
+    if spec.get('forecast'):
+        from .forecast_series import run_forecast
+        return run_forecast(df, x, spec)
+
     if spec.get('histogram'):
         return _histogram(df, x, spec.get('bins'))
     if spec.get('shape') is not None:

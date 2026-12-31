@@ -247,6 +247,17 @@ window.FluxionChart = (function () {
                 const color = palette[i % palette.length];
                 const common = { label: s.column, data: s.values };
 
+                if (s.role && s.role !== 'actual') {   // forecast: dashed line inside a soft range
+                    const main = palette[0];
+                    const line = lineStyle(main, curve, labels.length, false);
+                    return Object.assign(common, line, {
+                        fill: s.role === 'high' ? '-1' : false,
+                        backgroundColor: withAlpha(main, 0.14),
+                        borderColor: s.role === 'forecast' ? main : 'transparent',
+                        borderDash: [6, 5],
+                        pointRadius: 0
+                    });
+                }
                 if (chartType === 'area' || chartType === 'line') {
                     return Object.assign(common, lineStyle(color, curve, labels.length, chartType === 'area'));
                 }
@@ -414,6 +425,7 @@ window.FluxionChart = (function () {
                         labels: {
                             color: T.soft,
                             usePointStyle: true,
+                            filter: item => !/^(Low|High) estimate$/.test(item.text),
                             pointStyle: 'circle',
                             boxWidth: narrow ? 8 : 9,
                             boxHeight: narrow ? 8 : 9,

@@ -44,7 +44,7 @@ def forecast(values, periods, season=None):
 
     methods = {'last value': _last_value, 'trend': _trend}
     # a season needs two full cycles in the training part
-    if season and season > 1 and len(train) >= 2 * season + 1:
+    if season and season > 1 and len(train) >= 2 * season:
         methods['trend + season'] = _regression
 
     errors = {name: fn(train, test, season) - actual for name, fn in methods.items()}

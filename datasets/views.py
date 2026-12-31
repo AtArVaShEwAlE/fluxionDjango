@@ -34,19 +34,30 @@ def _owned_dataset(request, dataset_id):
     return dataset, None
 
 
+def _source(dataset):
+    """Where a dataset came from, read from its stored file name."""
+    made = re.match(r'^\d+_\d{8}_\d{6}_\d+_(forecast|blend|sheet|db)\.csv$', dataset.filename)
+    if made:
+        return {'db': 'database'}.get(made[1], made[1])
+    return 'csv' if dataset.filename.lower().endswith('.csv') else 'excel'
+
+
 @login_required
 def dashboard(request):
-    recent = request.user.datasets.annotate(n_charts=Count('charts'))[:5]
+    # order_by is needed: Django drops the model's default order when it counts charts
+    recent = request.user.datasets.annotate(n_charts=Count('charts')).order_by('-upload_date')[:200]
     recent_activity = [
         {
             'icon': '📊',
             'name': d.original_filename,
             'text': f'Uploaded "{d.original_filename}"',
-                        'time': timezone.localtime(d.upload_date).strftime('%B %d, %Y at %I:%M %p'),
+                        'time': timezone.localtime(d.upload_date).strftime('%d %b %Y, %I:%M %p'),
             'id': d.id,
             'rows': d.rows,
             'columns': d.columns,
             'charts': d.n_charts,
+            'type': _source(d),
+            'stamp': int(d.upload_date.timestamp()),
         }
         for d in recent
     ]
