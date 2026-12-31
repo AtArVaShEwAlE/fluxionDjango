@@ -484,16 +484,75 @@ window.FluxionChart = (function () {
         }
     }
 
+    // ---- insights: what-if, unusual values, goal line (line and area charts) ----
+    function whatIf(result, percent) {
+        const real = result.series.find(s => s.role === 'actual');
+        if (!percent || !real) return result;
+        const lastReal = real.values.filter(v => v !== null).length - 1;
+        const factor = 1 + percent / 100;
+        const note = ` (what-if ${percent > 0 ? '+' : ''}${percent}%)`;
+        return Object.assign({}, result, {
+            series: result.series.map(s => s.role === 'actual' ? s : Object.assign({}, s, {
+                column: s.role === 'forecast' ? s.column + note : s.column,
+                values: s.values.map((v, i) => (v === null || i <= lastReal) ? v : v * factor)
+            }))
+        });
+    }
+
+    const median = list => {
+        const a = list.slice().sort((x, y) => x - y);
+        return (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2;
+    };
+
+    // far from its neighbours, compared with how far points usually are
+    function unusualPoints(values) {
+        const gaps = values.map((v, i) => v === null ? null
+            : v - median(values.slice(Math.max(0, i - 3), i + 4).filter(x => x !== null)));
+        const sizes = gaps.filter(g => g !== null).map(Math.abs);
+        if (sizes.length < 8) return [];
+        const limit = 3.5 * 1.4826 * median(sizes);
+        return gaps.map(g => g !== null && limit > 0 && Math.abs(g) > limit);
+    }
+
+    function addInsights(config, result, chartType, o) {
+        if ((chartType !== 'line' && chartType !== 'area') || !config.data.datasets.length) return;
+        const main = config.data.datasets[0];
+        if (o.unusual) {
+            const odd = unusualPoints(result.series[0].values);
+            if (odd.some(Boolean)) {
+                const base = main.pointBackgroundColor || '#fff';
+                main.pointRadius = odd.map(x => x ? 7 : 3);
+                main.pointBackgroundColor = odd.map(x => x ? '#DC2626' : base);
+                main.pointBorderColor = odd.map(x => x ? '#DC2626' : main.borderColor);
+            }
+        }
+        if (typeof o.goal === 'number') {
+            const at = list => list.findIndex(v => v !== null && v >= o.goal);
+            const future = result.series.find(s => s.role === 'forecast');
+            let note = '';
+            if (at(result.series[0].values) >= 0) note = ' (already reached)';
+            else if (future) note = at(future.values) >= 0 ? ` (forecast reaches it: ${result.labels[at(future.values)]})` : ' (not reached in forecast)';
+            config.data.datasets.push({
+                type: 'line', label: `Goal ${o.goal}${note}`, data: result.labels.map(() => o.goal),
+                borderColor: '#F59E0B', backgroundColor: '#F59E0B', borderWidth: 2, borderDash: [3, 4],
+                pointRadius: 0, fill: false
+            });
+            config.options.plugins.legend.display = true;
+        }
+    }
+
     // opts also takes: options (chart_options dict), chartTitle (fallback title text)
     function buildConfig(result, chartType, name, opts) {
         opts = opts || {};
         const X = window.FluxionExtras;
         if (X) result = X.prepare(result, chartType, opts.options || {});
+        result = whatIf(result, (opts.options || {}).what_if);
         const A = window.FluxionTierA;
         const config = (A && A.has(chartType)) ? A.build(result, chartType, name, opts) : buildBaseConfig(result, chartType, name, opts);
         const o = opts.options;
         if (o && Object.keys(o).length) applyOptions(config, o, opts);
         if (X) X.apply(config, result, chartType, o || {}, opts);
+        if (o) addInsights(config, result, chartType, o);
         return config;
     }
 

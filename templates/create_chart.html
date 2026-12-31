@@ -449,6 +449,13 @@
                             <label class="opt-check" data-opt="trend"><input type="checkbox" id="optTrend"> Trendline</label>
                             <label class="opt-check" data-opt="log"><input type="checkbox" id="optLog"> Log scale</label>
                         </div>
+                        <div class="opt-group" data-opt="insights">
+                            <label class="opt-check"><input type="checkbox" id="optUnusual"> Mark unusual values</label>
+                            <label for="optGoal">Goal line</label>
+                            <input type="number" id="optGoal" class="form-input" placeholder="e.g. 8000">
+                            <label for="optWhatIf">What-if on forecast: <span id="optWhatIfText">0%</span></label>
+                            <input type="range" id="optWhatIf" min="-50" max="50" step="5" value="0">
+                        </div>
                         <div class="opt-group" data-opt="forecast">
                             <label for="optForecast">Forecast</label>
                             <select id="optForecast">

@@ -20,3 +20,10 @@ body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(6) { width: 2
 body.page-app.page-dashboard .datasets-table.dm-table td.dataset-actions { display: table-cell; }
 body.page-app.page-dashboard .datasets-table.dm-table td.dataset-actions > button { display: inline-flex; vertical-align: middle; margin-left: .35rem; }
 body.page-app.page-dashboard .datasets-table.dm-table td.dataset-name { overflow-wrap: anywhere; }
+
+/* phone: sample buttons share one row, New chart takes the next */
+@media (max-width: 560px) {
+    body.page-dashboard .lib-head-r { flex-wrap: wrap; width: 100%; }
+    body.page-dashboard .lib-head-r .lib-count { flex: 1 0 100%; }
+    body.page-dashboard .lib-head-r .btn { flex: 1 1 140px; justify-content: center; white-space: nowrap; }
+}

@@ -110,6 +110,14 @@ def clean_options(raw):
         value = raw.get(key)
         if isinstance(value, str) and value in allowed:
             out[key] = value
+    if raw.get('unusual') is True:
+        out['unusual'] = True
+    goal = raw.get('goal')
+    if type(goal) in (int, float) and -1e15 < goal < 1e15:
+        out['goal'] = goal
+    change = raw.get('what_if')
+    if type(change) is int and change and -50 <= change <= 50:
+        out['what_if'] = change
     ahead = raw.get('forecast')
     if type(ahead) is int and ahead in (3, 6, 12):
         out['forecast'] = ahead

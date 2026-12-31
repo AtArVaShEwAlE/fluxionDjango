@@ -755,7 +755,10 @@ function getSeriesNames() {
 function rerenderPreview() {
     if (lastResult && currentChart) {
         if (rowKey() !== lastRowKey) handleUpdateChart();   // row range changed: ask the server again
-        else createChart(lastResult);
+        else {
+            createChart(lastResult);
+            showChartSuccess();   // Chart.js puts back the old hidden style when it redraws
+        }
     }
 }
 

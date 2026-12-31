@@ -124,7 +124,7 @@ window.FluxionOptionsPanel = (function () {
         show('vlabels', LABEL_NO.indexOf(type) === -1 && !TABLES.includes(type));
         show('highlight', HI_OK.indexOf(type) !== -1);
         show('trend', TREND_OK.indexOf(type) !== -1);
-        show('forecast', type === 'line' || type === 'area');
+        ['forecast', 'insights'].forEach(k => show(k, type === 'line' || type === 'area'));
         show('reflines', REF_OK.indexOf(type) !== -1);
         show('sort', SORT_OK.indexOf(type) !== -1);
         show('topn', TOPN_OK.indexOf(type) !== -1);
@@ -173,6 +173,10 @@ window.FluxionOptionsPanel = (function () {
         $('optTrend').checked = state.trendline === true;
         $('optLog').checked = state.log_scale === true;
         $('optForecast').value = state.forecast || '';
+        $('optUnusual').checked = state.unusual === true;
+        $('optGoal').value = typeof state.goal === 'number' ? state.goal : '';
+        $('optWhatIf').value = state.what_if || 0;
+        $('optWhatIfText').textContent = `${state.what_if || 0}%`;
         $('optRefAvg').checked = refs.indexOf('avg') !== -1;
         $('optRefMin').checked = refs.indexOf('min') !== -1;
         $('optRefMax').checked = refs.indexOf('max') !== -1;
@@ -255,6 +259,9 @@ window.FluxionOptionsPanel = (function () {
         flag('optHighlight', 'highlight');
         flag('optTrend', 'trendline');
         flag('optLog', 'log_scale');
+        flag('optUnusual', 'unusual');
+        listen('optGoal', 'change', e => { const n = Number(e.target.value); if (e.target.value !== '' && Number.isFinite(n)) state.goal = n; else delete state.goal; });
+        listen('optWhatIf', 'input', e => { const n = Number(e.target.value); if (n) state.what_if = n; else delete state.what_if; $('optWhatIfText').textContent = `${n}%`; });
         listen('optForecast', 'change', e => { if (e.target.value) state.forecast = Number(e.target.value); else delete state.forecast; });
         flag('optAxis2', 'second_axis');
         flag('optTotal', 'center_total');

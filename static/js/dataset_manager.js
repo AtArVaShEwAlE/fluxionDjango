@@ -1,5 +1,23 @@
 // Dashboard: search, filter and sort the dataset table, and view a file's rows
 (function () {
+    // make the dataset, then open it straight in Create chart (same hand-over as the Chart button)
+    async function openSample(button, url) {
+        button.disabled = true;
+        try {
+            const made = await (await fetch(url, { method: 'POST' })).json();
+            const loaded = await (await fetch(`/get-dataset/${made.id}`)).json();
+            if (!loaded.success) throw new Error('load failed');
+            sessionStorage.setItem('currentDataset', JSON.stringify(loaded.data));
+            window.location.href = '/create-chart';
+        } catch (error) {
+            button.disabled = false;
+            alert('Could not open the sample data.');
+        }
+    }
+    [['sampleBtn', '/sample-dataset'], ['randomBtn', '/sample-dataset?kind=random']].forEach(([id, url]) => {
+        const button = document.getElementById(id);
+        if (button) button.addEventListener('click', () => openSample(button, url));
+    });
     const body = document.querySelector('.dm-table tbody');
     if (!body) return;
     const search = document.getElementById('dmSearch');
