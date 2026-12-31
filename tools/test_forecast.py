@@ -1,0 +1,33 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from datasets.forecast import forecast
+
+fails = 0
+def check(name, ok):
+    global fails
+    fails += not ok
+    print('OK  ' if ok else 'FAIL', name)
+
+def refuses(values):
+    try:
+        forecast(values, 3)
+    except ValueError:
+        return True
+    return False
+
+line = forecast([10 + 2 * i for i in range(24)], 3)
+check('straight line continues', line['method'] == 'trend' and line['values'] == [58.0, 60.0, 62.0])
+
+pattern = [0, 5, 9, 4, 0, -3, -6, -2, 1, 6, 12, 20]
+seasonal = [100 + i + pattern[i % 12] for i in range(48)]
+res = forecast(seasonal, 12, season=12)
+check('season found', res['method'] == 'trend + season' and res['error_pct'] < 0.5)
+check('flat data stays flat', forecast([7] * 12, 4)['values'] == [7.0] * 4)
+check('no negative sales', min(forecast([50 - 5 * i for i in range(11)], 5)['low']) >= 0)
+noisy = forecast([10, 14, 9, 15, 11, 13, 8, 16, 10, 14, 12, 15], 6)
+check('range holds value', all(a <= b <= c for a, b, c in zip(noisy['low'], noisy['values'], noisy['high'])))
+check('periods limited to half the data', len(forecast(list(range(10)), 99)['values']) == 5)
+check('too few points refused', refuses([1, 2, 3]))
+check('gaps refused', refuses([1, 2, float('nan'), 4, 5, 6, 7, 8]))
+print(f'{fails} FAIL')
+sys.exit(1 if fails else 0)
