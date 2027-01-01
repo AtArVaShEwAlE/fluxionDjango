@@ -13,8 +13,8 @@
     const NOTE_H = C.NOTE_H;
     const PI2 = Math.PI * 2;
 
-    function palette(name) {
-        return A.kit().palette(name, null);
+    function palette(name, o) {
+        return A.kit().palette(name, o && o.series_colors);
     }
 
     function accentOf(name, o) {
@@ -442,15 +442,15 @@
         return C.shell(chart => drawBox(chart, result, o, accent), opts);
     });
     A.register('sankey', function (result, name, opts, o) {
-        const pal = palette(name);
+        const pal = palette(name, o);
         return C.shell(chart => drawSankey(chart, result, o, pal), opts);
     });
     A.register('sunburst', function (result, name, opts, o) {
-        const pal = palette(name);
+        const pal = palette(name, o);
         return C.shell(chart => drawSun(chart, result, o, pal), opts);
     });
     A.register('marimekko', function (result, name, opts, o) {
-        const pal = palette(name);
+        const pal = palette(name, o);
         return C.shell(chart => drawMekko(chart, result, o, pal), opts);
     });
     A.register('influencers', function (result, name, opts, o) {

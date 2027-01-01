@@ -991,6 +991,47 @@ window.FluxionExtras = (function () {
         };
     }
 
+    // Tables, treemap, Sankey, gauge... are drawn by their own plugin, not by datasets.
+    // Wrap that plugin to give them the entrance animation and the soft shadow.
+    const CANVAS = ['table', 'pivot', 'heatmap', 'boxplot', 'sankey', 'sunburst', 'marimekko', 'influencers', 'gauge', 'sparkline'];
+    function wrapCanvas(config, o, animate) {
+        const plugin = (config.plugins || [])[0];
+        if (!plugin || !plugin.afterDraw) return;
+        const draw = plugin.afterDraw;
+        let start = null;
+        plugin.afterDraw = function (chart) {
+            const args = arguments, c = chart.ctx;
+            let p = 1;
+            if (animate && chart.options.animation !== undefined && !chart.$fxNoAnim) {
+                if (start === null) start = performance.now();
+                const x = Math.min(1, (performance.now() - start) / 900);
+                p = 1 - Math.pow(1 - x, 3);
+                if (p < 1) requestAnimationFrame(function () { if (chart.ctx) chart.draw(); });
+            }
+            c.save();
+            if (o.shadow) {
+                const k = chart.currentDevicePixelRatio || 1;
+                c.shadowColor = 'rgba(16,32,26,0.22)';
+                c.shadowBlur = 8 * k;
+                c.shadowOffsetY = 3 * k;
+            }
+            if (p < 1 && o.entrance === 'draw') {
+                c.beginPath();
+                c.rect(0, 0, chart.width * p, chart.height);
+                c.clip();
+            } else if (p < 1) {
+                c.globalAlpha = p;
+                if (o.entrance === 'rise') c.translate(0, (1 - p) * 40);
+                if (o.entrance === 'grow') {
+                    c.translate(chart.width / 2, chart.height / 2);
+                    c.scale(0.85 + 0.15 * p, 0.85 + 0.15 * p);
+                    c.translate(-chart.width / 2, -chart.height / 2);
+                }
+            }
+            try { draw.apply(this, args); } finally { c.restore(); }
+        };
+    }
+
     // ---------- config patch ----------
     function solidify(datasets) {
         datasets.forEach(function (ds) {
@@ -1043,7 +1084,12 @@ window.FluxionExtras = (function () {
 
         if (o.animate === false) opt.animation = false;
         let entPlugin = null;
-        if (o.entrance && o.animate !== false && ENT_OK.indexOf(type) !== -1 && !fc.internals.reduceMotion()) {
+        const canvas = CANVAS.indexOf(type) !== -1;
+        const FX_OK = ENT_OK.concat(['stacked_area', 'dual_line', 'bubble', 'waterfall', 'funnel', 'pareto', 'bullet', 'density', 'gantt']);
+        if (canvas && (o.shadow || o.entrance)) {
+            wrapCanvas(config, o, !!o.entrance && o.animate !== false && !fc.internals.reduceMotion());
+        }
+        if (o.entrance && o.animate !== false && FX_OK.indexOf(type) !== -1 && !fc.internals.reduceMotion()) {
             if (o.entrance === 'rise') {
                 opt.animation = { duration: 900, easing: 'easeOutBack' };
             } else if (o.entrance === 'fade' || (o.entrance === 'draw' && !round)) {
@@ -1188,7 +1234,7 @@ window.FluxionExtras = (function () {
         if (o.insight) list.push(insightPlugin(o, F, type));
         if (type === 'scatter' && o.gradient !== false) list.push(scatterGlowPlugin());
         if (o.zoom && ZOOM_OK.indexOf(type) !== -1) list.push(zoomPlugin());
-        if (o.shadow && ENT_OK.indexOf(type) !== -1) list.push(shadowPlugin());
+        if (o.shadow && FX_OK.indexOf(type) !== -1) list.push(shadowPlugin());
         if (o.target !== undefined && TARGET_OK.indexOf(type) !== -1) list.push(targetPlugin(o, valueKey));
         // gauge, funnel, box plot etc. draw their own dark text: no dark background for them
         const DARK_OK = ENT_OK.concat(['waterfall', 'pareto', 'density']);

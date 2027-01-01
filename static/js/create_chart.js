@@ -115,6 +115,22 @@ function applySuggestedChartType() {
     }
 }
 
+// Server answer arrives later. Change the type only if the person has not started.
+function useSmartSuggestion(idea) {
+    if (editingChartId || xAxisSelect.value || labelSelect.value) return;
+    const btn = document.querySelector(`.chart-type-btn[data-type="${idea.type}"]`);
+    if (!btn) return;
+    selectedChartType = idea.type;
+    chartTypeButtons.forEach(b => b.classList.toggle('active', b === btn));
+    updateFormFields();
+    validateSelections();
+    const note = document.getElementById('chartTypeSuggestion');
+    if (note) {
+        note.textContent = `Suggested: ${idea.label}. ${idea.why}. You can change it.`;
+        note.style.display = 'block';
+    }
+}
+
 // The stored dataset can be stale: deleted, or cleaned, since it was saved.
 // Builder opens at once from storage. Server copy replaces it only if gone or columns differ.
 async function verifyStoredDataset(json) {

@@ -29,15 +29,15 @@ window.FluxionTypes = (function () {
         bullet: { title: 'Bullet', fields: 'xy', multiY: false, server: true, colors: 'one', x: 'Categories (labels)', slots: ['Actual (numbers)', 'Target (numbers)'] },
         density: { title: 'Density', fields: 'xy', multiY: true, server: true, noX: true, y: 'Columns (numbers)' },
         gantt: { title: 'Gantt', fields: 'xy', multiY: false, server: true, colors: 'one', x: 'Tasks (labels)', slots: ['Start (date or number)', 'End (date or number)'] },
-        gauge: { title: 'Gauge', fields: 'xy', multiY: false, server: true, colors: 'one', y: 'Value (numbers)', noX: true, noCustomise: true, widget: ['agg', 'gauge'] },
+        gauge: { title: 'Gauge', fields: 'xy', multiY: false, server: true, colors: 'one', y: 'Value (numbers)', noX: true, widget: ['agg', 'gauge'] },
         sparkline: { title: 'Sparkline', fields: 'xy', multiY: false, server: true, colors: 'one', x: 'Date or category column', y: 'Value (numbers)', widget: ['agg', 'bucket'] },
         table: { title: 'Table', fields: 'xy', multiY: true, server: true, noX: true, y: 'Columns (numbers or text)' },
         pivot: { title: 'Pivot Table', fields: 'xy', multiY: false, server: true, colors: 'one', x: 'Rows (labels)', slots: ['Columns (labels)', 'Value (numbers)'], widget: ['agg'] },
         heatmap: { title: 'Heatmap', fields: 'xy', multiY: false, server: true, colors: 'one', x: 'Rows (labels)', slots: ['Columns (labels)', 'Value (numbers)'], widget: ['agg'] },
         boxplot: { title: 'Box Plot', fields: 'xy', multiY: false, server: true, colors: 'one', x: 'Groups (labels)', y: 'Values (numbers)' },
-        sankey: { title: 'Sankey', fields: 'xy', multiY: false, server: true, x: 'Source (labels)', slots: ['Target (labels)', 'Value (numbers)'] },
-        sunburst: { title: 'Sunburst', fields: 'xy', multiY: false, server: true, x: 'Inner ring (labels)', slots: ['Outer ring (labels)', 'Value (numbers)'], widget: ['agg'] },
-        marimekko: { title: 'Marimekko', fields: 'xy', multiY: false, server: true, x: 'Bar groups (labels)', slots: ['Stack segments (labels)', 'Value (numbers)'], widget: ['agg'] },
+        sankey: { title: 'Sankey', fields: 'xy', multiY: false, server: true, colors: 'multi', x: 'Source (labels)', slots: ['Target (labels)', 'Value (numbers)'] },
+        sunburst: { title: 'Sunburst', fields: 'xy', multiY: false, server: true, colors: 'multi', x: 'Inner ring (labels)', slots: ['Outer ring (labels)', 'Value (numbers)'], widget: ['agg'] },
+        marimekko: { title: 'Marimekko', fields: 'xy', multiY: false, server: true, colors: 'multi', x: 'Bar groups (labels)', slots: ['Stack segments (labels)', 'Value (numbers)'], widget: ['agg'] },
         influencers: { title: 'Key Influencers', fields: 'x', multiY: false, server: true, colors: 'one', x: 'Target (number to explain)' }
     };
     const FALLBACK = { title: 'Chart', fields: 'xy', multiY: false };
@@ -69,6 +69,7 @@ window.FluxionTypes = (function () {
             if (!ys.length) return ['Series 1'];
             if (mode === 'one') return [ys[0]];
             if (mode === 'pareto') return [ys[0], 'Cumulative %'];
+            if (mode === 'multi') return ['Colour 1', 'Colour 2', 'Colour 3', 'Colour 4', 'Colour 5'];
             if (mode === 'waterfall') return ['Increase', 'Decrease', 'Total'];
             return ys;
         }

@@ -3,7 +3,7 @@
 // Keys match charts/options.py. Server cleans again on save.
 window.FluxionOptionsPanel = (function () {
     const ROUND = ['pie', 'doughnut'];
-    const TABLES = ['table', 'pivot', 'heatmap', 'boxplot', 'sankey', 'sunburst', 'marimekko', 'influencers'];
+    const TABLES = ['table', 'pivot', 'heatmap', 'boxplot', 'sankey', 'sunburst', 'marimekko', 'influencers', 'gauge'];
     const SMOOTH = ['line', 'area', 'combo', 'stacked_area', 'dual_line', 'density', 'sparkline'];
     const LABEL_NO = ['radar', 'stacked_area', 'dual_line', 'bubble', 'waterfall', 'funnel', 'pareto', 'bullet', 'density', 'gantt', 'sparkline'];
     const HI_OK = ['bar', 'hbar', 'line', 'area', 'scatter', 'combo', 'histogram'];
@@ -16,6 +16,8 @@ window.FluxionOptionsPanel = (function () {
     const GRAD_OK = ['bar', 'hbar', 'combo', 'histogram', 'area', 'pareto', 'sparkline'];
     const ZOOM_OK = ['line', 'area', 'scatter', 'bar', 'combo'];
     const ENT_OK = ['bar', 'hbar', 'stacked', 'combo', 'histogram', 'line', 'area', 'radar', 'pie', 'doughnut', 'scatter'];
+    // entrance + soft shadow also work on these (chart_extras.js)
+    const FX_OK = ENT_OK.concat(['stacked_area', 'dual_line', 'bubble', 'waterfall', 'funnel', 'pareto', 'bullet', 'density', 'gantt', 'sparkline'], TABLES);
     const BAR_T = ['bar', 'hbar', 'stacked', 'combo', 'histogram'];
     const LINE_T = ['line', 'area', 'combo', 'radar', 'scatter'];
     // one-click looks: each sets only these keys (Default clears them)
@@ -120,7 +122,8 @@ window.FluxionOptionsPanel = (function () {
         show('axes', !round && !TABLES.includes(type) && type !== 'radar' && type !== 'sparkline');
         show('grid', !round && !TABLES.includes(type) && type !== 'sparkline');
         show('smooth', SMOOTH.indexOf(type) !== -1);
-        show('colors', !round && ['table', 'sankey', 'sunburst', 'marimekko'].indexOf(type) === -1);
+        show('colors', !round);
+        show('legend', !TABLES.includes(type) && type !== 'sparkline');
         show('vlabels', LABEL_NO.indexOf(type) === -1 && !TABLES.includes(type));
         show('highlight', HI_OK.indexOf(type) !== -1);
         show('trend', TREND_OK.indexOf(type) !== -1);
@@ -138,12 +141,12 @@ window.FluxionOptionsPanel = (function () {
         show('spark2', type === 'sparkline');
         show('spark3', type === 'sparkline');
         show('xrange', type === 'density');
-        show('entrance', ENT_OK.indexOf(type) !== -1);
+        show('entrance', FX_OK.indexOf(type) !== -1);
         show('look', ENT_OK.indexOf(type) !== -1);
         show('barradius', BAR_T.indexOf(type) !== -1);
         show('linewidth', LINE_T.indexOf(type) !== -1);
         show('pointstyle', LINE_T.indexOf(type) !== -1);
-        show('shadow', ENT_OK.indexOf(type) !== -1);
+        show('shadow', FX_OK.indexOf(type) !== -1);
         show('linestyle', ['line', 'area', 'combo', 'radar'].indexOf(type) !== -1);
         show('gridstyle', !round && !TABLES.includes(type) && type !== 'sparkline');
         show('barwidth', BAR_T.indexOf(type) !== -1);
@@ -151,9 +154,27 @@ window.FluxionOptionsPanel = (function () {
         show('holesize', type === 'doughnut');
         show('slicegap', round);
         show('areaopacity', type === 'area' || type === 'radar');
-        show('background', !TABLES.includes(type) && type !== 'sparkline');
+        show('background', true);
+        // these draw dark text themselves, so a dark background is not offered
+        const darkOk = FX_OK.indexOf(type) !== -1 && ENT_OK.concat(['waterfall', 'pareto', 'density']).indexOf(type) !== -1;
+        const darkOption = document.querySelector('#optBackground option[value="dark"]');
+        if (darkOption) darkOption.disabled = !darkOk;
         show('target', ['bar', 'hbar', 'histogram', 'combo', 'line', 'area', 'scatter'].indexOf(type) !== -1);
-        show('palettes', !TABLES.includes(type));
+        show('palettes', true);
+        hideEmptySections();
+    }
+
+    // a section with no usable control is hidden (no empty headings)
+    function hideEmptySections() {
+        document.querySelectorAll('#customisePanel .opt-section').forEach(function (section) {
+            const usable = Array.from(section.querySelectorAll('input, select, button')).some(function (el) {
+                for (let n = el; n && n !== section; n = n.parentElement) {
+                    if (n.style.display === 'none' && n.id !== 'optBackgroundColor') return false;
+                }
+                return el.id !== 'optBackgroundColor';
+            });
+            section.style.display = usable ? '' : 'none';
+        });
     }
 
     function syncControls() {

@@ -19,6 +19,7 @@ from .safety import check_shape, check_zip, safe_csv
 from charts.queries import SHAPE_TYPES, spec_from_chart
 from .filters import clean_filters
 from .services import _py
+from .suggest import suggest
 import pandas as pd
 from .services import (allowed_file, analyze_dataframe, clean_dataframe, delete_cache,
                        load_dataframe, read_dataframe, run_query, save_cache)
@@ -256,6 +257,20 @@ def get_dataset(request, dataset_id):
     if error:
         return error 
     return JsonResponse({'success': True, 'data': dataset.to_dict()})
+
+
+@login_required
+@require_GET
+def chart_suggestions(request, dataset_id):
+    dataset, error = _owned_dataset(request, dataset_id)
+    if error:
+        return error
+    try:
+        ideas = suggest(load_dataframe(dataset))
+    except Exception:
+        logger.exception('Suggestions failed for dataset %s', dataset.pk)
+        ideas = []   # the page keeps its simple suggestions
+    return JsonResponse({'success': True, 'ideas': ideas})
 
 
 @login_required

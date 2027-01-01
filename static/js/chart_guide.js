@@ -172,7 +172,27 @@ window.FluxionGuide = (function () {
         const box = $('chartSuggest');
         const list = $('chartSuggestList');
         if (!box || !list || !ds) return;
-        const found = ideas(ds);
+        drawChips(box, list, ideas(ds));   // quick list first
+        loadSmart(box, list, ds);
+    }
+
+    // Better list from the server, which reads the full data
+    let lastRequest = 0;
+    function loadSmart(box, list, ds) {
+        if (!ds.id) return;
+        const request = ++lastRequest;
+        fetch('/chart-suggestions/' + ds.id)
+            .then(r => (r.ok ? r.json() : null))
+            .then(function (res) {
+                if (request !== lastRequest || !res || !res.ideas || !res.ideas.length) return;
+                const found = res.ideas.map(i => Object.assign({ label: (GUIDE[i.type] || [i.type])[0] }, i));
+                drawChips(box, list, found);
+                if (typeof useSmartSuggestion === 'function') useSmartSuggestion(found[0]);
+            })
+            .catch(function () { });   // keep the quick list
+    }
+
+    function drawChips(box, list, found) {
         list.replaceChildren();
         box.hidden = found.length === 0;
         found.forEach(function (idea) {
@@ -182,7 +202,7 @@ window.FluxionGuide = (function () {
             const strong = document.createElement('strong');
             strong.textContent = idea.label;
             const span = document.createElement('span');
-            span.textContent = idea.why;
+            span.textContent = idea.why + (idea.score ? ' · ' + idea.score + '% fit' : '');
             b.append(strong, span);
             b.addEventListener('click', () => applyIdea(idea));
             list.appendChild(b);
