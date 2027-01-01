@@ -159,6 +159,7 @@
         if (!Number.isFinite(value)) return;
         const label = d.label !== undefined && d.label !== null && d.label !== '' ? d.label : d.timestamp;
         const point = { label: String(label), value: value, row: typeof d.row_index === 'number' ? rowStart + d.row_index : null };
+        if (window.fluxionLiveAlert) window.fluxionLiveAlert(point);
         if (paused) queue.push(point);
         else addPoint(point);
     }

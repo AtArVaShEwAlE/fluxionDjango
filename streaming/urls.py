@@ -1,7 +1,8 @@
 from django.urls import path
-from . import canvas_api, views
+from . import alerts, canvas_api, views
 urlpatterns = [
     path('live-data', views.live_data, name='live_data'),
+    path('live-alert', alerts.live_alert, name='live_alert'),
     path('live-board', views.live_board, name='live_board'),
     path('live-sources', canvas_api.live_sources, name='live_sources'),
     path('live-source-save', canvas_api.live_source_save, name='live_source_save'),

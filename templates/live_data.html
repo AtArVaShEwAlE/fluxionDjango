@@ -26,6 +26,13 @@
 
     <div class="live-layout" id="ldLayout">
     <aside class="live-side">
+    <div class="card live-alert-card">
+        <h3 class="card-title">Email alert</h3>
+        <label>Above <input type="number" id="alertAbove" class="form-input"></label>
+        <label>Below <input type="number" id="alertBelow" class="form-input"></label>
+        <label class="opt-check"><input type="checkbox" id="alertOn"> Email me</label>
+        <p id="alertStatus" role="status">Works while this page is open. At most one mail in 10 minutes.</p>
+    </div>
     <!-- Settings -->
     <div class="card live-controls-card">
         <!-- Data -->
@@ -349,6 +356,7 @@
 <script src="{% static 'js/database.js' %}?v=2"></script>
 <script src="{% static 'js/live_record.js' %}"></script>
 <script src="{% static 'js/live_data.js' %}"></script>
+<script src="{% static 'js/live_alert.js' %}"></script>
 <script src="{% static 'js/live_data_studio.js' %}"></script>
 <script>
 (function () {

@@ -16,7 +16,7 @@ body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(1) { width: 2
 body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(2) { width: 12%; }
 body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(3),
 body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(4) { width: 8%; }
-body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(6) { width: 250px; }
+body.page-app.page-dashboard .datasets-table.dm-table th:nth-child(6) { width: 320px; }
 body.page-app.page-dashboard .datasets-table.dm-table td.dataset-actions { display: table-cell; }
 body.page-app.page-dashboard .datasets-table.dm-table td.dataset-actions > button { display: inline-flex; vertical-align: middle; margin-left: .35rem; }
 body.page-app.page-dashboard .datasets-table.dm-table td.dataset-name { overflow-wrap: anywhere; }
@@ -27,3 +27,13 @@ body.page-app.page-dashboard .datasets-table.dm-table td.dataset-name { overflow
     body.page-dashboard .lib-head-r .lib-count { flex: 1 0 100%; }
     body.page-dashboard .lib-head-r .btn { flex: 1 1 140px; justify-content: center; white-space: nowrap; }
 }
+
+/* compare card and trend popup */
+body.page-dashboard .cmp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem; margin-bottom: .6rem; }
+body.page-dashboard .cmp-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+body.page-dashboard #cmpLines { margin: .6rem 0; padding-left: 1.2rem; }
+body.page-dashboard .cmp-dialog { max-width: min(560px, 92vw); margin: auto; padding: 1.4rem; border: 1px solid var(--pa-border); border-radius: 12px; background: var(--pa-surface); color: var(--pa-ink); }
+body.page-dashboard .cmp-dialog ul { margin: .8rem 0; padding-left: 1.2rem; }
+body.page-dashboard .cmp-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+body.page-dashboard .cmp-row label { display: flex; flex-direction: column; gap: .3rem; font-size: .82rem; color: var(--pa-ink-soft); }
+body.page-dashboard .cmp-row select { width: 100%; height: 38px; padding: 0 .7rem; border: 1px solid var(--pa-border); border-radius: 8px; background: var(--pa-surface); color: var(--pa-ink); font: inherit; font-size: .88rem; }

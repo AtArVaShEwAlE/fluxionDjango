@@ -36,7 +36,7 @@ def _owned_dataset(request, dataset_id):
 
 def _source(dataset):
     """Where a dataset came from, read from its stored file name."""
-    made = re.match(r'^\d+_\d{8}_\d{6}_\d+_(forecast|blend|sheet|db)\.csv$', dataset.filename)
+    made = re.match(r'^\d+_\d{8}_\d{6}_\d+_(forecast|blend|sheet|db|compare)\.csv$', dataset.filename)
     if made:
         return {'db': 'database'}.get(made[1], made[1])
     return 'csv' if dataset.filename.lower().endswith('.csv') else 'excel'

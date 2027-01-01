@@ -760,3 +760,6 @@ body.page-app.page-live-data .data-flow-card { margin: 0; border-radius: 0; bord
 @media (max-width: 1100px) {
 :where(html[data-theme="dark"]) body.page-app.page-live-data .live-side { border-top-color: var(--pa-border); }
 }
+
+.live-alert-card label { display: block; margin-bottom: .5rem; font-size: .85rem; }
+.live-alert-card p { font-size: .78rem; opacity: .75; }

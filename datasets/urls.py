@@ -1,11 +1,14 @@
 from django.urls import path
-from . import blend, database, forecast_save, samples, sheets, views
+from . import blend, compare, database, forecast_save, samples, sheets, views
 
 urlpatterns = [
     path('dashboard', views.dashboard, name='dashboard'),
     path('upload', views.upload_file, name='upload'),
     path('sheets', sheets.sheets, name='sheets'),
     path('blend', blend.blend, name='blend'),
+    path('compare', compare.compare, name='compare'),
+    path('dataset-columns/<int:dataset_id>', compare.columns, name='dataset_columns'),
+    path('dataset-trend/<int:dataset_id>', compare.trend, name='dataset_trend'),
     path('sample-dataset', samples.add_sample, name='add_sample'),
     path('dataset-forecast/<int:dataset_id>', forecast_save.save_forecast, name='save_forecast'),
     path('database-import', database.database_import, name='database_import'),

@@ -20,6 +20,21 @@ def _pick_bucket(dates):
     return BUCKETS[max(by_gap, by_span)], gap
 
 
+def group_periods(dates, values, bucket, code, agg, gap):
+    """One value per period with no holes; half-filled first and last periods are dropped from totals."""
+    how = {'avg': 'mean'}.get(agg, agg)
+    grouped = values.groupby(dates.dt.to_period(code)).agg(how).sort_index()
+    # a half month at the start or end looks like a sudden drop
+    if agg in ('sum', 'count') and bucket != 'day' and len(grouped) > 2:
+        slack = pd.Timedelta(days=max(gap, 1))
+        if dates.max() < grouped.index[-1].end_time - slack:
+            grouped = grouped.iloc[:-1]
+        if dates.min() > grouped.index[0].start_time + slack:
+            grouped = grouped.iloc[1:]
+    full = grouped.reindex(pd.period_range(grouped.index[0], grouped.index[-1], freq=grouped.index.freq))
+    return full.fillna(0) if agg in ('sum', 'count') else full.interpolate()
+
+
 def run_forecast(df, x, spec):
     periods = spec.get('forecast')
     if periods not in PERIODS:
@@ -45,19 +60,7 @@ def run_forecast(df, x, spec):
         raise ValueError('Forecast needs a date column on the X axis and numbers on the Y axis')
 
     (bucket, code, season), gap = _pick_bucket(dates)
-    how = {'avg': 'mean'}.get(agg, agg)
-    grouped = values.groupby(dates.dt.to_period(code)).agg(how).sort_index()
-
-    # a half month at the start or end looks like a sudden drop: leave it out of totals
-    if agg in ('sum', 'count') and bucket != 'day' and len(grouped) > 2:
-        slack = pd.Timedelta(days=max(gap, 1))
-        if dates.max() < grouped.index[-1].end_time - slack:
-            grouped = grouped.iloc[:-1]
-        if dates.min() > grouped.index[0].start_time + slack:
-            grouped = grouped.iloc[1:]
-
-    full = grouped.reindex(pd.period_range(grouped.index[0], grouped.index[-1], freq=grouped.index.freq))
-    full = full.fillna(0) if agg in ('sum', 'count') else full.interpolate()
+    full = group_periods(dates, values, bucket, code, agg, gap)
     if len(full) < MIN_POINTS:
         raise ValueError(f'Forecast needs at least {MIN_POINTS} {bucket}s of data; this file has {len(full)}')
 

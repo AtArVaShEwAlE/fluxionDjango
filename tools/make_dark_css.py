@@ -3,7 +3,7 @@ import re,colorsys
 import glob,os
 SKIP={'base','theme','theme-public','footer','navbar','public-navbar'}
 files=sorted(os.path.basename(f)[:-4] for f in glob.glob('static/css/*.css'))
-files=[f for f in files if f not in SKIP]
+files=[f for f in files if f not in SKIP and f != 'theme_js']
 HEX=re.compile(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\bwhite\b(?!-)|rgba?\([^)]*\)')
 def conv(tok,kind):
     a=1
@@ -90,3 +90,20 @@ for f in files:
     light=raw.split(MARK)[0].rstrip()
     dark=walk(re.sub(r'/\*.*?\*/','',light,flags=re.S))
     if dark: open(path,'wb').write((light+nl+nl+MARK+nl+dark.replace('\n',nl)).encode('utf-8'))
+
+# styles that JavaScript adds to the page: their dark colours go in one extra file
+def injected(path):
+    code = open(path, encoding='utf-8').read()
+    css = ''
+    for block in re.findall(r"createElement\('style'\)(.*?)appendChild", code, flags=re.S):
+        css += ''.join(a or b or c for a, b, c in re.findall(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`([^`]*)`", block))
+    return css.replace("\\'", "'")
+
+sheet = '/* dark colours for styles inside JavaScript. Made by tools/make_dark_css.py */\n'
+for path in sorted(glob.glob('static/js/*.js')):
+    dark = walk(injected(path))
+    if dark:
+        # one step stronger than the injected rule, which loads later
+        dark = dark.replace('html:where([data-theme="dark"])', 'html[data-theme="dark"]').replace(':where(html[data-theme="dark"])', 'html[data-theme="dark"]')
+        sheet += f'\n/* {os.path.basename(path)} */\n{dark}'
+open('static/css/theme_js.css', 'w', encoding='utf-8', newline='\n').write(sheet)

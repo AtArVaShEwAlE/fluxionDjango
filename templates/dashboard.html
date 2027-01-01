@@ -57,6 +57,8 @@
     <link rel="stylesheet" href="{% static 'css/data_sources.css' %}">
     <div class="card" id="sheetImport"></div>
     <div class="card" id="blendBox"></div>
+    <div class="card" id="compareBox"></div>
+    <dialog class="cmp-dialog" id="trendDialog"><h3></h3><ul></ul><form method="dialog"><button class="btn btn-secondary btn-sm">Close</button></form></dialog>
     <div class="card" id="dbBox"></div>
 
     <div class="card data-preview-card" id="dataPreview" style="display: none;">
@@ -146,6 +148,7 @@
                     <option value="database">Database</option>
                     <option value="blend">Blend</option>
                     <option value="forecast">Forecast</option>
+                    <option value="compare">Compare</option>
                 </select>
                 <select id="dmSort" aria-label="Sort datasets">
                     <option value="new">Newest first</option>
@@ -180,6 +183,10 @@
                                     <button type="button" class="btn-icon has-label js-view-dataset"
                                             data-id="{{ activity.id }}" data-name="{{ activity.name }}" title="View the rows of this file">
                                         <span class="act-label">View</span>
+                                    </button>
+                                    <button type="button" class="btn-icon has-label js-trend-dataset"
+                                            data-id="{{ activity.id }}" data-name="{{ activity.name }}" title="Summary of the trend">
+                                        <span class="act-label">Trend</span>
                                     </button>
                                     <button type="button" class="btn-icon has-label js-use-dataset"
                                             data-id="{{ activity.id }}" title="Create chart from this dataset">
@@ -227,4 +234,5 @@
 <script src="{% static 'js/database.js' %}"></script>
 <script src="{% static 'js/file_viewer.js' %}"></script>
 <script src="{% static 'js/dataset_manager.js' %}"></script>
+<script src="{% static 'js/compare.js' %}"></script>
 {% endblock %}

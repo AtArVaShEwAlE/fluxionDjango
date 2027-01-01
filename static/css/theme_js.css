@@ -1,0 +1,54 @@
+/* dark colours for styles inside JavaScript. Made by tools/make_dark_css.py */
+
+/* chart_filters.js */
+html[data-theme="dark"] fxFilterStyle.fx-frow { border-color: #677e73; }
+
+/* chart_history.js */
+html[data-theme="dark"] chStyle.ch-overlay { background: rgba(16,32,26,.55); }
+html[data-theme="dark"] .ch-box { background: #151917; color: #dbe2df; }
+html[data-theme="dark"] .ch-note { color: #b5c3bc; }
+html[data-theme="dark"] .ch-row { border-top-color: #303b36; }
+html[data-theme="dark"] .ch-main small { color: #b5c3bc; }
+html[data-theme="dark"] .ch-box button { border-color: #303b36; background: #151917; }
+
+/* group_item_share.js */
+html[data-theme="dark"] gsStyle.gs-overlay { background: rgba(16,32,26,.55); }
+html[data-theme="dark"] .gs-box { background: #151917; color: #dbe2df; }
+html[data-theme="dark"] .gs-note { color: #b5c3bc; }
+html[data-theme="dark"] .gs-row { border-top-color: #303b36; }
+html[data-theme="dark"] .gs-name small { color: #b5c3bc; }
+html[data-theme="dark"] .gs-box button { border-color: #303b36; background: #151917; }
+html[data-theme="dark"] .gs-box button.gs-go { background: #1F9D6E; border-color: #1F9D6E; color: #fff; }
+html[data-theme="dark"] .gs-box button.gs-stop { color: #C4342C; border-color: #482623; }
+
+/* group_live.js */
+html[data-theme="dark"] gcStyle.gc-overlay { background: rgba(16,32,26,.55); }
+html[data-theme="dark"] .gc-box { background: #151917; color: #dbe2df; }
+html[data-theme="dark"] .gc-sub { color: #b5c3bc; }
+html[data-theme="dark"] .gc-list { border-top-color: #303b36; }
+html[data-theme="dark"] .gc-c { border-bottom-color: #303b36; }
+html[data-theme="dark"] .gc-c small { color: #b5c3bc; }
+html[data-theme="dark"] .gc-c button { background: none; color: #C4342C; }
+html[data-theme="dark"] .gc-new textarea { border-color: #303b36; }
+html[data-theme="dark"] .gc-box button.gc-btn { border-color: #303b36; background: #151917; }
+html[data-theme="dark"] .gc-msg { color: #C4342C; }
+
+/* group_share.js */
+html[data-theme="dark"] .gs-overlay { background: rgba(16,32,26,.55); }
+html[data-theme="dark"] .gs-box { background: #151917; color: #dbe2df; }
+html[data-theme="dark"] .gs-note { color: #b5c3bc; }
+html[data-theme="dark"] .gs-row { border-top-color: #303b36; }
+html[data-theme="dark"] .gs-name small { color: #b5c3bc; }
+html[data-theme="dark"] .gs-box select, html[data-theme="dark"] .gs-box button { border-color: #303b36; background: #151917; }
+html[data-theme="dark"] .gs-box button.gs-go { background: #1F9D6E; border-color: #1F9D6E; color: #fff; }
+html[data-theme="dark"] .gs-box button.gs-stop { color: #C4342C; border-color: #482623; }
+
+/* live_board_share.js */
+html[data-theme="dark"] .lbs-overlay { background: rgba(16,32,26,.55); }
+html[data-theme="dark"] .lbs-box { background: #151917; color: #dbe2df; }
+html[data-theme="dark"] .lbs-note { color: #b5c3bc; }
+html[data-theme="dark"] .lbs-row { border-top-color: #303b36; }
+html[data-theme="dark"] .lbs-name small { color: #b5c3bc; }
+html[data-theme="dark"] .lbs-box button { border-color: #303b36; background: #151917; }
+html[data-theme="dark"] .lbs-box button.lbs-go { background: #1F9D6E; border-color: #1F9D6E; color: #fff; }
+html[data-theme="dark"] .lbs-box button.lbs-stop { color: #C4342C; border-color: #482623; }
