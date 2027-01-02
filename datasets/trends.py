@@ -36,3 +36,19 @@ def relations(table):
     if lines:
         lines.append('A link does not prove that one causes the other.')
     return lines
+
+
+def facts(name, series):
+    """The same story as describe(), as numbers for the cards. None if there is too little data."""
+    s = series.dropna()
+    if len(s) < 4:
+        return None
+    part = max(1, min(3, len(s) // 4))
+    start, end = float(s.iloc[:part].mean()), float(s.iloc[-part:].mean())
+    point = lambda i: {'at': str(s.index[i]), 'value': float(s.iloc[i])}
+    return {'name': str(name), 'start': start, 'end': end,
+            'percent': (end - start) / abs(start) * 100 if start else None,
+            'high': {'at': str(s.idxmax()), 'value': float(s.max())},
+            'low': {'at': str(s.idxmin()), 'value': float(s.min())},
+            'latest': point(-1), 'previous': point(-2),
+            'points': [float(v) for v in s.iloc[-60:]], 'labels': [str(i) for i in s.index[-60:]]}

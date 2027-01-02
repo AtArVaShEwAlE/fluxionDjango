@@ -125,6 +125,35 @@ def answer(df, kind, x, y, filters):
     return lines
 
 
+def picture(df, kind, x, y, filters):
+    """Numbers for the answer card: a few big tiles and, for groups, ranked bars."""
+    columns = {str(c): c for c in df.columns}
+    for f in filters:
+        df = df[df[columns[f['c']]].astype(str).isin(f['v'])]
+    out = {'tiles': [], 'bars': [], 'more': 0, 'note': ''}
+    tile = lambda label, value, sub='': out['tiles'].append({'label': label, 'value': value, 'sub': sub})
+    if kind == 'histogram':
+        s = df[columns[x]].dropna()
+        for label, value in (('Average', s.mean()), ('Smallest', s.min()), ('Largest', s.max())):
+            tile(f'{label} {x}', _fmt(value))
+    elif kind != 'scatter':
+        totals = df.groupby(columns[x])[columns[y]].sum()
+        tile(f'Total {y}', _fmt(totals.sum()))
+        tile('Highest', _fmt(totals.max()), str(totals.idxmax()))
+        tile('Lowest', _fmt(totals.min()), str(totals.idxmin()))
+        if kind not in ('line', 'area'):
+            top = totals.sort_values(ascending=False)
+            whole = float(totals.sum())
+            share = bool((totals >= 0).all()) and whole > 0
+            out['bars'] = [{'name': str(n), 'value': float(v), 'text': _fmt(v),
+                            'share': f'{v / whole:.0%}' if share else ''} for n, v in top.head(8).items()]
+            out['more'] = max(len(top) - 8, 0)
+            names = [' '.join(str(n).split()).lower() for n in totals.index]
+            if len(set(names)) < len(names):
+                out['note'] = f'Some {x} names differ only in capitals or spaces. Clean them in the Health tab.'
+    return out
+
+
 def _read(request, dataset_id):
     """-> (dataset, dataframe, JSON body), or a ValueError."""
     dataset = Dataset.objects.filter(pk=dataset_id, owner=request.user).first()
@@ -152,11 +181,13 @@ def ask(request, dataset_id):
                    for c in df.columns[:60]]
         kind, x, y, filters, title = check_spec(ask_model(question, columns), df)
         lines = answer(df, kind, x, y, filters)
+        view = picture(df, kind, x, y, filters)
     except (ValueError, OSError) as error:
         return JsonResponse({'success': False, 'error': str(error)}, status=400)
     spec = {'chart_type': kind, 'x': x, 'y': y, 'title': title,
             'filters': [{'column': f['c'], 'values': f['v']} for f in filters]}
-    return JsonResponse({'success': True, 'title': title, 'lines': lines, 'spec': spec})
+    return JsonResponse({'success': True, 'title': title, 'lines': lines, 'view': view,
+                         'only': [f"{f['c']}: {', '.join(f['v'])}" for f in filters], 'spec': spec})
 
 
 @login_required

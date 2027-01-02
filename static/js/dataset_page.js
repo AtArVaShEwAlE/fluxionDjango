@@ -81,21 +81,58 @@
             grid);
     }
 
+    const tile = (label, value, sub) => el('div', 'dp-tile',
+        el('span', 'dp-label', label), el('strong', '', value), el('span', 'dp-label', sub || ''));
+    const badge = percent => {
+        const way = percent === null || Math.abs(percent) < 3 ? 'flat' : percent > 0 ? 'up' : 'down';
+        const text = way === 'flat' ? 'About the same' : `${way === 'up' ? '▲' : '▼'} ${Math.abs(percent).toFixed(0)}%`;
+        return el('span', `dp-badge ${way}`, text);
+    };
+    // small column chart: one column for each period, the latest one is dark
+    function spark(c) {
+        const top = Math.max(...c.points.map(Math.abs)) || 1;
+        const row = el('div', 'dp-spark');
+        c.points.forEach((v, i) => {
+            const column = el('i', v < 0 ? 'down' : '');
+            column.style.height = `${Math.max(3, Math.abs(v) / top * 100)}%`;
+            column.title = `${c.labels[i]}: ${num(v)}`;
+            row.append(column);
+        });
+        return el('div', '', row, el('div', 'dp-line dp-label', el('span', '', c.labels[0]), el('span', '', c.labels[c.labels.length - 1])));
+    }
+
     async function trend(box) {
         const res = await get(`/dataset-trend/${id}`);
-        // one card for each column: its first sentence is the card title
-        const cards = [];
-        let current = card('How it was counted');
-        cards.push(current);
-        res.lines.forEach(text => {
-            if (text.includes(' (start of the data')) {
-                current = card(text.split(' (start of the data')[0], el('p', 'dp-soft', 'Start of the data compared with the end'));
-                cards.push(current);
-            } else {
-                current.append(el('p', 'dp-line', text));
-            }
+        const cards = res.cards.map(c => el('div', 'dp-card',
+            el('div', 'dp-title', el('h2', '', c.name), badge(c.percent)),
+            el('p', 'dp-soft', `Went from about ${num(c.start)} at the start to about ${num(c.end)} at the end.`),
+            spark(c),
+            el('div', 'dp-tiles',
+                tile('Latest', num(c.latest.value), c.latest.at),
+                tile('Before that', num(c.previous.value), c.previous.at),
+                tile('Highest', num(c.high.value), c.high.at),
+                tile('Lowest', num(c.low.value), c.low.at))));
+        if (!cards.length) cards.push(card('Trend', el('p', 'dp-soft', 'Too little data for a trend.')));
+        box.replaceChildren(el('p', 'dp-soft dp-note', res.note), ...cards);
+    }
+
+    function answerCard(res, make) {
+        const view = res.view;
+        const out = el('div', 'dp-card', el('h2', '', res.title));
+        res.only.forEach(text => out.append(el('span', 'dp-badge flat', `Only ${text}`)));
+        if (view.tiles.length) out.append(el('div', 'dp-tiles', ...view.tiles.map(t => tile(t.label, t.value, t.sub))));
+        else res.lines.forEach(text => out.append(el('p', 'dp-answer', text)));
+        const top = Math.max(...view.bars.map(b => Math.abs(b.value)), 0) || 1;
+        view.bars.forEach(b => {
+            const bar = el('div', 'dp-bar' + (b.value < 0 ? ' down' : ''));
+            bar.style.width = `${Math.abs(b.value) / top * 100}%`;
+            out.append(el('div', 'dp-line', el('span', '', b.name),
+                el('span', '', b.text, b.share ? el('span', 'dp-label', `  ${b.share}`) : '')), el('div', 'dp-track', bar));
         });
-        box.replaceChildren(...cards);
+        if (view.more) out.append(el('p', 'dp-soft', `and ${view.more} more`));
+        if (view.note) out.append(el('p', 'dp-hint', view.note));
+        out.append(make);
+        return out;
     }
 
     const loaders = { health, why, trend };
@@ -130,7 +167,7 @@
                 const made = await post(`/ask-chart/${id}`, { spec: res.spec });
                 window.location.href = `/create-chart?edit=${made.chart_id}`;
             }));
-            $('dpAnswer').replaceChildren(card(res.title, ...res.lines.map(text => el('p', 'dp-answer', text)), make));
+            $('dpAnswer').replaceChildren(answerCard(res, make));
         });
     });
     document.querySelectorAll('.dp-chip').forEach(chip => chip.addEventListener('click', () => {

@@ -14,7 +14,7 @@ from .forecast_series import BUCKETS, _pick_bucket, group_periods
 from .models import Dataset
 from .services import load_dataframe
 from .sheets import _cache, _store
-from .trends import describe, relations
+from .trends import describe, relations, facts
 
 
 def _dates(series):
@@ -71,18 +71,21 @@ def trend(request, dataset_id):
         dates, numbers = _column_kinds(df)
         if not dates or not numbers:
             return _fail('A trend needs a date column and a number column.')
-        lines, note = [], ''
+        lines, note, cards = [], '', []
         for column in numbers[:4]:
             parsed, values = _dates(df[dates[0]]), pd.to_numeric(df[column], errors='coerce')
             keep = parsed.notna() & values.notna()
             table, bucket = combine([(column, parsed[keep], values[keep])])
             note = f'Totals for each {bucket}, by {dates[0]}.'
             lines += describe(column, table[column])
+            card = facts(column, table[column])
+            if card:
+                cards.append(card)
     except Dataset.DoesNotExist:
         return _fail('Dataset not found.', 404)
     except (ValueError, OSError, IndexError) as error:
         return _fail(str(error))
-    return JsonResponse({'success': True, 'lines': [note] + lines})
+    return JsonResponse({'success': True, 'lines': [note] + lines, 'note': note, 'cards': cards})
 
 
 @login_required
