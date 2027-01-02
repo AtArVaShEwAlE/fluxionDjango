@@ -47,6 +47,31 @@
     search.addEventListener('input', apply);
     type.addEventListener('change', apply);
     sort.addEventListener('change', apply);
+    // "Auto board" button next to View on each row
+    rows.forEach(row => {
+        const view = row.querySelector('.js-view-dataset');
+        if (!view) return;
+        const auto = view.cloneNode(false);
+        auto.classList.remove('js-view-dataset');
+        auto.classList.add('js-auto-board');
+        auto.textContent = 'Auto board';
+        view.after(' ', auto);
+    });
+    body.addEventListener('click', async event => {
+        const auto = event.target.closest('.js-auto-board');
+        if (!auto) return;
+        auto.disabled = true;
+        auto.textContent = 'Building…';
+        try {
+            const res = await (await fetch(`/auto-board/${auto.dataset.id}`, { method: 'POST' })).json();
+            if (!res.success) throw new Error(res.error);
+            window.location.href = `/edit-board/${res.board_id}`;
+        } catch (error) {
+            auto.disabled = false;
+            auto.textContent = 'Auto board';
+            alert(error.message || 'Could not make the board.');
+        }
+    });
     body.addEventListener('click', event => {
         const button = event.target.closest('.js-view-dataset');
         if (button) window.openFileViewer({ id: button.dataset.id, filename: button.dataset.name });
