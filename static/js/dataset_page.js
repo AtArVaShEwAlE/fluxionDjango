@@ -121,9 +121,16 @@
 
     $('dpAsk').addEventListener('submit', event => {
         event.preventDefault();
+        $('dpAnswer').replaceChildren();   // never leave an old answer under a new question
         busy(event.target.querySelector('button'), async () => {
             const res = await post(`/ask/${id}`, { question: $('dpQuestion').value });
-            window.location.href = `/create-chart?edit=${res.chart_id}`;
+            const make = el('button', 'btn btn-primary', 'Make chart');
+            make.type = 'button';
+            make.addEventListener('click', () => busy(make, async () => {
+                const made = await post(`/ask-chart/${id}`, { spec: res.spec });
+                window.location.href = `/create-chart?edit=${made.chart_id}`;
+            }));
+            $('dpAnswer').replaceChildren(card(res.title, ...res.lines.map(text => el('p', 'dp-answer', text)), make));
         });
     });
     document.querySelectorAll('.dp-chip').forEach(chip => chip.addEventListener('click', () => {

@@ -92,28 +92,84 @@ def check_spec(spec, df):
     return kind, x, y, filters, str(spec.get('title') or f'{y or x} by {x}')[:255]
 
 
+def _fmt(v):
+    return f'{v:,.0f}' if abs(v) >= 100 else f'{v:,.2f}'.rstrip('0').rstrip('.')
+
+
+def answer(df, kind, x, y, filters):
+    """Plain sentences worked out here from the rows. The AI never sees them."""
+    columns = {str(c): c for c in df.columns}
+    for f in filters:
+        df = df[df[columns[f['c']]].astype(str).isin(f['v'])]
+    only = ''.join(f" Only {f['c']}: {', '.join(f['v'])}." for f in filters)
+    if df.empty:
+        raise ValueError('No rows match your question.')
+    if kind == 'histogram':
+        s = df[columns[x]].dropna()
+        return [f'{x} goes from {_fmt(s.min())} to {_fmt(s.max())}. Average: {_fmt(s.mean())}.{only}']
+    if kind == 'scatter':
+        r = df[columns[x]].corr(df[columns[y]])
+        link = 'no clear link' if not abs(r) >= 0.3 else f"{'a strong' if abs(r) >= 0.7 else 'some'} {'positive' if r > 0 else 'negative'} link"
+        return [f'{x} and {y} show {link}.{only}']
+    totals = df.groupby(columns[x])[columns[y]].sum()
+    if totals.empty:
+        raise ValueError('No rows match your question.')
+    lines = [f'Total {y}: {_fmt(totals.sum())}.{only}']
+    if kind in ('line', 'area'):
+        lines += [f'Highest: {_fmt(totals.max())} in {totals.idxmax()}.', f'Lowest: {_fmt(totals.min())} in {totals.idxmin()}.']
+    else:
+        top = totals.sort_values(ascending=False)
+        lines += [f'{name}: {_fmt(value)}' for name, value in top.head(8).items()]
+        if len(top) > 8:
+            lines.append(f'and {len(top) - 8} more.')
+    return lines
+
+
+def _read(request, dataset_id):
+    """-> (dataset, dataframe, JSON body), or a ValueError."""
+    dataset = Dataset.objects.filter(pk=dataset_id, owner=request.user).first()
+    if dataset is None:
+        raise ValueError('Dataset not found.')
+    body = json.loads(request.body)
+    if not isinstance(body, dict):
+        raise ValueError('Invalid request.')
+    return dataset, load_dataframe(dataset), body
+
+
 @login_required
 @require_POST
 @limit('ask_data', 10)
 def ask(request, dataset_id):
-    dataset = Dataset.objects.filter(pk=dataset_id, owner=request.user).first()
-    if dataset is None:
-        return JsonResponse({'success': False, 'error': 'Dataset not found.'}, status=404)
+    """Question -> answer text. Nothing is saved."""
     try:
-        question = str(json.loads(request.body)['question']).strip()
+        _, df, body = _read(request, dataset_id)
+        question = str(body.get('question', '')).strip()
         if not 3 <= len(question) <= 300:
             raise ValueError('Write a question of 3 to 300 characters.')
-        df = load_dataframe(dataset)
         if count('ask:day', 86400) > DAILY_LIMIT:
             raise ValueError('The daily AI limit is reached. Try again tomorrow.')
         columns = [{'name': str(c), 'type': 'number' if pd.api.types.is_numeric_dtype(df[c]) else 'text'}
                    for c in df.columns[:60]]
         kind, x, y, filters, title = check_spec(ask_model(question, columns), df)
+        lines = answer(df, kind, x, y, filters)
+    except (ValueError, OSError) as error:
+        return JsonResponse({'success': False, 'error': str(error)}, status=400)
+    spec = {'chart_type': kind, 'x': x, 'y': y, 'title': title,
+            'filters': [{'column': f['c'], 'values': f['v']} for f in filters]}
+    return JsonResponse({'success': True, 'title': title, 'lines': lines, 'spec': spec})
+
+
+@login_required
+@require_POST
+@limit('ask_chart', 30)
+def ask_chart(request, dataset_id):
+    """The "Make chart" button. The spec comes from the browser, so it is checked again."""
+    try:
+        dataset, df, body = _read(request, dataset_id)
+        kind, x, y, filters, title = check_spec(body.get('spec'), df)
         config = _build_config({'x_axis': x, 'y_axis': y, 'y_axes': [y] if y else [],
                                 'label_column': x, 'value_column': y, 'filters': filters})
         run_query(df, spec_from_chart(kind, config))   # prove that it draws before saving
-    except (KeyError, TypeError, json.JSONDecodeError):
-        return JsonResponse({'success': False, 'error': 'Invalid request.'}, status=400)
     except (ValueError, OSError) as error:
         return JsonResponse({'success': False, 'error': str(error)}, status=400)
     chart = Chart.objects.create(owner=request.user, dataset=dataset, title=title, chart_type=kind, config=config)

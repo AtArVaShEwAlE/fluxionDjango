@@ -36,13 +36,14 @@
     <section id="ask" class="dp-panel">
         <div class="dp-card">
             <h2>Ask about this data</h2>
-            <p class="dp-soft">You get a chart. Only your question and the column names go to the AI service.</p>
+            <p class="dp-soft">You get an answer, and you can make a chart from it. Only your question and the column names go to the AI service.</p>
             <form id="dpAsk" class="dp-ask">
                 <input class="form-input" id="dpQuestion" maxlength="300" minlength="3" required placeholder="Example: total Sales by Region">
                 <button class="btn btn-primary" type="submit">Ask</button>
             </form>
             <div class="dp-chips">{% for text in examples %}<button type="button" class="dp-chip">{{ text }}</button>{% endfor %}</div>
         </div>
+        <div id="dpAnswer" aria-live="polite"></div>
     </section>
     <section id="data" class="dp-panel">
         <div class="dp-card">

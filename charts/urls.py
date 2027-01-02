@@ -14,6 +14,7 @@ urlpatterns = [
     path('export-chart-pdf/<int:chart_id>', views.export_chart_pdf, name='export_chart_pdf'),
     path('shared/<str:share_token>', views.view_shared_chart, name='shared_chart'),
     path('ask/<int:dataset_id>', ask.ask, name='ask_data'),
+    path('ask-chart/<int:dataset_id>', ask.ask_chart, name='ask_chart'),
     path('auto-board/<int:dataset_id>', auto_board.auto_board, name='auto_board'),
     path('boards', dashboards.boards, name='boards'),
     path('create-board', dashboards.create_board, name='create_board'),

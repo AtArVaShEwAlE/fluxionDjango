@@ -37,3 +37,14 @@ body.page-data .dp-error { color: var(--pa-danger); font-size: 13px; }
 :where(html[data-theme="dark"]) body.page-data .dp-chip { border-color: var(--pa-border); background: none; color: inherit; }
 :where(html[data-theme="dark"]) body.page-data .dp-scroll th, :where(html[data-theme="dark"]) body.page-data .dp-scroll td { border-bottom-color: var(--pa-border); }
 :where(html[data-theme="dark"]) body.page-data .dp-error { color: var(--pa-danger); }
+
+/* form controls do not take the page font by themselves */
+body.page-data .dp button, body.page-data .dp input, body.page-data .dp select { font-family: var(--pa-font-body); }
+body.page-data .dp .form-input, body.page-data .dp .form-select { background: var(--pa-surface); color: var(--pa-ink); border: 1px solid var(--pa-border-strong); border-radius: 6px; font-size: 13px; padding: 8px 12px; }
+body.page-data .dp .form-select { width: auto; min-width: 180px; }
+body.page-data .dp .form-input:focus, body.page-data .dp .form-select:focus { outline: 2px solid var(--pa-accent); outline-offset: 1px; }
+body.page-data .dp-line input { margin: 0 8px 0 0; accent-color: var(--pa-accent); vertical-align: middle; }
+body.page-data .dp-card .btn { margin-top: 12px; }
+body.page-data .dp-ask .btn { margin-top: 0; }
+body.page-data .dp-big { color: var(--pa-ink); }
+body.page-data .dp-answer { font-size: 14px; margin: 4px 0; }

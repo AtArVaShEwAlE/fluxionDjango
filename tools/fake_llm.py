@@ -7,7 +7,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         self.rfile.read(int(self.headers['Content-Length']))
         spec = {'chart_type': 'bar', 'x': 'Region', 'y': 'Sales', 'title': 'Sales in West',
-                'filters': [{'column': 'Region', 'values': ['w']}]}
+                'filters': [{'column': 'Region', 'values': ['west']}]}
         body = json.dumps({'choices': [{'message': {'content': json.dumps(spec)}}]}).encode()
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
