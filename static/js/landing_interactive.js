@@ -152,3 +152,38 @@
         }
     }
 })();
+
+// Phone: feature tiles show only a title. A tap opens the description in a bottom sheet.
+(function () {
+    var grid = document.querySelector('#features .lf-grid');
+    if (!grid || !window.HTMLDialogElement) return;
+    var phone = window.matchMedia('(max-width: 640px)');
+    var sheet = document.createElement('dialog');
+    sheet.className = 'lf-sheet';
+    sheet.innerHTML = '<h3></h3><p></p><button type="button">Close</button>';
+    document.body.appendChild(sheet);
+    function open(card) {
+        sheet.querySelector('h3').textContent = card.querySelector('h3').textContent;
+        sheet.querySelector('p').textContent = card.querySelector('p').textContent;
+        sheet.showModal();
+    }
+    // tiles act as buttons on phones only
+    function mode() {
+        grid.querySelectorAll('.lf-card').forEach(function (card) {
+            if (phone.matches) { card.setAttribute('tabindex', '0'); card.setAttribute('role', 'button'); }
+            else { card.removeAttribute('tabindex'); card.removeAttribute('role'); }
+        });
+        if (!phone.matches && sheet.open) sheet.close();
+    }
+    grid.addEventListener('click', function (e) {
+        var card = e.target.closest('.lf-card');
+        if (card && phone.matches) open(card);
+    });
+    grid.addEventListener('keydown', function (e) {
+        var card = e.target.closest('.lf-card');
+        if (card && phone.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(card); }
+    });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.tagName === 'BUTTON') sheet.close(); });
+    phone.addEventListener('change', mode);
+    mode();
+})();

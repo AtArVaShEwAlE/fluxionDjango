@@ -443,3 +443,19 @@ html:where([data-theme="dark"]).lx-motion body.page-landing .lx-grad, :where(htm
 :where(html[data-theme="dark"]) body.page-landing .lx-cta-card { background: #1A362C; }
 :where(html[data-theme="dark"]) body.page-landing .lf-card[data-cat] { --t-bg: #151917; --t-bd: #303b36; --t-bdh: #303b36; --t-h: #dbe2df; --t-p: #b5c3bc; --t-ico-bg: #232b27; --t-ico: #3bdda4; --t-tag-bg: #1b211e; --t-tag-bd: #303b36; --t-tag-ink: #b5c3bc; }
 :where(html[data-theme="dark"]) body.page-landing .lf-grid .lf-card[data-cat] > .lf-in { background: #151917; }
+
+/* Phone: compact 3-in-a-row tiles (icon + title). A tap shows the text. */
+@media (max-width: 640px) {
+    body.page-landing #features .lf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+    body.page-landing #features .lf-in { padding: .8rem .35rem; text-align: center; cursor: pointer; }
+    body.page-landing #features .lf-tag, body.page-landing #features .lf-in p { display: none; }
+    body.page-landing #features .lf-ico { width: 38px; height: 38px; margin: 0 auto .5rem; border-radius: 10px; }
+    body.page-landing #features .lf-ico svg { width: 20px; height: 20px; }
+    body.page-landing #features .lf-in h3 { margin: 0; font-size: .74rem; line-height: 1.3; overflow-wrap: break-word; }
+}
+.lf-sheet { width: 100%; max-width: 100%; margin: auto 0 0; border: 0; border-radius: 14px 14px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: #fff; color: #10201A; }
+.lf-sheet::backdrop { background: rgba(0, 0, 0, .45); }
+.lf-sheet h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.lf-sheet p { margin: 0 0 16px; line-height: 1.6; font-size: .95rem; }
+.lf-sheet button { width: 100%; border: 0; border-radius: 6px; padding: 12px; background: #1F9D6E; color: #fff; font-weight: 600; }
+html[data-theme="dark"] .lf-sheet { background: #1b211e; color: #dbe2df; }
