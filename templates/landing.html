@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
 <link rel="stylesheet" href="{% static 'css/landing-v2.css' %}">
 <link rel="stylesheet" href="{% static 'css/landing-sections.css' %}">
+<link rel="stylesheet" href="{% static 'css/showcase.css' %}">
 <link rel="stylesheet" href="{% static 'css/landing-interactive.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'css/to_top.css' %}">
 {% endblock %}
@@ -478,6 +479,8 @@
 </section>
 
 <!-- ============ Chart types marquee ============ -->
+{% include 'partials/showcase.html' %}
+
 <section class="lx-marquee-sec" aria-label="Chart types: bar, horizontal bar, line, area, pie, doughnut, scatter, radar, stacked bar, combo, histogram, stacked area, dual-axis line, bubble, waterfall, funnel, pareto, bullet, density, gantt, gauge, sparkline, table, pivot table, heatmap, box plot, sankey, sunburst, marimekko, key influencers">
     <div class="lx-marquee" aria-hidden="true">
         <div class="lx-marquee-track" style="animation-duration: 60s">
