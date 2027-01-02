@@ -116,6 +116,27 @@
         box.replaceChildren(el('p', 'dp-soft dp-note', res.note), ...cards);
     }
 
+    // buttons to pick the chart type. These types all draw the same two columns.
+    const GROUPED = { bar: 'Bar', hbar: 'Horizontal bar', line: 'Line', area: 'Area', pie: 'Pie', doughnut: 'Doughnut', pareto: 'Pareto' };
+    function typePicker(spec) {
+        const row = el('div', 'dp-chips');
+        if (!GROUPED[spec.chart_type]) return row;   // scatter and histogram have no other choice
+        Object.entries(GROUPED).forEach(([type, name]) => {
+            const button = el('button', 'dp-chip' + (type === spec.chart_type ? ' on' : ''), name);
+            button.type = 'button';
+            button.setAttribute('aria-pressed', type === spec.chart_type);
+            button.onclick = () => {
+                spec.chart_type = type;
+                row.querySelectorAll('button').forEach(other => {
+                    other.classList.toggle('on', other === button);
+                    other.setAttribute('aria-pressed', other === button);
+                });
+            };
+            row.append(button);
+        });
+        return el('div', '', el('p', 'dp-soft dp-note', 'Chart type'), row);
+    }
+
     function answerCard(res, make) {
         const view = res.view;
         const out = el('div', 'dp-card', el('h2', '', res.title));
@@ -131,7 +152,7 @@
         });
         if (view.more) out.append(el('p', 'dp-soft', `and ${view.more} more`));
         if (view.note) out.append(el('p', 'dp-hint', view.note));
-        out.append(make);
+        out.append(typePicker(res.spec), make);
         return out;
     }
 

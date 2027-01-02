@@ -65,3 +65,4 @@ body.page-data .dp-spark i:last-child { opacity: 1; }
 body.page-data .dp-spark i.down { background: var(--pa-danger); }
 body.page-data .dp-track { background: var(--pa-bg-soft); border-radius: 3px; margin-bottom: 4px; }
 body.page-data .dp-hint { font-size: 13px; border-left: 3px solid var(--pa-danger); padding-left: 10px; margin: 12px 0 0; }
+body.page-data .dp-chip.on { border-color: var(--pa-accent); color: var(--pa-accent); font-weight: 600; }
