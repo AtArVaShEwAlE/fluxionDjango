@@ -38,7 +38,7 @@ Follow these rules on every page. Change a rule here first, then in code.
 | Hero window | deep green `#1A362C` |
 | Facts strip | soft green `#E6F5EF` |
 | Demo controls | soft green. Demo chart stage: white |
-| Feature cards (all 19) | white `#FFFFFF`, border `#E3E9E6` (owner choice, do not tone them) |
+| Feature cards (all) | white `#FFFFFF`, border `#E3E9E6` (owner choice, do not tone them) |
 | Live data card | `#10201A` on a `#1A362C` section |
 | Groups mock window | white |
 | FAQ item | white. Open item: soft green |

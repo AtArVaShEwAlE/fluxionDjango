@@ -229,6 +229,42 @@
                 <p>Only members of that group. The files are private and have no public link. Fluxion finds the real file type from the file itself, not from its name. The person who uploaded a file, an admin or the owner can delete or rename it. Fluxion does not scan files for viruses, so open only files you trust.</p>
             </div>
         </details>
+        <details class="faq-item" data-cat="charts">
+            <summary>How does Fluxion suggest charts?</summary>
+            <div class="faq-answer">
+                <p>It reads the values in your file: trends over dates, links between number columns, differences between groups and unusual values. Each suggestion shows a short reason and a fit score. The score comes from fixed rules and is not a probability.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="charts">
+            <summary>What is Auto board?</summary>
+            <div class="faq-answer">
+                <p>Open a dataset and press Auto board. Fluxion makes up to two summary cards and up to four charts and puts them on a board that you can edit. Each press makes a new board and new charts.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="data">
+            <summary>What does the Health tab do?</summary>
+            <div class="faq-answer">
+                <p>It finds extra spaces, mixed capitals, numbers stored as text, mixed date formats, empty columns and repeated rows. You choose the fixes and get a new, clean copy. Your original file is not changed. Missing values are reported but not filled.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="data">
+            <summary>How does "Why it changed" work?</summary>
+            <div class="faq-answer">
+                <p>It needs a date column and a number column that can be added up. It compares the last two full periods and shows which groups moved the total. It shows where the change came from, not proof of what caused it.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="data">
+            <summary>How does Ask your data work, and what is sent?</summary>
+            <div class="faq-answer">
+                <p>Type a question on the Ask tab. Your question and the column names and types go to an AI service (Groq). Your rows are not sent. The AI picks the columns and chart, Fluxion works out the numbers, and nothing is saved until you press Make chart.</p>
+            </div>
+        </details>
+        <details class="faq-item" data-cat="data">
+            <summary>Are there limits on Ask?</summary>
+            <div class="faq-answer">
+                <p>Yes. Each account can ask 10 times in 10 minutes, and there is a shared daily limit for all users. It cannot filter by date range, for example "last 3 months".</p>
+            </div>
+        </details>
     </div>
 
     <div class="fq-empty" id="faqEmpty" hidden>
