@@ -1,5 +1,5 @@
 from django.urls import path
-from . import blend, compare, database, forecast_save, health, samples, why, sheets, views
+from . import blend, compare, database, forecast_save, health, page, samples, why, sheets, views
 
 urlpatterns = [
     path('dashboard', views.dashboard, name='dashboard'),
@@ -12,6 +12,7 @@ urlpatterns = [
     path('sample-dataset', samples.add_sample, name='add_sample'),
     path('dataset-forecast/<int:dataset_id>', forecast_save.save_forecast, name='save_forecast'),
     path('why-change/<int:dataset_id>', why.why_change, name='why_change'),
+    path('data/<int:dataset_id>', page.dataset_page, name='dataset_page'),
     path('data-health/<int:dataset_id>', health.health, name='data_health'),
     path('database-import', database.database_import, name='database_import'),
     path('refresh-sheet/<int:dataset_id>', sheets.refresh_sheet, name='refresh_sheet'),

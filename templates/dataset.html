@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ dataset.original_filename }} - Fluxion{% endblock %}
+{% block body_class %}page-app page-data{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app-theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/dataset_page.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="dp" data-id="{{ dataset.id }}">
+    <a class="dp-back" href="{% url 'dashboard' %}">← Dashboard</a>
+    <header class="dp-head">
+        <div>
+            <h1>{{ dataset.original_filename }}</h1>
+            <p>{{ dataset.rows }} rows · {{ dataset.columns }} columns</p>
+        </div>
+        <div class="dp-actions">
+            <button type="button" class="btn btn-secondary" id="dpBoard">Auto board</button>
+            <button type="button" class="btn btn-primary" id="dpChart">New chart</button>
+        </div>
+    </header>
+    <p class="dp-error" id="dpError" role="alert" hidden></p>
+    {% if broken %}<p class="dp-error">This file could not be read. Upload it again.</p>{% endif %}
+
+    <nav class="dp-tabs">
+        <button type="button" data-tab="health">Health</button><button type="button" data-tab="why">Why it changed</button><button type="button" data-tab="trend">Trend</button><button type="button" data-tab="ask">Ask</button><button type="button" data-tab="data">Data</button>
+    </nav>
+
+    <section id="health" class="dp-panel"></section>
+    <section id="why" class="dp-panel"></section>
+    <section id="trend" class="dp-panel"></section>
+    <section id="ask" class="dp-panel">
+        <div class="dp-card">
+            <h2>Ask about this data</h2>
+            <p class="dp-soft">You get a chart. Only your question and the column names go to the AI service.</p>
+            <form id="dpAsk" class="dp-ask">
+                <input class="form-input" id="dpQuestion" maxlength="300" minlength="3" required placeholder="Example: total Sales by Region">
+                <button class="btn btn-primary" type="submit">Ask</button>
+            </form>
+            <div class="dp-chips">{% for text in examples %}<button type="button" class="dp-chip">{{ text }}</button>{% endfor %}</div>
+        </div>
+    </section>
+    <section id="data" class="dp-panel">
+        <div class="dp-card">
+            <h2>First 20 rows</h2>
+            <div class="dp-scroll">
+                <table>
+                    <thead><tr>{% for name in head %}<th>{{ name }}</th>{% endfor %}</tr></thead>
+                    <tbody>{% for row in rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="{% static 'js/dataset_page.js' %}"></script>
+{% endblock %}

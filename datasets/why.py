@@ -17,6 +17,7 @@ def explain(df, value=None):
     values = [n for n in nums if not NOT_ADDITIVE.search(str(n))]
     if not dates or not values:
         raise ValueError('This needs a date column and a number column that can be added (for example Sales).')
+    values.sort(key=lambda n: -abs(float(nums[n].sum())))   # biggest column first, usually the main measure
     if value not in values:
         value = values[0]
     date = next(iter(dates))
